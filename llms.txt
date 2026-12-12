@@ -9,6 +9,11 @@
 - [自作単語帳](https://ai.pug-o.jp/wordbook/): AI用語・プログラミング用語の単語カード。☆で集めて繰り返せる
 - [一問一答ドリル](https://ai.pug-o.jp/drill/): ○×で答えて試す分野別ドリル
 - [生成AI・AI用語](https://ai.pug-o.jp/ai/): 生成AI用語をわかりやすく。LLM・プロンプト・RAGの用語辞書
+- [活用ガイド](https://ai.pug-o.jp/guide/): プロンプト・仕事活用・RAG・AIエージェントの使い方
+- [プロンプトの書き方・例文集](https://ai.pug-o.jp/guide/prompt.html): 役割・条件・出力形式・例示の型と用途別例文
+- [生成AIの仕事活用・業務効率化](https://ai.pug-o.jp/guide/work.html): 向いている業務と注意点、出力の確認手順
+- [RAGとは](https://ai.pug-o.jp/guide/rag.html): 検索拡張生成の仕組みと使いどころ
+- [AIエージェントとは](https://ai.pug-o.jp/guide/agent.html): できることと限界、任せ方の線引き
 - [プログラミング入門](https://ai.pug-o.jp/programming/): Python・Web・データベース・セキュリティの基礎用語
 - [学習ロードマップ](https://ai.pug-o.jp/roadmap/): 目的別の学習順番（生成AI活用・G検定・Python入門）
 - [G検定の単語対策](https://ai.pug-o.jp/gkentei/): シラバス範囲の単語カードとドリルへの入口
