@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アノテーションとは｜AI学習用データに正解を付ける作業</title>
+<meta name="description" content="アノテーションは、画像や文章などのデータにラベルや説明を付けて学習用データを作る作業です。種類、品質管理の考え方、合成データとの関係を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/annotation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="アノテーションとは｜AI学習用データに正解を付ける作業">
+<meta property="og:description" content="アノテーションは、画像や文章などのデータにラベルや説明を付けて学習用データを作る作業です。種類、品質管理の考え方、合成データとの関係を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/annotation.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ アノテーション</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>アノテーションとは｜AI学習用データに正解を付ける作業</h1>
+<p class="lead">要点：アノテーションは、AIに学ばせるための「正解付け」作業。モデルの性能はこの品質に強く依存し、基準の統一と点検の仕組みが要になります。</p>
+<p><a href="/wordbook/?set=ai-kiso&card=ai-kiso-034">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-034">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>アノテーションとは何か</h2><p>アノテーションは、画像・文章・音声などのデータに対して、分類名や位置、正解となる情報を付与する作業を指します。付けられた情報はラベルや教師データと呼ばれ、教師あり学習の材料になります。たとえば画像に「猫」と付けたり、文章中の人名に印を付けたりする作業がこれに当たります。</p><p>モデルは、与えられた正解のパターンを学んで予測できるようになります。裏を返せば、正解付けが間違っていたり基準がぶれていたりすれば、モデルもそのぶれを学んでしまいます。「データの質がモデルの質を決める」と言われる理由の一つが、このアノテーションの品質です。</p></section><section><h2>仕組み：種類と進め方</h2><p>作業の種類は課題によってさまざまです。分類ラベルの付与、画像中の物体を囲む枠付け、文章へのタグ付け、音声の書き起こし、生成AIの出力への良し悪しの評価などがあります。生成AIの調整では、人間が好ましい回答を選ぶ形の評価付けも重要なアノテーションの一つです。</p><p>進め方では、まず判定基準を文書化し、判断に迷う事例の扱いを決めることが重要です。複数人で作業する場合は、同じデータを複数人が判定して一致度を測ったり、抜き取り点検を行ったりして品質を担保します。基準が曖昧なまま量だけを増やすと、後から全体をやり直す事態になりかねません。</p></section><section><h2>仕事での使いどころと注意点</h2><p>自社データでAIを活用する場合、アノテーションは避けて通れない工程です。問い合わせの分類、文書の種類判定、画像検査など、課題が組織独自であるほど、正解付けは自前で行う必要が出てきます。作業量の見積もりと、基準を決められる担当者の確保が、計画の初期に欠かせません。</p><p>注意点は、個人情報や機密情報を含むデータの扱いです。外部に作業を委託する場合は、データの受け渡し方法や守秘の取り決めを事前に整える必要があります。また、作業者の判断に偏りがあると、その偏りがモデルに移ります。評価用のデータは学習用と分け、品質を客観的に測れる形にしておくことも重要です。</p></section><section><h2>混同しやすい用語との違い</h2><p>教師データはアノテーションの成果物そのものを指し、アノテーションはそれを作る作業を指します。データセットは学習・評価に使うデータの集まり全般の呼び名です。合成データはAIなどで人工的に生成したデータであり、人手の正解付けを補う手段として使われることがありますが、実データとのずれには注意が必要です。</p><p>近年は、AIに下書きのラベルを付けさせ、人間が確認・修正する半自動の進め方も広がっています。作業は速くなりますが、AIの誤りを見逃すと品質が下がるため、点検の仕組みはむしろ重要になります。道具が変わっても、「基準を決め、品質を測る」という芯は変わりません。アノテーションは地味な工程に見えますが、モデルの性能の上限を決める土台です。計画段階で作業量と品質管理の体制を見積もっておくことが、AI導入全体の成否を左右します。基準の改訂履歴を残すことも、後からの検証に役立ちます。迷った事例を集めて基準を育てる運用が、品質を底上げします。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. アノテーションはなぜ品質が重要だと言われるのですか？</h3><p>モデルは付けられた正解のパターンを学ぶため、誤りや基準のぶれがあるとそのまま性能に反映されるからです。基準の文書化と点検が欠かせません。</p><h3>Q. アノテーションはAIに任せられますか？</h3><p>下書きをAIに付けさせて人間が確認する半自動の進め方は可能です。ただし誤りの見逃しを防ぐ点検の仕組みを合わせて設計する必要があります。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-033">教師データ（ラベル）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-032">データセット</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-001">教師あり学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-03.html#c-genai-055">合成データ</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>AIの基礎</strong><br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
