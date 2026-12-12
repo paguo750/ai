@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントとは｜できること・仕組み・限界と任せ方の線引き</title>
+<meta name="description" content="AIエージェントとは何かを、計画・ツール利用・自己反省・メモリの仕組みで解説。チャットボットやコパイロットとの違い、できることの例、誤実行やプロンプトインジェクションなどの限界と、任せ方の線引きをまとめました。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/agent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="AIエージェントとは｜できること・仕組み・限界と任せ方の線引き">
+<meta property="og:description" content="AIエージェントとは何かを、計画・ツール利用・自己反省・メモリの仕組みで解説。チャットボットやコパイロットとの違い、できることの例、誤実行やプロンプトインジェクションなどの限界と、任せ方の線引きをまとめました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/agent.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ AIエージェントとは</p>
+<section class="hero">
+<p class="kicker">AIエージェント とは</p>
+<h1>AIエージェントとは｜できること・仕組み・限界と任せ方の線引き</h1>
+<p class="lead"><strong>要点：</strong><a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>は、目標を与えられると自分で手順を考え、ツールを使いながら作業を進めるAIシステムです。便利な反面、誤った実行や想定外の動きも起こりうるため、「任せてよい範囲」と「人間が確認する範囲」の線引きが活用の鍵になります。</p>
+</section>
+
+<section>
+<h2>AIエージェントとは何か</h2>
+<p>通常のチャット型生成AIは、人間が1回指示して1回答える、という往復が基本です。これに対してAIエージェントは、目標（例：「競合3社の公開情報を集めて比較表にまとめる」）を受け取り、必要な手順への分解、情報収集、結果の確認、次の手順の決定までを、ある程度自律的に繰り返します。人間が付き添う<a href="/wordbook/kaisetsu/genai-04.html#c-genai-079">コパイロット型AI</a>と、自律的に進める<a href="/wordbook/kaisetsu/genai-04.html#c-genai-080">自律型AI</a>の中間に位置する使い方も多く、境界は製品や設定によってさまざまです。</p>
+<table>
+<tr><th>形態</th><th>進め方</th><th>人間の役割</th></tr>
+<tr><td>チャットボット</td><td>1回の指示に1回回答</td><td>毎回指示し、結果を判断</td></tr>
+<tr><td>コパイロット型</td><td>作業中の人間に提案・補助</td><td>主導し、提案を採否</td></tr>
+<tr><td>AIエージェント</td><td>目標に向けて複数手順を自律実行</td><td>目標と制約を与え、要所で確認</td></tr>
+</table>
+</section>
+
+<section>
+<h2>仕組み：計画・実行・確認のループ</h2>
+<ol>
+<li><strong>計画立案</strong>：目標を手順に分解し、実行順序を決めます（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-086">計画立案（プランニング）</a>）。</li>
+<li><strong>ツール利用</strong>：検索、ファイル操作、外部サービスとの連携など、許可された道具を使って実際に作業します（<a href="/wordbook/kaisetsu/genai-02.html#c-genai-029">ツール利用（Function Calling）</a>）。</li>
+<li><strong>結果の確認と修正</strong>：実行結果を見て、うまくいかなければ手順を変えます。自分の出力を点検して直す働きは<a href="/wordbook/kaisetsu/genai-04.html#c-genai-087">自己反省（リフレクション）</a>と呼ばれます。</li>
+<li><strong>記憶</strong>：作業の途中経過や過去のやり取りを保持し、次の判断に使います（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-085">メモリ（AIエージェント）</a>）。保持範囲や期間は仕組みによって異なるため、機密情報を扱う場合は確認が必要です。</li>
+</ol>
+<p>複数のエージェントが役割分担する<a href="/wordbook/kaisetsu/genai-02.html#c-genai-031">マルチエージェント</a>という構成もありますが、仕組みが複雑になるほど、どこで何が起きたかを追う難しさも増します。</p>
+</section>
+
+<section>
+<h2>できることの例</h2>
+<ul>
+<li><strong>調査と整理の下準備</strong>：公開情報を集めて比較表や要約のたたき台を作る。人間は根拠と結論を確認する側に回れます。</li>
+<li><strong>定型作業の手順実行</strong>：決まった形式の資料作成、データの整形、チェックリストの消化など、手順が明確で結果を検証できる作業。</li>
+<li><strong>コード作成・修正の支援</strong>：指示に基づいてコードを書き、テスト結果を見て直す、といった反復作業の補助。最終的な動作確認と取り込み判断は人間が行います。</li>
+<li><strong>問い合わせ対応の下書き</strong>：<a href="/guide/rag.html">RAG</a>で根拠文書を検索し、回答案を作る。送信前に担当者が確認する形が安全です。</li>
+</ul>
+<p>共通するのは「結果を人間が検証できる作業」です。検証できない作業を丸ごと任せると、誤りに気づく機会自体がなくなります。</p>
+</section>
+
+<section>
+<h2>限界とリスク</h2>
+<ul>
+<li><strong>誤った実行</strong>：手順の分解や判断を誤ると、間違った作業を速く大量に進めてしまうことがあります。取り消しにくい操作（送信・削除・購入・公開など）は特に慎重に扱ってください。</li>
+<li><strong>想定外の動き・暴走</strong>：ループが終わらない、同じ作業を繰り返す、といった挙動も起こりえます。実行回数や時間、使えるツールの範囲に上限を設ける設計が重要です。</li>
+<li><strong>悪意ある指示への弱さ</strong>：Webページや文書の中に埋め込まれた指示にAIが従ってしまう<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>は、外部情報を読むエージェント特有のリスクです。信頼できない情報源を扱う場合は<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>の有無を確認してください。</li>
+<li><strong>個人情報・機密情報の扱い</strong>：作業のために広い権限を渡すほど、漏えい時の影響も大きくなります。必要な範囲だけの権限に絞るのが原則です。</li>
+<li><strong>責任の所在</strong>：エージェントの実行結果についても、一般に使った側が確認と判断の責任を負います。「AIがやったこと」では済まない場面があることを前提に運用してください。</li>
+</ul>
+</section>
+
+<section>
+<h2>任せ方の線引き</h2>
+<table>
+<tr><th>任せてよい範囲の目安</th><th>人間が確認すべき範囲の目安</th></tr>
+<tr><td>調査・整理・下書きなど、結果を検証できる作業</td><td>送信・公開・削除・契約など、取り消しにくい操作</td></tr>
+<tr><td>失敗してもやり直しが利く作業</td><td>金額や個人情報が関わる処理</td></tr>
+<tr><td>権限を絞った範囲での定型作業</td><td>権限の拡大や新しいツールへの接続</td></tr>
+</table>
+<ul>
+<li><strong>権限は最小限に</strong>：読むだけの作業に書き込み権限を渡さない、対象フォルダやサービスを絞る。</li>
+<li><strong>要所で止まる設計に</strong>：重要な操作の前には人間の承認を挟む（<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a>）。</li>
+<li><strong>記録を残す</strong>：何を実行したかのログを後から追える形にし、誤りが起きたら原因を特定できるようにする。</li>
+<li><strong>小さく試す</strong>：影響の小さい作業から始め、挙動を確認してから範囲を広げる。</li>
+</ul>
+<p>仕事全体への生成AIの取り入れ方は<a href="/guide/work.html">生成AIの仕事活用ガイド</a>、指示の書き方は<a href="/guide/prompt.html">プロンプトの書き方</a>もあわせてどうぞ。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. AIエージェントとチャットボットの違いは何ですか？</h3>
+<p>チャットボットは指示ごとに回答するのが基本で、AIエージェントは目標に向けて複数手順を自分で考えて実行する点が違います。ただし製品によって境界は曖昧なため、名前より「どこまで自律実行するか」「何の権限を持つか」で判断するのが実務的です。</p>
+<h3>Q. 全部任せて放置しても大丈夫ですか？</h3>
+<p>おすすめしません。誤った実行や想定外の動きが起こりうるため、要所での確認、権限の制限、実行記録の確認を組み込む前提で使ってください。影響の小さい作業から試すのが安全です。</p>
+<h3>Q. 導入を検討するとき、何を確認すればよいですか？</h3>
+<p>使えるツールの範囲と権限設定、承認を挟めるかどうか、実行ログの残り方、個人情報・機密情報の扱い、誤動作時の止め方を確認してください。利用規約と社内ルールへの適合もあわせて確認が必要です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li><li><strong>倫理・法規制・ガバナンス</strong><br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html">倫理・法規制・ガバナンスの用語解説（1）</a>／<a href="/wordbook/kaisetsu/ethics-02.html">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html">倫理・法規制・ガバナンスの用語解説（3）</a></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-029">ツール利用（Function Calling）</a>／<a href="/wordbook/kaisetsu/genai-04.html#c-genai-086">計画立案（プランニング）</a>／<a href="/wordbook/kaisetsu/genai-04.html#c-genai-085">メモリ（AIエージェント）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
