@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティの用語解説（2）｜ゼロデイ攻撃・SQLインジェクション（対策）・XSS（対策） わかりやすく</title>
+<meta name="description" content="セキュリティの用語解説。ゼロデイ攻撃・SQLインジェクション（対策）・XSS（対策）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/security-02.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="セキュリティの用語解説（2）｜ゼロデイ攻撃・SQLインジェクション（対策）・XSS（対策） わかりやすく">
+<meta property="og:description" content="セキュリティの用語解説。ゼロデイ攻撃・SQLインジェクション（対策）・XSS（対策）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/security-02.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ セキュリティの用語解説（2）</p>
+<h1>セキュリティの用語解説（2）｜ゼロデイ攻撃・SQLインジェクション（対策）・XSS（対策） わかりやすく</h1>
+<p class="lead">暗号、認証、攻撃手法と対策に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=security">📚 セキュリティの単語カード</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/security-01.html">セキュリティの用語解説（1）</a>／<a href="/wordbook/kaisetsu/security-02.html">セキュリティの用語解説（2）</a>／<a href="/wordbook/kaisetsu/security-03.html">セキュリティの用語解説（3）</a></p>
+<section class="term-box" id="c-security-026">
+<h3>ゼロデイ攻撃</h3>
+<p class="term-back">修正策が出る前の脆弱性を突く攻撃</p>
+<p class="term-exp">防御側が不利なため、多層防御が重要。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-026">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-027">
+<h3>SQLインジェクション（対策）</h3>
+<p class="term-back">入力でSQLを改変する攻撃とその防ぎ方</p>
+<p class="term-exp">プレースホルダ使用が定石。文字列連結でSQLを作らない。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-027">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-028">
+<h3>XSS（対策）</h3>
+<p class="term-back">スクリプト埋め込み攻撃とその防ぎ方</p>
+<p class="term-exp">出力時のエスケープが基本。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-028">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-029">
+<h3>CSRF（対策）</h3>
+<p class="term-back">意図しないリクエスト送信攻撃とその防ぎ方</p>
+<p class="term-exp">トークン検証やSameSite属性で防ぐ。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-029">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-030">
+<h3>暗号化</h3>
+<p class="term-back">情報を読めない形に変換すること</p>
+<p class="term-exp">鍵を持つ者だけが復号できる。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-030">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-031">
+<h3>復号</h3>
+<p class="term-back">暗号化された情報を元に戻すこと</p>
+<p class="term-exp">復号化という言い方は誤りとされる。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-031">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-032">
+<h3>ハッシュ関数</h3>
+<p class="term-back">データから固定長の指紋を作る関数</p>
+<p class="term-exp">改ざん検知やパスワード保存に使う。元には戻せない。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-032">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-033">
+<h3>パスワードのハッシュ保存</h3>
+<p class="term-back">パスワードをハッシュ化して保存する方式</p>
+<p class="term-exp">漏洩しても元のパスワードが直接分からない。ソルト併用が定石。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-033">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-security-034">
+<h3>ソルト</h3>
+<p class="term-back">ハッシュ化時に加えるランダムな文字列</p>
+<p class="term-exp">同じパスワードでも異なるハッシュになる。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-034">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-035">
+<h3>電子署名</h3>
+<p class="term-back">文書の作成者と改ざんの有無を証明する仕組み</p>
+<p class="term-exp">公開鍵暗号を使う。契約の電子化で活用。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-035">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-036">
+<h3>デジタル証明書</h3>
+<p class="term-back">公開鍵の持ち主を証明する電子文書</p>
+<p class="term-exp">認証局が発行。HTTPSの信頼の土台。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-036">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-037">
+<h3>アクセス制御</h3>
+<p class="term-back">誰が何にアクセスできるかを管理すること</p>
+<p class="term-exp">最小権限の原則で設計する。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-037">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-038">
+<h3>最小権限の原則</h3>
+<p class="term-back">必要最小限の権限だけを与える考え方</p>
+<p class="term-exp">被害範囲を抑える基本原則。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-038">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-039">
+<h3>職務分掌</h3>
+<p class="term-back">重要な操作を複数人で分担する統制</p>
+<p class="term-exp">一人で完結させないことで不正を防ぐ。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-039">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-040">
+<h3>ログ監査</h3>
+<p class="term-back">操作記録を点検して不正や異常を探す活動</p>
+<p class="term-exp">記録がなければ追跡できない。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-040">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-041">
+<h3>インシデントレスポンス</h3>
+<p class="term-back">セキュリティ事故への対応手順</p>
+<p class="term-exp">検知・封じ込め・根絶・復旧・教訓の流れ。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-041">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-042">
+<h3>CSIRT</h3>
+<p class="term-back">セキュリティ事故対応の専門チーム</p>
+<p class="term-exp">組織内の司令塔として機能する。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-042">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-043">
+<h3>SOC</h3>
+<p class="term-back">セキュリティ監視の運用拠点</p>
+<p class="term-exp">24時間監視体制を担うことが多い。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-043">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-044">
+<h3>EDR</h3>
+<p class="term-back">端末の挙動を監視し脅威に対応する仕組み</p>
+<p class="term-exp">従来のアンチウイルスより検知・対応が進んだ形。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-044">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-045">
+<h3>アンチウイルスソフト</h3>
+<p class="term-back">マルウェアを検出・除去するソフト</p>
+<p class="term-exp">定義ファイル更新と併せて運用する。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-045">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-046">
+<h3>ファイアウォール（運用）</h3>
+<p class="term-back">通信の許可・拒否ルールで境界を守る仕組み</p>
+<p class="term-exp">ルールの棚卸しが運用の要。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-046">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-047">
+<h3>ゼロトラスト</h3>
+<p class="term-back">内部も信用せず常に検証するセキュリティモデル</p>
+<p class="term-exp">境界防御の限界から生まれた考え方。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-047">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-048">
+<h3>境界防御</h3>
+<p class="term-back">社内と社外の境界で守る従来型モデル</p>
+<p class="term-exp">クラウド・リモートワーク時代に限界が指摘される。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-048">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-049">
+<h3>ソーシャルエンジニアリング</h3>
+<p class="term-back">人の心理を突いて情報を得る手法</p>
+<p class="term-exp">電話やメールでのなりすまし。技術対策だけでは防げない。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-049">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-security-050">
+<h3>なりすまし</h3>
+<p class="term-back">他人を装って不正を行う行為</p>
+<p class="term-exp">メール送信ドメイン認証（SPF/DKIM/DMARC）が対策。</p>
+<p class="term-links"><a href="/wordbook/?set=security&card=security-050">📚 単語カードで覚える</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/security-01.html">← セキュリティの用語解説（1）</a><a href="/wordbook/kaisetsu/security-03.html">セキュリティの用語解説（3）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=security">📚 セキュリティの単語カードで覚える</a>／<a href="/drill/security.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

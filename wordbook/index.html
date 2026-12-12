@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⭐︎自作単語帳｜AI用語・プログラミング用語の単語カード（無料・登録不要）</title>
+<meta name="description" content="AI用語・プログラミング用語の単語カードを無料・登録不要で。表は用語、裏は一言定義、解説へ直接着地。☆で自作単語帳に集めて、隙間時間に一問から繰り返し覚えられます。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="⭐︎自作単語帳｜AI用語・プログラミング用語の単語カード（無料・登録不要）">
+<meta property="og:description" content="AI用語・プログラミング用語の単語カードを無料・登録不要で。表は用語、裏は一言定義、解説へ直接着地。☆で自作単語帳に集めて、隙間時間に一問から繰り返し覚えられます。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<style>
+.wb-wrap{max-width:640px;margin:0 auto;padding:8px 0 40px}
+.wb-status{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;background:#33691e;color:#ffffff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0;box-shadow:0 4px 16px rgba(51,105,30,.28)}
+.wb-status .coin-big{font-size:1.2rem;font-weight:900}
+.wb-status .coin-hint{font-size:.82rem;font-weight:700;color:#dcedc8;width:100%}
+.wb-modes{margin:10px 0}
+.wb-modes select{font-size:1rem;padding:10px;max-width:100%;width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #c9dcb4;background:#ffffff;color:#22301a}
+.wb-opts{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:10px 0;font-weight:700}
+.wb-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.wb-opts input{width:20px;height:20px;accent-color:#558b2f}
+.stage{background:#eef6e2;color:#22301a;border-radius:16px;padding:12px}
+.fs-cta{display:block;width:100%;background:#33691e;color:#ffffff;border:none;border-radius:14px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer}
+.fs-note{text-align:center;font-size:.85rem;color:#5c6b52;margin:6px 0 10px}
+.cardbox{position:relative}
+.flashcard{background:#ffffff;color:#33691e;border:3px solid #558b2f;border-radius:18px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 54px 24px;cursor:pointer;overflow-y:auto}
+.flashcard .setname{font-size:.85rem;color:#5c6b52;margin:0 0 8px}
+.flashcard .front{font-size:1.65rem;font-weight:800;line-height:1.5;margin:0;color:#33691e}
+.flashcard .back{font-size:1.12rem;font-weight:700;line-height:1.7;margin:14px 0 0;color:#22301a;border-top:2px dashed #c9dcb4;padding-top:14px}
+.flashcard .hint{font-size:.85rem;color:#5c6b52;margin:14px 0 0}
+.starbtn{position:absolute;top:10px;right:10px;background:#ffffff;color:#33691e;border:2px solid #558b2f;border-radius:999px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(51,105,30,.25)}
+.starbtn[aria-pressed="true"]{background:#33691e;color:#ffffff}
+.arrowbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:12px;background:#ffffff;color:#33691e;border:2px solid #558b2f;font-size:1.4rem;cursor:pointer;z-index:2}
+.arrowbtn.prev{left:4px}.arrowbtn.next{right:4px}
+.arrowbtn:disabled{opacity:.35;cursor:default}
+.progress{height:10px;background:#dcedc8;border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.progress>i{display:block;height:100%;background:#558b2f}
+.count{text-align:center;color:#5c6b52;font-size:.92rem;margin:2px 0 8px}
+.slider-row{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0}
+.slider-row input[type=range]{flex:1;accent-color:#558b2f;height:32px}
+.slider-row .slider-label{font-weight:800;color:#33691e;min-width:84px;text-align:center}
+.cmdrow{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.cmdrow button{flex:1;border:none;border-radius:14px;padding:16px 6px;font-size:1.08rem;font-weight:900;cursor:pointer;color:#ffffff}
+#btn-learning{background:#c62828}
+#btn-flip{background:#33691e}
+#btn-known{background:#2e7d32}
+.kaisetsu-big{display:block;text-align:center;background:#fff8e1;color:#5c430a;border:3px solid #e3b341;border-radius:14px;padding:16px;font-size:1.18rem;font-weight:900;text-decoration:none;margin:14px 0 8px}
+.drill-link-row{text-align:center;margin:6px 0 0;font-weight:700}
+.wb-guide{background:#eef6e2;color:#22301a;border:2px solid #558b2f;border-radius:14px;padding:12px 16px;margin:16px 0}
+.wb-guide b{color:#33691e}
+.wb-empty{background:#ffffff;color:#22301a;border:2px dashed #558b2f;border-radius:16px;padding:24px 18px;text-align:center;margin:16px 0}
+#fs-close{display:none}
+body.wb-fullscreen{overflow:hidden}
+body.wb-fullscreen .hb,body.wb-fullscreen .site-footer,body.wb-fullscreen .wb-hide-fs{display:none}
+body.wb-fullscreen .wrap{max-width:none;padding:0}
+body.wb-fullscreen .wb-wrap{max-width:none;padding:0}
+body.wb-fullscreen .stage{position:fixed;inset:0;border-radius:0;display:flex !important;flex-direction:column;padding:56px 12px 12px;background:#eef6e2;color:#22301a;z-index:100}
+body.wb-fullscreen .cardbox{flex:1;display:flex}
+body.wb-fullscreen .flashcard{flex:1;min-height:0}
+body.wb-fullscreen #fs-close{display:block;position:fixed;top:10px;left:10px;z-index:101;background:#ffffff;color:#33691e;border:2px solid #558b2f;border-radius:999px;padding:10px 18px;font-weight:900;cursor:pointer}
+@media (prefers-color-scheme:dark){
+  .stage{background:#22331a;color:#e9f2dd}
+  body.wb-fullscreen .stage{background:#16220f;color:#e9f2dd}
+  .flashcard{background:#1c2814;color:#c5e1a5;border-color:#9ccc65}
+  .flashcard .front{color:#c5e1a5}
+  .flashcard .back{color:#e9f2dd;border-top-color:#3a4d2a}
+  .flashcard .setname,.flashcard .hint{color:#b3c49c}
+  .starbtn,.arrowbtn{background:#1c2814;color:#c5e1a5;border-color:#9ccc65}
+  .starbtn[aria-pressed="true"]{background:#558b2f;color:#ffffff}
+  .wb-modes select{background:#1c2814;color:#e9f2dd;border-color:#3a4d2a}
+  .wb-guide{background:#22331a;color:#e9f2dd}
+  .wb-guide b{color:#c5e1a5}
+  .wb-empty{background:#1c2814;color:#e9f2dd}
+  .kaisetsu-big{background:#33301a;color:#f2d98a;border-color:#e3b341}
+  .count,.fs-note{color:#b3c49c}
+  .slider-row .slider-label{color:#c5e1a5}
+  body.wb-fullscreen #fs-close{background:#1c2814;color:#c5e1a5;border-color:#9ccc65}
+}
+</style></head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+
+
+<div class="wb-wrap">
+<p class="breadcrumb wb-hide-fs"><a href="/">トップ</a> ＞ 自作単語帳</p>
+<h1 class="wb-hide-fs" style="font-size:1.5rem">⭐︎自作単語帳｜AI用語・プログラミング用語の単語カード</h1>
+<p class="lead wb-hide-fs">表は用語、裏は一言定義。カードをタップで表裏を行き来できます。覚えたいカードは☆で自作単語帳へ集めて繰り返しましょう。使い方は<a href="/wordbook/about/">単語帳の使い方</a>、追加は<a href="/wordbook/add/">単語帳に追加</a>から。</p>
+<div class="wb-status wb-hide-fs">
+  <span class="coin-big">🪙 <span id="coin-count">0</span>コイン</span>
+  <span>🔥 ストリーク <span id="streak-count">0</span>日</span>
+  <span>✅ 覚えた <span id="known-count">0</span>枚</span>
+  <span>⭐︎ 自作単語帳 <span id="star-count">0</span>枚</span>
+  <span class="coin-hint" id="mission-text"></span>
+</div>
+<div class="wb-modes wb-hide-fs">
+  <label for="set-select" style="font-weight:800">学習する範囲</label>
+  <select id="set-select"></select>
+</div>
+<div class="wb-opts wb-hide-fs">
+  <label><input type="checkbox" id="opt-unlearned"> 未習得のみ</label>
+  <label><input type="checkbox" id="opt-shuffle"> シャッフル</label>
+  <label><input type="checkbox" id="opt-reverse"> 表裏逆転（定義→用語）</label>
+</div>
+<div class="wb-empty" id="wb-empty" style="display:none">
+  <p id="wb-empty-text"></p>
+  <p><a class="hero-action-main" href="/wordbook/add/">＋ 単語帳に追加する</a></p>
+  <p><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></p>
+</div>
+<div class="stage" id="wb-stage">
+  <button type="button" id="fs-close">← 元の画面に戻す</button>
+  <div class="cardbox">
+    <div class="flashcard" id="flashcard" role="button" aria-label="カードをめくる">
+      <p class="setname" id="card-setname"></p>
+      <p class="front" id="card-front"></p>
+      <p class="back" id="card-back" style="display:none"></p>
+      <p class="hint" id="card-hint"></p>
+    </div>
+    <button type="button" class="starbtn" id="star-btn" aria-pressed="false">☆ 自作単語帳に入れる</button>
+    <button type="button" class="arrowbtn prev" id="prev-btn" aria-label="前のカード">‹</button>
+    <button type="button" class="arrowbtn next" id="next-btn" aria-label="次のカード">›</button>
+  </div>
+  <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
+  <p class="count" id="count-text"></p>
+  <div class="slider-row">
+    <input type="range" id="pos-slider" min="1" max="1" value="1" aria-label="カード位置スライダー">
+    <span class="slider-label" id="slider-label">1 / 1</span>
+  </div>
+  <div class="cmdrow">
+    <button type="button" id="btn-learning">🔁 まだ</button>
+    <button type="button" id="btn-flip">答えを見る</button>
+    <button type="button" id="btn-known">✅ 覚えた</button>
+  </div>
+  <a class="kaisetsu-big" id="kaisetsu-link" href="/ai/">📖 解説はこちら</a>
+  <p class="drill-link-row"><a id="drill-link" href="/drill/">⭕ 一問一答ドリルで試す</a></p>
+</div>
+<div class="wb-hide-fs" style="margin-top:16px">
+  <button type="button" class="fs-cta" id="fs-open">⛶ 全画面で勉強する</button>
+  <p class="fs-note">全画面ではカードとボタンが固定され、スクロールなしで集中できます。左上の「元の画面に戻す」で戻れます。</p>
+</div>
+<div class="wb-guide wb-hide-fs">
+  <b>コインの貯め方</b>
+  <ul>
+    <li>カードの裏面を見る：+1コイン（1枚につき1日1回）</li>
+    <li>「覚えた」を押す：+2コイン（初回のみ）</li>
+    <li>範囲を最後まで終える（完走）：+5コイン（範囲ごとに1日1回）</li>
+    <li>今日のミッション達成：各+10コイン</li>
+  </ul>
+  <p>貯めたコインは<a href="/game/">AIぱぐお育成</a>で使えます。学習記録は端末内のみに保存されます。</p>
+</div>
+<section class="wb-hide-fs">
+  <h2>分野別カード・ドリル・解説</h2>
+  <ul class="set-list"><li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li>
+<li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li>
+<li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li></ul><details class="more-list"><summary>ほかの分野も見る</summary><ul class="set-list"><li><strong>生成AI・LLM</strong>（大規模言語モデル、Transformer、RAG、エージェント）<br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li>
+<li><strong>プロンプト・AI活用</strong>（指示の書き方と仕事での使いこなし）<br><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html">プロンプト・AI活用の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prompt-02.html">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html">プロンプト・AI活用の用語解説（3）</a></li>
+<li><strong>倫理・法規制・ガバナンス</strong>（著作権、個人情報、AI事業者ガイドライン、リスク管理）<br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html">倫理・法規制・ガバナンスの用語解説（1）</a>／<a href="/wordbook/kaisetsu/ethics-02.html">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html">倫理・法規制・ガバナンスの用語解説（3）</a></li>
+<li><strong>Python基礎</strong>（文法、データ型、関数、ライブラリの基礎）<br><a href="/wordbook/?set=python">📚 Python基礎の単語カード</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/python-01.html">Python基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/python-02.html">Python基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/python-03.html">Python基礎の用語解説（3）</a>／<a href="/wordbook/kaisetsu/python-04.html">Python基礎の用語解説（4）</a></li>
+<li><strong>Web開発基礎</strong>（HTML・CSS・JavaScript、HTTP、API）<br><a href="/wordbook/?set=web">📚 Web開発基礎の単語カード</a>／<a href="/drill/web.html">⭕ Web開発基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/web-01.html">Web開発基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/web-02.html">Web開発基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/web-03.html">Web開発基礎の用語解説（3）</a>／<a href="/wordbook/kaisetsu/web-04.html">Web開発基礎の用語解説（4）</a></li>
+<li><strong>データベース</strong>（SQL、テーブル設計、トランザクション）<br><a href="/wordbook/?set=db">📚 データベースの単語カード</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/db-01.html">データベースの用語解説（1）</a>／<a href="/wordbook/kaisetsu/db-02.html">データベースの用語解説（2）</a>／<a href="/wordbook/kaisetsu/db-03.html">データベースの用語解説（3）</a></li>
+<li><strong>ネットワーク</strong>（TCP/IP、DNS、クラウドの基礎）<br><a href="/wordbook/?set=network">📚 ネットワークの単語カード</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/network-01.html">ネットワークの用語解説（1）</a>／<a href="/wordbook/kaisetsu/network-02.html">ネットワークの用語解説（2）</a>／<a href="/wordbook/kaisetsu/network-03.html">ネットワークの用語解説（3）</a></li>
+<li><strong>セキュリティ</strong>（暗号、認証、攻撃手法と対策）<br><a href="/wordbook/?set=security">📚 セキュリティの単語カード</a>／<a href="/drill/security.html">⭕ セキュリティの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/security-01.html">セキュリティの用語解説（1）</a>／<a href="/wordbook/kaisetsu/security-02.html">セキュリティの用語解説（2）</a>／<a href="/wordbook/kaisetsu/security-03.html">セキュリティの用語解説（3）</a></li>
+<li><strong>プログラミング共通・開発</strong>（アルゴリズム、Git、テスト、開発の進め方）<br><a href="/wordbook/?set=prog">📚 プログラミング共通・開発の単語カード</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prog-01.html">プログラミング共通・開発の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prog-02.html">プログラミング共通・開発の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prog-03.html">プログラミング共通・開発の用語解説（3）</a>／<a href="/wordbook/kaisetsu/prog-04.html">プログラミング共通・開発の用語解説（4）</a></li></ul></details>
+</section>
+</div>
+<script src="/shared.js?v=20261212a"></script>
+<script src="/wordbook/data.js?v=20261212a"></script>
+<script src="/wordbook/wordbook.js?v=20261212a"></script>
+
+
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIぱぐお育成｜単語カードのコインで育つ息抜き育成</title>
+<meta name="description" content="単語カードと一問一答ドリルで貯めたコインで、AIぱぐおが9段階に育つ息抜き育成。勉強が主役、育成はご褒美。無料・登録不要で、記録は端末内にのみ保存されます。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="AIぱぐお育成｜単語カードのコインで育つ息抜き育成">
+<meta property="og:description" content="単語カードと一問一答ドリルで貯めたコインで、AIぱぐおが9段階に育つ息抜き育成。勉強が主役、育成はご褒美。無料・登録不要で、記録は端末内にのみ保存されます。">
+<meta property="og:url" content="https://ai.pug-o.jp/game/">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<style>
+.game-wrap{max-width:640px;margin:0 auto;padding:8px 0 40px;text-align:center}
+.game-status{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;background:#33691e;color:#ffffff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0;text-align:left}
+.game-card{background:#ffffff;color:#22301a;border:3px solid #558b2f;border-radius:20px;padding:28px 20px;margin:16px 0}
+.game-icon{font-size:4.2rem;line-height:1.2}
+.game-stage{font-size:1.35rem;font-weight:900;color:#33691e;margin:8px 0 4px}
+.game-msg{font-size:1.02rem;margin:6px 0}
+.levelup-btn{background:#e08a1e;color:#ffffff;border:none;border-radius:999px;padding:16px 28px;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(224,138,30,.4)}
+.levelup-btn:disabled{background:#bdbdbd;color:#ffffff;box-shadow:none;cursor:default}
+.stage-list{text-align:left;max-width:440px;margin:16px auto;padding-left:1.4em}
+.stage-list li{margin:6px 0}
+@media (prefers-color-scheme:dark){
+  .game-card{background:#1c2814;color:#e9f2dd;border-color:#9ccc65}
+  .game-stage{color:#c5e1a5}
+}
+</style></head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+
+
+<div class="game-wrap">
+<p class="breadcrumb" style="text-align:left"><a href="/">トップ</a> ＞ AIぱぐお育成</p>
+<h1 style="font-size:1.5rem">🌱 AIぱぐお育成｜コインで段階が上がる息抜き育成</h1>
+<p class="lead">勉強が主役、育成は息抜き。<a href="/wordbook/">単語カード</a>と<a href="/drill/">一問一答ドリル</a>で貯めたコインで、AIぱぐおが「AIはじめまして」から「AIぱぐお・マスター」まで9段階に育ちます。</p>
+<div class="game-status">
+  <span>🪙 <span id="coin-count">0</span>コイン</span>
+  <span>🔥 ストリーク <span id="streak-count">0</span>日</span>
+  <span>✅ 覚えた <span id="known-count">0</span>枚</span>
+</div>
+<div class="game-card">
+  <div class="game-icon" id="game-icon">🥚</div>
+  <p class="game-stage" id="game-stage"></p>
+  <p class="game-msg" id="game-msg"></p>
+  <p><button type="button" class="levelup-btn" id="levelup-btn"></button></p>
+  <p id="next-info"></p>
+</div>
+<section>
+<h2>育成の段階</h2>
+<ul class="stage-list" id="stage-list"></ul>
+</section>
+<section>
+<h2>コインの貯め方</h2>
+<ul style="text-align:left;max-width:520px;margin:0 auto">
+<li>単語カードの裏面を見る：+1コイン（1枚につき1日1回）</li>
+<li>「覚えた」を押す：+2コイン（初回のみ）</li>
+<li>範囲を完走する／ドリルを完走する：+5コイン</li>
+<li>ドリル正解：+1コイン、今日のミッション達成：各+10コイン</li>
+</ul>
+<p style="margin-top:18px"><a class="hero-action-main" href="/wordbook/">▶ 単語カードでコインを貯める</a></p>
+<p class="note" style="text-align:left">育成データとコインは端末内（localStorage）にのみ保存されます。ブラウザのデータを消去すると消えますのでご注意ください。</p>
+</section>
+</div>
+<script src="/shared.js?v=20261212a"></script>
+<script src="/game/game.js?v=20261212a"></script>
+
+
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

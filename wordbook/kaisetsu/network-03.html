@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネットワークの用語解説（3）｜ロードバランサー・可用性・冗長化 わかりやすく</title>
+<meta name="description" content="ネットワークの用語解説。ロードバランサー・可用性・冗長化など11用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/network-03.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ネットワークの用語解説（3）｜ロードバランサー・可用性・冗長化 わかりやすく">
+<meta property="og:description" content="ネットワークの用語解説。ロードバランサー・可用性・冗長化など11用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/network-03.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ ネットワークの用語解説（3）</p>
+<h1>ネットワークの用語解説（3）｜ロードバランサー・可用性・冗長化 わかりやすく</h1>
+<p class="lead">TCP/IP、DNS、クラウドの基礎に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=network">📚 ネットワークの単語カード</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/network-01.html">ネットワークの用語解説（1）</a>／<a href="/wordbook/kaisetsu/network-02.html">ネットワークの用語解説（2）</a>／<a href="/wordbook/kaisetsu/network-03.html">ネットワークの用語解説（3）</a></p>
+<section class="term-box" id="c-network-051">
+<h3>ロードバランサー</h3>
+<p class="term-back">アクセスを複数サーバーに分散する仕組み</p>
+<p class="term-exp">負荷分散と可用性向上を担う。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-051">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-052">
+<h3>可用性</h3>
+<p class="term-back">システムが使える状態を保つ度合い</p>
+<p class="term-exp">稼働率で表す。冗長化で高める。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-052">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-053">
+<h3>冗長化</h3>
+<p class="term-back">予備を用意して故障に備える設計</p>
+<p class="term-exp">単一障害点をなくす考え方。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-053">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-054">
+<h3>単一障害点（SPOF）</h3>
+<p class="term-back">そこが壊れると全体が止まる箇所</p>
+<p class="term-exp">設計レビューで洗い出す対象。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-054">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-055">
+<h3>バックアップ（インフラ）</h3>
+<p class="term-back">障害に備えたデータ・システムの複製</p>
+<p class="term-exp">3-2-1ルールなどが知られる。復旧訓練まで含める。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-055">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-056">
+<h3>災害対策（DR）</h3>
+<p class="term-back">大規模障害時の復旧計画</p>
+<p class="term-exp">別拠点への複製や切り替え手順を定める。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-056">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-057">
+<h3>監視（モニタリング）</h3>
+<p class="term-back">システムの状態を継続的に見張ること</p>
+<p class="term-exp">異常検知とアラートが目的。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-057">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-058">
+<h3>ログ管理</h3>
+<p class="term-back">動作記録を集約・保管・分析すること</p>
+<p class="term-exp">障害調査とセキュリティ監査の基盤。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-058">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-059">
+<h3>IoTデバイスの通信</h3>
+<p class="term-back">センサー等がデータを送る仕組み</p>
+<p class="term-exp">省電力プロトコルやエッジ処理と組み合わせる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-059">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-060">
+<h3>5G</h3>
+<p class="term-back">第5世代移動通信システム</p>
+<p class="term-exp">高速・低遅延・多数同時接続が特徴。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-060">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-061">
+<h3>エッジコンピューティング</h3>
+<p class="term-back">データ発生源の近くで処理する方式</p>
+<p class="term-exp">遅延削減と通信量削減が狙い。エッジAIと親和性が高い。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-061">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/network-02.html">← ネットワークの用語解説（2）</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=network">📚 ネットワークの単語カードで覚える</a>／<a href="/drill/network.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

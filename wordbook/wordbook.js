@@ -1,0 +1,206 @@
+/* AIぱぐお 単語帳UI（受験の確定仕様を踏襲）
+   表裏自由行き来／次へ・前へ（カード左右矢印）／☆★自作単語帳切替／解説はこちら（大）／
+   まだ（赤）・答えを見る・覚えた（緑）／未習得のみ・シャッフルはチェックボックス／
+   全画面はカード上部固定＋下部コマンド固定・左上「元の画面に戻す」常時表示／
+   スライダー（現在〜総数ドラッグ）／表裏逆転チェック／コイン共通 */
+(function(){
+"use strict";
+var DATA = window.WB_DATA;           // {sets:[{id,name,desc}], cards:[{uid,set,term,back,kaisetsu}]}
+var P = window.PugAI;
+var $ = function(id){ return document.getElementById(id); };
+
+var params = new URLSearchParams(location.search);
+var currentSet = params.get("set") || "starred";
+var startCard = params.get("card") || "";
+var queue = [];      // 表示中のカード配列
+var idx = 0;
+var flipped = false;
+var completedFired = false;
+
+function setName(id){
+  if(id === "starred") return "⭐︎自作単語帳";
+  if(id === "all") return "全カード";
+  if(id === "gkentei") return "G検定シラバス範囲";
+  var s = DATA.sets.find(function(x){ return x.id === id; });
+  return s ? s.name : id;
+}
+function cardsFor(id){
+  if(id === "starred") return DATA.cards.filter(function(c){ return P.isStarred(c.uid); });
+  if(id === "all") return DATA.cards.slice();
+  if(id === "gkentei") return DATA.cards.filter(function(c){ return DATA.gkSets.indexOf(c.set) !== -1; });
+  return DATA.cards.filter(function(c){ return c.set === id; });
+}
+function shuffleArr(a){
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function buildQueue(keepUid){
+  var list = cardsFor(currentSet);
+  if($("opt-unlearned").checked){
+    list = list.filter(function(c){ return P.state.marks[c.uid] !== "known"; });
+  }
+  if($("opt-shuffle").checked) shuffleArr(list);
+  queue = list;
+  idx = 0;
+  completedFired = false;
+  if(keepUid){
+    var i = queue.findIndex(function(c){ return c.uid === keepUid; });
+    if(i >= 0) idx = i;
+  }
+  flipped = false;
+  render();
+}
+function current(){ return queue[idx] || null; }
+function reverse(){ return $("opt-reverse").checked; }
+
+function renderStatus(){
+  var st = P.statusText();
+  $("coin-count").textContent = st.coins;
+  $("streak-count").textContent = st.streak;
+  $("mission-text").textContent =
+    "今日のミッション：裏面 " + st.missionFlips + "/10枚・覚えた " + st.missionKnown + "/5枚（達成で各+10コイン）";
+  var known = DATA.cards.filter(function(c){ return P.state.marks[c.uid] === "known"; }).length;
+  $("known-count").textContent = known;
+  $("star-count").textContent = P.state.starred.length;
+}
+function render(){
+  renderStatus();
+  var card = current();
+  var empty = $("wb-empty"), stage = $("wb-stage");
+  if(!card){
+    stage.style.display = "none";
+    empty.style.display = "block";
+    if(currentSet === "starred" && P.state.starred.length === 0){
+      $("wb-empty-text").innerHTML = "自作単語帳はまだ空です。<br>カード右上の「☆ 自作単語帳に入れる」で、覚えたいカードだけ集められます。まずは下のセットから始めてみましょう。";
+    }else if($("opt-unlearned").checked){
+      $("wb-empty-text").innerHTML = "この範囲はすべて「覚えた」になっています。🎉<br>「未習得のみ」のチェックを外すと復習できます。";
+    }else{
+      $("wb-empty-text").textContent = "表示できるカードがありません。";
+    }
+    return;
+  }
+  empty.style.display = "none";
+  stage.style.display = "block";
+  var front = reverse() ? card.back : card.term;
+  var back  = reverse() ? card.term : card.back;
+  $("card-setname").textContent = setName(card.set) + (P.state.marks[card.uid] === "known" ? "　✅覚えた" : P.state.marks[card.uid] === "learning" ? "　🔁まだ" : "");
+  $("card-front").textContent = front;
+  $("card-back").textContent = back;
+  $("card-back").style.display = flipped ? "block" : "none";
+  $("card-hint").textContent = flipped ? "カードをタップで表に戻る" : "カードをタップで答えを見る";
+  var star = P.isStarred(card.uid);
+  var sb = $("star-btn");
+  sb.textContent = star ? "★ 自作単語帳から外す" : "☆ 自作単語帳に入れる";
+  sb.setAttribute("aria-pressed", star ? "true" : "false");
+  $("kaisetsu-link").href = card.kaisetsu;
+  $("kaisetsu-link").textContent = "📖 「" + card.term + "」の解説はこちら";
+  $("drill-link").href = "/drill/" + card.set + ".html";
+  $("drill-link").textContent = "⭕ " + setName(card.set) + "の一問一答ドリルで試す";
+  var total = queue.length;
+  $("count-text").textContent = (idx + 1) + " / " + total + "枚";
+  $("progress-bar").style.width = (total ? ((idx + 1) / total * 100) : 0) + "%";
+  var slider = $("pos-slider");
+  slider.max = total;
+  slider.value = idx + 1;
+  $("slider-label").textContent = (idx + 1) + " / " + total;
+  $("prev-btn").disabled = idx <= 0;
+  $("next-btn").disabled = idx >= total - 1;
+}
+function flip(toBack){
+  var card = current(); if(!card) return;
+  var next = (typeof toBack === "boolean") ? toBack : !flipped;
+  if(next && !flipped) P.onFlip(card.uid);
+  flipped = next;
+  render();
+}
+function move(delta){
+  var ni = idx + delta;
+  if(ni < 0 || ni >= queue.length) return;
+  idx = ni; flipped = false;
+  render();
+}
+function mark(kind){
+  var card = current(); if(!card) return;
+  P.state.marks[card.uid] = kind;
+  P.save();
+  if(kind === "known") P.onKnown(card.uid); else P.onLearning();
+  if(idx >= queue.length - 1){
+    if(!completedFired){
+      completedFired = true;
+      P.onComplete(currentSet);
+      P.toast("🎉 この範囲を最後まで終えました！");
+    }
+    render();
+  }else{
+    move(1);
+  }
+}
+function initSelect(){
+  var sel = $("set-select");
+  var opts = [
+    ["starred", "⭐︎自作単語帳（自分で集めたカード）"],
+    ["all", "全カード（AI・プログラミング）"],
+    ["gkentei", "G検定シラバス範囲"]
+  ];
+  DATA.sets.forEach(function(s){ opts.push([s.id, s.name]); });
+  sel.innerHTML = opts.map(function(o){
+    return '<option value="' + o[0] + '">' + o[1] + "</option>";
+  }).join("");
+  if(!opts.some(function(o){ return o[0] === currentSet; })) currentSet = "starred";
+  sel.value = currentSet;
+  sel.addEventListener("change", function(){
+    currentSet = sel.value;
+    buildQueue();
+    history.replaceState(null, "", "/wordbook/?set=" + encodeURIComponent(currentSet));
+  });
+}
+function init(){
+  initSelect();
+  $("flashcard").addEventListener("click", function(e){
+    if(e.target.closest("button") || e.target.closest("a")) return;
+    flip();
+  });
+  $("star-btn").addEventListener("click", function(e){
+    e.stopPropagation();
+    var card = current(); if(!card) return;
+    var added = P.toggleStar(card.uid);
+    P.toast(added ? "⭐︎自作単語帳に入れました" : "自作単語帳から外しました");
+    if(currentSet === "starred" && !added) buildQueue();
+    else render();
+  });
+  $("prev-btn").addEventListener("click", function(){ move(-1); });
+  $("next-btn").addEventListener("click", function(){ move(1); });
+  $("btn-learning").addEventListener("click", function(){ mark("learning"); });
+  $("btn-flip").addEventListener("click", function(){ flip(true); });
+  $("btn-known").addEventListener("click", function(){ mark("known"); });
+  ["opt-unlearned","opt-shuffle"].forEach(function(id){
+    $(id).addEventListener("change", function(){ buildQueue(); });
+  });
+  $("opt-reverse").addEventListener("change", function(){ flipped = false; render(); });
+  $("pos-slider").addEventListener("input", function(e){
+    idx = Math.max(0, Math.min(queue.length - 1, Number(e.target.value) - 1));
+    flipped = false;
+    render();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if(e.key === "ArrowRight") move(1);
+    else if(e.key === "ArrowLeft") move(-1);
+    else if(e.key === " "){ e.preventDefault(); flip(); }
+  });
+  // 全画面：カード上部固定＋下部コマンド固定、左上に「元の画面に戻す」常時表示
+  $("fs-open").addEventListener("click", function(){
+    document.body.classList.add("wb-fullscreen");
+    window.scrollTo(0,0);
+  });
+  $("fs-close").addEventListener("click", function(){
+    document.body.classList.remove("wb-fullscreen");
+  });
+  document.addEventListener("paguo-coins", renderStatus);
+  buildQueue(startCard || null);
+}
+document.addEventListener("DOMContentLoaded", init);
+})();

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python基礎の用語解説（1）｜Python・変数・代入 わかりやすく</title>
+<meta name="description" content="Python基礎の用語解説。Python・変数・代入など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/python-01.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Python基礎の用語解説（1）｜Python・変数・代入 わかりやすく">
+<meta property="og:description" content="Python基礎の用語解説。Python・変数・代入など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/python-01.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ Python基礎の用語解説（1）</p>
+<h1>Python基礎の用語解説（1）｜Python・変数・代入 わかりやすく</h1>
+<p class="lead">文法、データ型、関数、ライブラリの基礎に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=python">📚 Python基礎の単語カード</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/python-01.html">Python基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/python-02.html">Python基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/python-03.html">Python基礎の用語解説（3）</a>／<a href="/wordbook/kaisetsu/python-04.html">Python基礎の用語解説（4）</a></p>
+<section class="term-box" id="c-python-001">
+<h3>Python</h3>
+<p class="term-back">読みやすさを重視した汎用プログラミング言語</p>
+<p class="term-exp">AI・データ分析・Web・自動化まで用途が広い。初心者の入口としても定番。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-001">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-002">
+<h3>変数</h3>
+<p class="term-back">値を入れて名前で参照できる箱</p>
+<p class="term-exp">x = 10 のように代入する。再代入で中身を変えられる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-002">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-003">
+<h3>代入</h3>
+<p class="term-back">変数に値を入れる操作</p>
+<p class="term-exp">= は等号ではなく代入。比較は == を使う。初学者の最頻出ミス。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-003">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-004">
+<h3>データ型</h3>
+<p class="term-back">値の種類（数値・文字列・真偽値など）</p>
+<p class="term-exp">型によってできる操作が変わる。type()で確認できる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-004">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-005">
+<h3>整数型（int）</h3>
+<p class="term-back">小数点のない数値の型</p>
+<p class="term-exp">個数や回数に使う。割り算 / の結果は浮動小数点になる点に注意。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-005">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-006">
+<h3>浮動小数点型（float）</h3>
+<p class="term-back">小数を含む数値の型</p>
+<p class="term-exp">金額など厳密さが要る計算では誤差に注意し、Decimal等を検討する。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-006">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-007">
+<h3>文字列型（str）</h3>
+<p class="term-back">文字の並びを表す型</p>
+<p class="term-exp">引用符で囲む。+ で連結、f文字列で埋め込みができる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-007">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-008">
+<h3>真偽値型（bool）</h3>
+<p class="term-back">TrueかFalseの二値を表す型</p>
+<p class="term-exp">条件分岐の判定に使う。比較演算の結果はboolになる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-008">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-python-009">
+<h3>リスト</h3>
+<p class="term-back">順序付きで複数要素を持てる型</p>
+<p class="term-exp">[]で作る。追加・削除・並び替えが可能。最もよく使う型。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-009">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-010">
+<h3>タプル</h3>
+<p class="term-back">変更できない順序付きの集まり</p>
+<p class="term-exp">()で作る。座標など変えたくない組に使う。リストとの違いは変更可否。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-010">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-011">
+<h3>辞書（dict）</h3>
+<p class="term-back">キーと値のペアで持つ型</p>
+<p class="term-exp">{}で作る。名前で引けるため設定や集計に便利。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-011">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-012">
+<h3>集合（set）</h3>
+<p class="term-back">重複のない要素の集まり</p>
+<p class="term-exp">重複除去や共通要素の判定に使う。順序は保証されない。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-012">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-013">
+<h3>インデックス</h3>
+<p class="term-back">リスト等の位置番号</p>
+<p class="term-exp">0から数える。-1は末尾を指す。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-013">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-014">
+<h3>スライス</h3>
+<p class="term-back">リストや文字列の一部を切り取る記法</p>
+<p class="term-exp">[1:3]のように書く。終端は含まない点に注意。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-014">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-015">
+<h3>条件分岐（if文）</h3>
+<p class="term-back">条件によって処理を分ける構文</p>
+<p class="term-exp">if / elif / else で書く。インデントで範囲を示す。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-015">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-016">
+<h3>インデント</h3>
+<p class="term-back">行頭の空白でブロックを示すPythonの仕組み</p>
+<p class="term-exp">波括弧の代わり。ずれているとエラーになる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-016">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-017">
+<h3>for文</h3>
+<p class="term-back">要素を順に取り出して繰り返す構文</p>
+<p class="term-exp">リストやrange()と組み合わせる。繰り返しの基本。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-017">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-018">
+<h3>while文</h3>
+<p class="term-back">条件が真の間繰り返す構文</p>
+<p class="term-exp">終了条件を誤ると無限ループになる。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-018">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-019">
+<h3>range関数</h3>
+<p class="term-back">連続した整数列を作る関数</p>
+<p class="term-exp">range(5)は0〜4。for文とセットで使う。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-019">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-020">
+<h3>関数</h3>
+<p class="term-back">処理をまとめて名前を付け再利用できる仕組み</p>
+<p class="term-exp">defで定義し、引数を受け取り戻り値を返す。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-020">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-021">
+<h3>引数</h3>
+<p class="term-back">関数に渡す入力値</p>
+<p class="term-exp">位置引数とキーワード引数がある。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-021">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-022">
+<h3>戻り値</h3>
+<p class="term-back">関数が返す結果</p>
+<p class="term-exp">returnで返す。書かなければNoneが返る。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-022">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-023">
+<h3>None</h3>
+<p class="term-back">値がないことを表す特別な値</p>
+<p class="term-exp">他言語のnullに相当。判定は is None が定石。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-023">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-024">
+<h3>クラス</h3>
+<p class="term-back">オブジェクトの設計図</p>
+<p class="term-exp">属性とメソッドをまとめる。オブジェクト指向の基本単位。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-024">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-python-025">
+<h3>オブジェクト（インスタンス）</h3>
+<p class="term-back">クラスから作られた実体</p>
+<p class="term-exp">設計図（クラス）と実物（インスタンス）の区別が第一歩。</p>
+<p class="term-links"><a href="/wordbook/?set=python&card=python-025">📚 単語カードで覚える</a>／<a href="/drill/python.html">⭕ Python基礎の一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/python-02.html">Python基礎の用語解説（2）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=python">📚 Python基礎の単語カードで覚える</a>／<a href="/drill/python.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

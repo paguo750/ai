@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネットワークの用語解説（2）｜グローバルIPアドレス・DHCP・ゲートウェイ わかりやすく</title>
+<meta name="description" content="ネットワークの用語解説。グローバルIPアドレス・DHCP・ゲートウェイなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/network-02.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ネットワークの用語解説（2）｜グローバルIPアドレス・DHCP・ゲートウェイ わかりやすく">
+<meta property="og:description" content="ネットワークの用語解説。グローバルIPアドレス・DHCP・ゲートウェイなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/network-02.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ ネットワークの用語解説（2）</p>
+<h1>ネットワークの用語解説（2）｜グローバルIPアドレス・DHCP・ゲートウェイ わかりやすく</h1>
+<p class="lead">TCP/IP、DNS、クラウドの基礎に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=network">📚 ネットワークの単語カード</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/network-01.html">ネットワークの用語解説（1）</a>／<a href="/wordbook/kaisetsu/network-02.html">ネットワークの用語解説（2）</a>／<a href="/wordbook/kaisetsu/network-03.html">ネットワークの用語解説（3）</a></p>
+<section class="term-box" id="c-network-026">
+<h3>グローバルIPアドレス</h3>
+<p class="term-back">インターネット上で一意なIPアドレス</p>
+<p class="term-exp">外部公開サーバーに必要。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-026">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-027">
+<h3>DHCP</h3>
+<p class="term-back">IPアドレスを自動配布する仕組み</p>
+<p class="term-exp">接続するだけで通信できるのはこのおかげ。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-027">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-028">
+<h3>ゲートウェイ</h3>
+<p class="term-back">外部ネットワークへの出口となる機器</p>
+<p class="term-exp">通常はルーターが担う。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-028">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-029">
+<h3>帯域幅</h3>
+<p class="term-back">単位時間に送れるデータ量</p>
+<p class="term-exp">回線速度の上限。混雑時は実効速度が落ちる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-029">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-030">
+<h3>レイテンシ（通信）</h3>
+<p class="term-back">通信の遅延時間</p>
+<p class="term-exp">オンライン会議やゲームの体感に影響する。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-030">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-031">
+<h3>ping</h3>
+<p class="term-back">相手への到達性と遅延を測るコマンド</p>
+<p class="term-exp">疎通確認の第一手。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-031">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-032">
+<h3>traceroute</h3>
+<p class="term-back">通信経路を表示するコマンド</p>
+<p class="term-exp">どこで遅延・遮断が起きているか探る。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-032">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-033">
+<h3>メールプロトコル</h3>
+<p class="term-back">SMTP（送信）、POP3・IMAP（受信）の規約</p>
+<p class="term-exp">IMAPはサーバー上で管理し複数端末で同期できる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-033">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-network-034">
+<h3>FTP/SFTP</h3>
+<p class="term-back">ファイル転送のプロトコル</p>
+<p class="term-exp">SFTPは暗号化版。現在は暗号化が前提。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-034">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-035">
+<h3>SSH</h3>
+<p class="term-back">暗号化された遠隔操作のプロトコル</p>
+<p class="term-exp">サーバー管理の標準手段。鍵認証が推奨。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-035">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-036">
+<h3>公開鍵暗号方式</h3>
+<p class="term-back">公開鍵と秘密鍵のペアを使う暗号方式</p>
+<p class="term-exp">暗号化・署名・鍵交換に使う。現代セキュリティの基盤。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-036">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-037">
+<h3>共通鍵暗号方式</h3>
+<p class="term-back">同じ鍵で暗号化と復号を行う方式</p>
+<p class="term-exp">高速だが鍵の受け渡しが課題。公開鍵方式と組み合わせる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-037">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-038">
+<h3>TLS</h3>
+<p class="term-back">通信を暗号化するプロトコル</p>
+<p class="term-exp">HTTPSの中身。証明書で相手の正当性も確認する。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-038">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-039">
+<h3>電子証明書</h3>
+<p class="term-back">公開鍵の正当性を第三者が保証する仕組み</p>
+<p class="term-exp">認証局（CA）が発行する。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-039">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-040">
+<h3>認証局（CA）</h3>
+<p class="term-back">電子証明書を発行する機関</p>
+<p class="term-exp">信頼の起点。ブラウザが対応CAを保持する。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-040">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-041">
+<h3>クラウドコンピューティング</h3>
+<p class="term-back">ネット経由で計算資源を借りる形態</p>
+<p class="term-exp">必要な分だけ使え、初期投資を抑えられる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-041">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-042">
+<h3>IaaS</h3>
+<p class="term-back">サーバー等の基盤を借りるクラウド形態</p>
+<p class="term-exp">自由度が高い分、運用責任も大きい。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-042">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-043">
+<h3>PaaS</h3>
+<p class="term-back">アプリ実行基盤を借りるクラウド形態</p>
+<p class="term-exp">インフラ管理を任せて開発に集中できる。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-043">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-044">
+<h3>SaaS</h3>
+<p class="term-back">ソフトウェアそのものを借りる形態</p>
+<p class="term-exp">メールや会計ソフトなど。導入が速い。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-044">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-045">
+<h3>オンプレミス</h3>
+<p class="term-back">自社で設備を持って運用する形態</p>
+<p class="term-exp">クラウドと対比される。統制とコストの判断。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-045">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-046">
+<h3>仮想化</h3>
+<p class="term-back">1台の物理機器を複数台に見せる技術</p>
+<p class="term-exp">クラウドの土台。資源の有効活用に効く。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-046">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-047">
+<h3>コンテナ</h3>
+<p class="term-back">アプリと依存環境をまとめた実行単位</p>
+<p class="term-exp">Dockerが代表。「自分の環境では動く」問題を減らす。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-047">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-048">
+<h3>Docker</h3>
+<p class="term-back">コンテナを作り動かす代表的ツール</p>
+<p class="term-exp">開発と本番の環境差をなくす。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-048">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-049">
+<h3>Kubernetes</h3>
+<p class="term-back">コンテナ群を管理・自動運用する基盤</p>
+<p class="term-exp">大規模サービスの標準。学習コストは高め。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-049">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-network-050">
+<h3>サーバーレス</h3>
+<p class="term-back">サーバー管理なしで関数単位に実行する形態</p>
+<p class="term-exp">使った分だけ課金。イベント駆動処理に向く。</p>
+<p class="term-links"><a href="/wordbook/?set=network&card=network-050">📚 単語カードで覚える</a>／<a href="/drill/network.html">⭕ ネットワークの一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/network-01.html">← ネットワークの用語解説（1）</a><a href="/wordbook/kaisetsu/network-03.html">ネットワークの用語解説（3）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=network">📚 ネットワークの単語カードで覚える</a>／<a href="/drill/network.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

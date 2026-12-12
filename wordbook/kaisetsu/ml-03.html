@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械学習の用語解説（3）｜正規化・標準化・ワンホットエンコーディング・特徴量エンジニアリング わかりやすく</title>
+<meta name="description" content="機械学習の用語解説。正規化・標準化・ワンホットエンコーディング・特徴量エンジニアリングなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/ml-03.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="機械学習の用語解説（3）｜正規化・標準化・ワンホットエンコーディング・特徴量エンジニアリング わかりやすく">
+<meta property="og:description" content="機械学習の用語解説。正規化・標準化・ワンホットエンコーディング・特徴量エンジニアリングなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/ml-03.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/ai/">生成AI・AI用語</a> ＞ 機械学習の用語解説（3）</p>
+<h1>機械学習の用語解説（3）｜正規化・標準化・ワンホットエンコーディング・特徴量エンジニアリング わかりやすく</h1>
+<p class="lead">教師あり・なし学習、評価、過学習などの基礎に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></p>
+<section class="term-box" id="c-ml-051">
+<h3>正規化・標準化</h3>
+<p class="term-back">数値の尺度をそろえる変換</p>
+<p class="term-exp">単位の違う項目を公平に扱うため。手法により必須度が変わる。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-051">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-052">
+<h3>ワンホットエンコーディング</h3>
+<p class="term-back">カテゴリを0/1の列に展開する変換</p>
+<p class="term-exp">「東京・大阪」を数値化する定番。カテゴリ数が多いと列が膨らむ。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-052">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-053">
+<h3>特徴量エンジニアリング</h3>
+<p class="term-back">予測に効く特徴量を設計・作成する作業</p>
+<p class="term-exp">表形式データでは勝敗を分ける。ドメイン知識が活きる工程。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-053">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-054">
+<h3>アンサンブル学習</h3>
+<p class="term-back">複数モデルを組み合わせて性能を上げる手法</p>
+<p class="term-exp">ランダムフォレストやブースティングが代表。単体より安定する。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-054">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-055">
+<h3>バギング</h3>
+<p class="term-back">データを復元抽出して複数モデルを作り平均・多数決する方法</p>
+<p class="term-exp">ランダムフォレストの土台。ばらつき（分散）を減らす。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-055">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-056">
+<h3>ブースティング</h3>
+<p class="term-back">誤りを重点的に学ぶモデルを順に積む方法</p>
+<p class="term-exp">勾配ブースティングが代表。偏り（バイアス）を減らす方向。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-056">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-057">
+<h3>バイアス・バリアンス分解</h3>
+<p class="term-back">誤差を偏りとばらつきに分けて考える枠組み</p>
+<p class="term-exp">単純すぎる／複雑すぎるの診断に使う。過学習・未学習と対応。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-057">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-058">
+<h3>転移学習</h3>
+<p class="term-back">学習済みモデルを別タスクに流用する手法</p>
+<p class="term-exp">少量データでも高精度を狙える。画像・言語の両方で主流。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-058">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-ml-059">
+<h3>ファインチューニング</h3>
+<p class="term-back">学習済みモデルを自分のデータで追加学習すること</p>
+<p class="term-exp">転移学習の実践形。LLMを自社用途に寄せる際にも使う。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-059">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-060">
+<h3>事前学習</h3>
+<p class="term-back">大量データで汎用的な知識を先に学ばせる工程</p>
+<p class="term-exp">LLMや画像モデルの土台作り。その後にファインチューニングする。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-060">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-061">
+<h3>ゼロショット学習</h3>
+<p class="term-back">例を見せずにタスクをこなすこと</p>
+<p class="term-exp">LLMが指示だけで翻訳や分類をするのが典型。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-061">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-062">
+<h3>Few-shot学習</h3>
+<p class="term-back">少数の例を見せてタスクをこなさせること</p>
+<p class="term-exp">プロンプトに例を2〜3個入れる手法。ゼロショットとの対比。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-062">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-063">
+<h3>能動学習</h3>
+<p class="term-back">モデルが苦手なデータを選んでラベル付けを依頼する手法</p>
+<p class="term-exp">限られたアノテーション予算を効率よく使う。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-063">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-064">
+<h3>オンライン学習</h3>
+<p class="term-back">データが来るたびに少しずつ更新する学習</p>
+<p class="term-exp">変化の速いデータ向き。一括学習（バッチ学習）と対比。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-064">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-065">
+<h3>バッチ学習</h3>
+<p class="term-back">まとめたデータで一括して学習する方法</p>
+<p class="term-exp">安定するが最新データの反映は遅れる。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-065">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-066">
+<h3>ミニバッチ</h3>
+<p class="term-back">データを小さな塊に分けて順に学習する単位</p>
+<p class="term-exp">勾配降下法の実践形。バッチサイズが学習の安定性に影響する。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-066">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-067">
+<h3>エポック</h3>
+<p class="term-back">学習データを一巡する単位</p>
+<p class="term-exp">「10エポック」は全データを10周した意味。回しすぎは過学習。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-067">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-068">
+<h3>早期終了（Early Stopping）</h3>
+<p class="term-back">検証性能が悪化したら学習を止める過学習対策</p>
+<p class="term-exp">シンプルで効果的。検証データの監視が前提。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-068">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-069">
+<h3>ドロップアウト</h3>
+<p class="term-back">学習時に一部のユニットをランダムに無効化する正則化</p>
+<p class="term-exp">共適応を防ぎ汎化を上げる。ディープラーニングの定番。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-069">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-070">
+<h3>データ拡張（Data Augmentation）</h3>
+<p class="term-back">回転・反転などで学習データを人工的に増やす手法</p>
+<p class="term-exp">画像で特に有効。意味が変わる変換は避ける。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-070">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-071">
+<h3>時系列予測</h3>
+<p class="term-back">時間の流れに沿ったデータの将来を予測するタスク</p>
+<p class="term-exp">需要予測など。過去と未来の情報漏れに注意する評価設計が要。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-071">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-072">
+<h3>リーケージ（情報漏れ）</h3>
+<p class="term-back">本来使えない未来・正解の情報が学習に混入すること</p>
+<p class="term-exp">評価が不当に良く見える事故。実務で頻発する落とし穴。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-072">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-073">
+<h3>ベースライン</h3>
+<p class="term-back">比較の基準となる単純な手法・モデル</p>
+<p class="term-exp">まず単純な方法で基準を作り、複雑なモデルの改善幅を測る。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-073">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-074">
+<h3>A/Bテスト</h3>
+<p class="term-back">2案をランダムに振り分けて効果を比べる実験</p>
+<p class="term-exp">AI導入効果の検証にも使う。統計的な有意性の確認が前提。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-074">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ml-075">
+<h3>因果推論</h3>
+<p class="term-back">相関ではなく原因と結果の関係を推定する手法</p>
+<p class="term-exp">「AI導入で売上が上がったか」の検証など。相関との区別が重要。</p>
+<p class="term-links"><a href="/wordbook/?set=ml&card=ml-075">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/ml-02.html">← 機械学習の用語解説（2）</a><a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong>（大規模言語モデル、Transformer、RAG、エージェント）<br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li>
+</ul>
+<p><a href="/wordbook/?set=ml">📚 機械学習の単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 一問一答ドリルで試す</a>／<a href="/ai/">生成AI・AI用語ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

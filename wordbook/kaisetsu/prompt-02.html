@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロンプト・AI活用の用語解説（2）｜曖昧さの排除・前提条件の共有・分割統治（タスク分割） わかりやすく</title>
+<meta name="description" content="プロンプト・AI活用の用語解説。曖昧さの排除・前提条件の共有・分割統治（タスク分割）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/prompt-02.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="プロンプト・AI活用の用語解説（2）｜曖昧さの排除・前提条件の共有・分割統治（タスク分割） わかりやすく">
+<meta property="og:description" content="プロンプト・AI活用の用語解説。曖昧さの排除・前提条件の共有・分割統治（タスク分割）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/prompt-02.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/ai/">生成AI・AI用語</a> ＞ プロンプト・AI活用の用語解説（2）</p>
+<h1>プロンプト・AI活用の用語解説（2）｜曖昧さの排除・前提条件の共有・分割統治（タスク分割） わかりやすく</h1>
+<p class="lead">指示の書き方と仕事での使いこなしに関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html">プロンプト・AI活用の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prompt-02.html">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html">プロンプト・AI活用の用語解説（3）</a></p>
+<section class="term-box" id="c-prompt-026">
+<h3>曖昧さの排除</h3>
+<p class="term-back">「いい感じに」ではなく基準を数値や例で示すこと</p>
+<p class="term-exp">AIは空気を読まない。基準提示が品質管理。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-026">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-027">
+<h3>前提条件の共有</h3>
+<p class="term-back">背景・目的・制約を先に伝えること</p>
+<p class="term-exp">文脈が多いほど的外れが減る。機密との線引きは必要。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-027">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-028">
+<h3>分割統治（タスク分割）</h3>
+<p class="term-back">大きな仕事を小さな指示に分ける進め方</p>
+<p class="term-exp">各段階で確認でき、手戻りが減る。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-028">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-029">
+<h3>比較表の作成指示</h3>
+<p class="term-back">選択肢と評価軸を指定して比較させる指示</p>
+<p class="term-exp">評価軸を自分で決めることが意思決定の質を決める。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-029">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-030">
+<h3>リスク洗い出し</h3>
+<p class="term-back">計画の弱点や想定外を列挙させる使い方</p>
+<p class="term-exp">プレモーテム（事前検死）の補助として有効。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-030">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-031">
+<h3>顧客対応文の下書き</h3>
+<p class="term-back">問い合わせへの返信案を作らせる使い方</p>
+<p class="term-exp">最終送信は人が確認。謝罪や金銭が絡む文面は特に慎重に。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-031">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-032">
+<h3>FAQ作成</h3>
+<p class="term-back">想定質問と回答の下書きを作らせる使い方</p>
+<p class="term-exp">実際の問い合わせ履歴を材料にすると実用度が上がる。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-032">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-033">
+<h3>マニュアル作成補助</h3>
+<p class="term-back">手順を文章化・構造化させる使い方</p>
+<p class="term-exp">現場の暗黙知を言葉にする壁打ち相手として効く。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-033">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-prompt-034">
+<h3>研修資料の作成</h3>
+<p class="term-back">構成案や演習問題を作らせる使い方</p>
+<p class="term-exp">対象者のレベル指定が鍵。内容の正確性確認は担当者。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-034">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-035">
+<h3>面接・商談のロールプレイ</h3>
+<p class="term-back">相手役をAIに演じさせて練習する使い方</p>
+<p class="term-exp">想定質問の幅出しに有効。本番の空気感までは再現できない。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-035">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-036">
+<h3>読書・資料の深掘り</h3>
+<p class="term-back">資料を渡して質問しながら理解を深める使い方</p>
+<p class="term-exp">RAG型ツールの典型用途。出典箇所の確認とセットで。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-036">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-037">
+<h3>プロンプト共有・資産化</h3>
+<p class="term-back">うまくいった指示をチームで共有・再利用すること</p>
+<p class="term-exp">個人技から組織の資産へ。テンプレート集の整備が進む。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-037">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-038">
+<h3>AI利用の記録</h3>
+<p class="term-back">どの業務にどう使ったかを残す運用</p>
+<p class="term-exp">効果測定とトラブル時の追跡に役立つ。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-038">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-039">
+<h3>入力禁止情報</h3>
+<p class="term-back">AIに入れてはいけない情報の範囲</p>
+<p class="term-exp">個人情報・未公開情報・認証情報など。社内ルールの核。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-039">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-040">
+<h3>出力の著作権確認</h3>
+<p class="term-back">生成物が他者の権利を侵害しないか確かめる工程</p>
+<p class="term-exp">商用利用では特に重要。類似性の確認も含む。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-040">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-041">
+<h3>ファクトチェック</h3>
+<p class="term-back">生成内容の事実関係を一次情報で確かめること</p>
+<p class="term-exp">数値・日付・固有名詞・引用は重点確認項目。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-041">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-042">
+<h3>出典の要求</h3>
+<p class="term-back">根拠となる情報源を示させる指示</p>
+<p class="term-exp">示された出典自体が実在するか確認するまでがセット。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-042">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-043">
+<h3>確信度の確認</h3>
+<p class="term-back">AIに自信の程度や不確実な箇所を示させる指示</p>
+<p class="term-exp">鵜呑み防止の補助。ただし自己申告は当てにしすぎない。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-043">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-044">
+<h3>複数案の生成</h3>
+<p class="term-back">案を複数出させて比較・組み合わせる使い方</p>
+<p class="term-exp">1案目に引っ張られないための工夫。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-044">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-045">
+<h3>トーン指定</h3>
+<p class="term-back">丁寧・簡潔・親しみやすいなど文体を指定すること</p>
+<p class="term-exp">相手と場面に合わせる。ブランドの声の統一にも使う。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-045">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-046">
+<h3>文字数・分量指定</h3>
+<p class="term-back">出力の長さを具体的に指定すること</p>
+<p class="term-exp">「300字程度」など。厳密な字数制御は苦手な点に注意。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-046">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-047">
+<h3>禁止表現の指定</h3>
+<p class="term-back">使ってほしくない言葉や言い回しを指定すること</p>
+<p class="term-exp">誇大表現や専門用語の回避などに使う。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-047">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-048">
+<h3>構造化出力</h3>
+<p class="term-back">JSONなど機械処理しやすい形で出力させること</p>
+<p class="term-exp">システム連携の基本。形式崩れへの対策も設計する。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-048">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-049">
+<h3>マルチターン対話</h3>
+<p class="term-back">複数回のやり取りで詰めていく使い方</p>
+<p class="term-exp">文脈が積み上がる反面、長くなると前提がぶれることがある。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-049">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prompt-050">
+<h3>新規チャットの使い分け</h3>
+<p class="term-back">話題ごとに会話を分ける運用</p>
+<p class="term-exp">文脈の混線を防ぎ、回答の精度を保つ。</p>
+<p class="term-links"><a href="/wordbook/?set=prompt&card=prompt-050">📚 単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/prompt-01.html">← プロンプト・AI活用の用語解説（1）</a><a href="/wordbook/kaisetsu/prompt-03.html">プロンプト・AI活用の用語解説（3）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カードで覚える</a>／<a href="/drill/prompt.html">⭕ 一問一答ドリルで試す</a>／<a href="/ai/">生成AI・AI用語ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

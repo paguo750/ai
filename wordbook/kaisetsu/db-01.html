@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データベースの用語解説（1）｜データベース・リレーショナルデータベース（RDB）・テーブル わかりやすく</title>
+<meta name="description" content="データベースの用語解説。データベース・リレーショナルデータベース（RDB）・テーブルなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/db-01.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="データベースの用語解説（1）｜データベース・リレーショナルデータベース（RDB）・テーブル わかりやすく">
+<meta property="og:description" content="データベースの用語解説。データベース・リレーショナルデータベース（RDB）・テーブルなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/db-01.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ データベースの用語解説（1）</p>
+<h1>データベースの用語解説（1）｜データベース・リレーショナルデータベース（RDB）・テーブル わかりやすく</h1>
+<p class="lead">SQL、テーブル設計、トランザクションに関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=db">📚 データベースの単語カード</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/db-01.html">データベースの用語解説（1）</a>／<a href="/wordbook/kaisetsu/db-02.html">データベースの用語解説（2）</a>／<a href="/wordbook/kaisetsu/db-03.html">データベースの用語解説（3）</a></p>
+<section class="term-box" id="c-db-001">
+<h3>データベース</h3>
+<p class="term-back">データを整理して蓄積・検索できる仕組み</p>
+<p class="term-exp">Excelとの違いは同時利用・整合性・大量データへの強さ。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-001">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-002">
+<h3>リレーショナルデータベース（RDB）</h3>
+<p class="term-back">表形式でデータを管理し関係で結ぶDB</p>
+<p class="term-exp">MySQL、PostgreSQLなどが代表。業務システムの標準。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-002">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-003">
+<h3>テーブル</h3>
+<p class="term-back">行と列で構成されるデータの表</p>
+<p class="term-exp">1テーブル1テーマが設計の基本。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-003">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-004">
+<h3>レコード（行）</h3>
+<p class="term-back">テーブルの1件分のデータ</p>
+<p class="term-exp">顧客1人、注文1件などに対応する。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-004">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-005">
+<h3>カラム（列）</h3>
+<p class="term-back">テーブルの項目</p>
+<p class="term-exp">氏名・住所などの属性を表す。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-005">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-006">
+<h3>主キー（Primary Key）</h3>
+<p class="term-back">行を一意に特定する列</p>
+<p class="term-exp">重複とNULLを許さない。ID列が典型。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-006">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-007">
+<h3>外部キー（Foreign Key）</h3>
+<p class="term-back">他テーブルの主キーを参照する列</p>
+<p class="term-exp">テーブル同士の関係を表し、整合性を守る。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-007">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-008">
+<h3>SQL</h3>
+<p class="term-back">データベースを操作する言語</p>
+<p class="term-exp">検索・追加・更新・削除を命令文で書く。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-008">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-db-009">
+<h3>SELECT文</h3>
+<p class="term-back">データを検索・取得するSQL</p>
+<p class="term-exp">SELECT 列 FROM テーブル WHERE 条件 の形が基本。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-009">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-010">
+<h3>WHERE句</h3>
+<p class="term-back">検索条件を指定する部分</p>
+<p class="term-exp">条件に合う行だけを取り出す。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-010">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-011">
+<h3>INSERT文</h3>
+<p class="term-back">新しい行を追加するSQL</p>
+<p class="term-exp">列と値の対応を間違えないことが要。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-011">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-012">
+<h3>UPDATE文</h3>
+<p class="term-back">既存行を更新するSQL</p>
+<p class="term-exp">WHEREを忘れると全行更新になる事故が起きる。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-012">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-013">
+<h3>DELETE文</h3>
+<p class="term-back">行を削除するSQL</p>
+<p class="term-exp">WHERE忘れは全件削除。実行前確認が鉄則。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-013">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-014">
+<h3>ORDER BY句</h3>
+<p class="term-back">結果を並び替える指定</p>
+<p class="term-exp">ASC昇順、DESC降順。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-014">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-015">
+<h3>GROUP BY句</h3>
+<p class="term-back">グループごとに集計する指定</p>
+<p class="term-exp">部署ごとの人数など。集計関数と組み合わせる。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-015">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-016">
+<h3>集計関数</h3>
+<p class="term-back">COUNT、SUM、AVG、MAX、MINなどの関数</p>
+<p class="term-exp">グループ集計の道具。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-016">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-017">
+<h3>JOIN（結合）</h3>
+<p class="term-back">複数テーブルを関係でつなげて取得する操作</p>
+<p class="term-exp">顧客と注文を結ぶなど。内部結合と外部結合がある。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-017">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-018">
+<h3>内部結合（INNER JOIN）</h3>
+<p class="term-back">両方に存在する行だけを残す結合</p>
+<p class="term-exp">対応のない行は結果から消える。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-018">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-019">
+<h3>外部結合（LEFT JOIN）</h3>
+<p class="term-back">左テーブルの行を全て残す結合</p>
+<p class="term-exp">注文のない顧客も表示したい場合に使う。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-019">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-020">
+<h3>インデックス（索引）</h3>
+<p class="term-back">検索を高速化する仕組み</p>
+<p class="term-exp">本の索引と同じ発想。更新は少し重くなるトレードオフ。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-020">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-021">
+<h3>正規化</h3>
+<p class="term-back">データの重複をなくし整合性を保つ設計手法</p>
+<p class="term-exp">更新時の不整合を防ぐ。やりすぎると結合が増える。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-021">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-022">
+<h3>第一正規形</h3>
+<p class="term-back">繰り返し項目をなくし1セル1値にした状態</p>
+<p class="term-exp">正規化の第一歩。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-022">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-023">
+<h3>ER図</h3>
+<p class="term-back">テーブルと関係を図示した設計図</p>
+<p class="term-exp">設計の共通言語として使う。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-023">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-024">
+<h3>スキーマ</h3>
+<p class="term-back">データベースの構造定義</p>
+<p class="term-exp">テーブル・列・型・制約の設計情報。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-024">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-db-025">
+<h3>データ型（DB）</h3>
+<p class="term-back">列に入る値の種類の指定</p>
+<p class="term-exp">整数、文字列、日付など。適切な型選びが品質を決める。</p>
+<p class="term-links"><a href="/wordbook/?set=db&card=db-025">📚 単語カードで覚える</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/db-02.html">データベースの用語解説（2）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=db">📚 データベースの単語カードで覚える</a>／<a href="/drill/db.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

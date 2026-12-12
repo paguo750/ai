@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プログラミング共通・開発の用語解説（3）｜API設計・ライブラリ選定・オープンソース わかりやすく</title>
+<meta name="description" content="プログラミング共通・開発の用語解説。API設計・ライブラリ選定・オープンソースなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/prog-03.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="プログラミング共通・開発の用語解説（3）｜API設計・ライブラリ選定・オープンソース わかりやすく">
+<meta property="og:description" content="プログラミング共通・開発の用語解説。API設計・ライブラリ選定・オープンソースなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/prog-03.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/programming/">プログラミング入門</a> ＞ プログラミング共通・開発の用語解説（3）</p>
+<h1>プログラミング共通・開発の用語解説（3）｜API設計・ライブラリ選定・オープンソース わかりやすく</h1>
+<p class="lead">アルゴリズム、Git、テスト、開発の進め方に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=prog">📚 プログラミング共通・開発の単語カード</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prog-01.html">プログラミング共通・開発の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prog-02.html">プログラミング共通・開発の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prog-03.html">プログラミング共通・開発の用語解説（3）</a>／<a href="/wordbook/kaisetsu/prog-04.html">プログラミング共通・開発の用語解説（4）</a></p>
+<section class="term-box" id="c-prog-051">
+<h3>API設計</h3>
+<p class="term-back">外部連携の窓口仕様を決めること</p>
+<p class="term-exp">一貫性と後方互換性が重要。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-051">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-052">
+<h3>ライブラリ選定</h3>
+<p class="term-back">使う外部部品を選ぶ判断</p>
+<p class="term-exp">保守状況、ライセンス、実績を確認する。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-052">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-053">
+<h3>オープンソース</h3>
+<p class="term-back">ソースコードが公開され利用できるソフトウェア</p>
+<p class="term-exp">ライセンス条件の遵守が前提。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-053">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-054">
+<h3>ライセンス（OSS）</h3>
+<p class="term-back">利用条件を定める文書</p>
+<p class="term-exp">MIT、Apache、GPLなどで条件が異なる。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-054">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-055">
+<h3>コーディング規約</h3>
+<p class="term-back">書き方の共通ルール</p>
+<p class="term-exp">読みやすさと保守性のための約束事。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-055">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-056">
+<h3>命名規則</h3>
+<p class="term-back">変数や関数名の付け方のルール</p>
+<p class="term-exp">意味が伝わる名前が最良のドキュメント。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-056">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-057">
+<h3>可読性</h3>
+<p class="term-back">コードの読みやすさ</p>
+<p class="term-exp">書く時間より読む時間の方が長いという前提で整える。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-057">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-058">
+<h3>保守性</h3>
+<p class="term-back">後から直しやすい度合い</p>
+<p class="term-exp">テスト、設計、ドキュメントが支える。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-058">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-prog-059">
+<h3>ドキュメント化</h3>
+<p class="term-back">仕様や手順を文書に残すこと</p>
+<p class="term-exp">READMEや設計メモが代表。未来の自分への手紙。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-059">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-060">
+<h3>README</h3>
+<p class="term-back">プロジェクト概要を記す文書</p>
+<p class="term-exp">目的、使い方、セットアップを書く。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-060">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-061">
+<h3>環境構築</h3>
+<p class="term-back">開発に必要な道具と設定を整える作業</p>
+<p class="term-exp">再現手順を残すと新メンバーの参加が速い。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-061">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-062">
+<h3>エディタ／IDE</h3>
+<p class="term-back">コードを書く道具</p>
+<p class="term-exp">補完やデバッグ支援を持つIDEが主流。VS Codeが代表。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-062">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-063">
+<h3>コマンドライン</h3>
+<p class="term-back">文字入力で操作する画面</p>
+<p class="term-exp">開発作業の基本。シェルコマンドの習得が効く。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-063">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-064">
+<h3>シェル</h3>
+<p class="term-back">コマンドを受け付けるプログラム</p>
+<p class="term-exp">bashやzshなど。スクリプトで自動化できる。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-064">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-065">
+<h3>正規表現（活用）</h3>
+<p class="term-back">パターンで文字列を検索・置換する記法</p>
+<p class="term-exp">ログ解析や入力チェックに使う。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-065">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-066">
+<h3>文字コード</h3>
+<p class="term-back">文字を数値に対応付ける規格</p>
+<p class="term-exp">UTF-8が現在の標準。文字化けの原因になる。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-066">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-067">
+<h3>改行コード</h3>
+<p class="term-back">行の終わりを示す符号</p>
+<p class="term-exp">LFとCRLFの違いが差分を荒らすことがある。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-067">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-068">
+<h3>JSON/YAML</h3>
+<p class="term-back">設定やデータ交換のテキスト形式</p>
+<p class="term-exp">YAMLは設定ファイル、JSONはAPIでよく使う。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-068">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-069">
+<h3>マークダウン</h3>
+<p class="term-back">簡易記法で文書を書く形式</p>
+<p class="term-exp">READMEやメモの標準。HTMLへ変換できる。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-069">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-070">
+<h3>ローコード／ノーコード</h3>
+<p class="term-back">少ないコードでアプリを作る開発方式</p>
+<p class="term-exp">定型業務の高速開発に向く。複雑要件は限界がある。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-070">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-071">
+<h3>生成AIと開発</h3>
+<p class="term-back">コード生成・レビュー補助へのAI活用</p>
+<p class="term-exp">生産性が上がる一方、検証責任は開発者にある。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-071">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-072">
+<h3>ペアプログラミング</h3>
+<p class="term-back">二人で一つのコードを書く進め方</p>
+<p class="term-exp">知識共有と品質向上に効く。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-072">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-073">
+<h3>モブプログラミング</h3>
+<p class="term-back">チーム全員で一つの画面を見て開発する進め方</p>
+<p class="term-exp">意思決定の共有が速い。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-073">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-074">
+<h3>見積もり</h3>
+<p class="term-back">作業量や期間を予測すること</p>
+<p class="term-exp">不確実性を前提に、幅で示すのが誠実。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-074">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-prog-075">
+<h3>タスク管理</h3>
+<p class="term-back">作業を分割し進捗を管理すること</p>
+<p class="term-exp">チケットやカンバンで見える化する。</p>
+<p class="term-links"><a href="/wordbook/?set=prog&card=prog-075">📚 単語カードで覚える</a>／<a href="/drill/prog.html">⭕ プログラミング共通・開発の一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/prog-02.html">← プログラミング共通・開発の用語解説（2）</a><a href="/wordbook/kaisetsu/prog-04.html">プログラミング共通・開発の用語解説（4）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li>
+</ul>
+<p><a href="/wordbook/?set=prog">📚 プログラミング共通・開発の単語カードで覚える</a>／<a href="/drill/prog.html">⭕ 一問一答ドリルで試す</a>／<a href="/programming/">プログラミング入門ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

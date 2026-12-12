@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ディープラーニングの用語解説（1）｜ニューラルネットワーク・ニューロン（ユニット）・重み わかりやすく</title>
+<meta name="description" content="ディープラーニングの用語解説。ニューラルネットワーク・ニューロン（ユニット）・重みなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/dl-01.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ディープラーニングの用語解説（1）｜ニューラルネットワーク・ニューロン（ユニット）・重み わかりやすく">
+<meta property="og:description" content="ディープラーニングの用語解説。ニューラルネットワーク・ニューロン（ユニット）・重みなど25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/dl-01.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/ai/">生成AI・AI用語</a> ＞ ディープラーニングの用語解説（1）</p>
+<h1>ディープラーニングの用語解説（1）｜ニューラルネットワーク・ニューロン（ユニット）・重み わかりやすく</h1>
+<p class="lead">ニューラルネットワークと画像・音声・言語への応用に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></p>
+<section class="term-box" id="c-dl-001">
+<h3>ニューラルネットワーク</h3>
+<p class="term-back">脳の神経回路を模した、層状の計算ユニットの集まり</p>
+<p class="term-exp">入力層・中間層・出力層からなる。ディープラーニングの土台。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-001">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-002">
+<h3>ニューロン（ユニット）</h3>
+<p class="term-back">入力に重みを掛けて合計し、活性化関数を通す最小単位</p>
+<p class="term-exp">多数が結合して複雑な関数を表す。生物の神経細胞の単純化モデル。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-002">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-003">
+<h3>重み</h3>
+<p class="term-back">入力の重要度を表す、学習で調整される数値</p>
+<p class="term-exp">パラメータの中心。重みが大きい入力ほど出力に影響する。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-003">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-004">
+<h3>バイアス項</h3>
+<p class="term-back">ユニットの出力を調整する定数項</p>
+<p class="term-exp">活性化のしきい値をずらす役割。AIの偏り（バイアス）とは別物で混同注意。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-004">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-005">
+<h3>活性化関数</h3>
+<p class="term-back">ユニットの出力に非線形性を与える関数</p>
+<p class="term-exp">これがないと層を重ねても直線のまま。ReLUやシグモイドが代表。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-005">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-006">
+<h3>ReLU</h3>
+<p class="term-back">負の入力を0、正の入力をそのまま出す活性化関数</p>
+<p class="term-exp">計算が軽く勾配消失が起きにくいため現在の標準。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-006">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-007">
+<h3>シグモイド関数</h3>
+<p class="term-back">出力を0〜1の範囲に押し込む活性化関数</p>
+<p class="term-exp">確率として解釈できる。深い層では勾配消失の原因になる。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-007">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-008">
+<h3>ソフトマックス関数</h3>
+<p class="term-back">複数クラスの出力を合計1の確率分布に変える関数</p>
+<p class="term-exp">多クラス分類の出力層で使う。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-008">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-dl-009">
+<h3>中間層（隠れ層）</h3>
+<p class="term-back">入力層と出力層の間にある層</p>
+<p class="term-exp">ここが多いほど「深い」。特徴の抽象化が段階的に進む。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-009">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-010">
+<h3>全結合層</h3>
+<p class="term-back">前層の全ユニットとつながる層</p>
+<p class="term-exp">表現力は高いがパラメータ数が膨らむ。CNNなどは結合を絞る工夫。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-010">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-011">
+<h3>勾配消失問題</h3>
+<p class="term-back">層が深いと誤差の勾配が小さくなり学習が進まない問題</p>
+<p class="term-exp">シグモイドの多用で起きた。ReLUや残差接続が対策。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-011">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-012">
+<h3>勾配爆発問題</h3>
+<p class="term-back">勾配が大きくなりすぎて学習が不安定になる問題</p>
+<p class="term-exp">勾配クリッピングなどで抑える。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-012">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-013">
+<h3>残差接続（Skip Connection）</h3>
+<p class="term-back">層を飛び越えて入力を足す接続方式</p>
+<p class="term-exp">ResNetで導入され、非常に深いネットワークの学習を可能にした。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-013">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-014">
+<h3>バッチ正規化</h3>
+<p class="term-back">層の入力分布を整えて学習を安定させる手法</p>
+<p class="term-exp">学習速度と安定性が上がる。定番の部品。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-014">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-015">
+<h3>畳み込みニューラルネットワーク（CNN）</h3>
+<p class="term-back">画像の局所パターンを捉えるのに特化したネットワーク</p>
+<p class="term-exp">フィルタで特徴マップを作る。画像分類・検出の主力だった。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-015">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-016">
+<h3>畳み込み（コンボリューション）</h3>
+<p class="term-back">小さなフィルタを画像上で滑らせて特徴を抽出する演算</p>
+<p class="term-exp">エッジや模様など階層的に特徴が組み上がる。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-016">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-017">
+<h3>フィルタ（カーネル）</h3>
+<p class="term-back">畳み込みで使う小さな重みの行列</p>
+<p class="term-exp">学習で「何に反応するか」が決まる。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-017">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-018">
+<h3>プーリング</h3>
+<p class="term-back">特徴マップを縮小して情報を要約する処理</p>
+<p class="term-exp">位置ずれへの頑健性を上げる。最大値プーリングが代表。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-018">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-019">
+<h3>物体検出</h3>
+<p class="term-back">画像中の物体の位置と種類を特定するタスク</p>
+<p class="term-exp">自動運転や監視で使う。画像分類（全体で1ラベル）との違いは位置まで出すこと。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-019">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-020">
+<h3>セマンティックセグメンテーション</h3>
+<p class="term-back">画像の全ピクセルにカテゴリを割り当てるタスク</p>
+<p class="term-exp">道路・歩行者などを塗り分ける。自動運転の環境認識で使う。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-020">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-021">
+<h3>インスタンスセグメンテーション</h3>
+<p class="term-back">同じ種類でも個体ごとに区別して塗り分けるタスク</p>
+<p class="term-exp">「車A・車B」を分ける点がセマンティックとの違い。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-021">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-022">
+<h3>画像分類</h3>
+<p class="term-back">画像全体が何かを判定するタスク</p>
+<p class="term-exp">犬か猫か、良品か不良品か。外観検査の入口。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-022">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-023">
+<h3>顔認識</h3>
+<p class="term-back">顔から個人を特定・照合する技術</p>
+<p class="term-exp">便利さとプライバシー・誤認リスクの両面があり、規制議論の対象。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-023">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-024">
+<h3>姿勢推定</h3>
+<p class="term-back">人の関節位置を画像から推定する技術</p>
+<p class="term-exp">スポーツ分析や作業姿勢の評価に使う。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-024">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section><section class="term-box" id="c-dl-025">
+<h3>OCR（光学文字認識）</h3>
+<p class="term-back">画像中の文字をテキスト化する技術</p>
+<p class="term-exp">請求書や帳票の自動入力で活躍。手書き対応が進んでいる。</p>
+<p class="term-links"><a href="/wordbook/?set=dl&card=dl-025">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>生成AI・LLM</strong>（大規模言語モデル、Transformer、RAG、エージェント）<br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li>
+</ul>
+<p><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カードで覚える</a>／<a href="/drill/dl.html">⭕ 一問一答ドリルで試す</a>／<a href="/ai/">生成AI・AI用語ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの基礎の用語解説（2）｜AIエージェント・マルチモーダルAI・推論（AIの） わかりやすく</title>
+<meta name="description" content="AIの基礎の用語解説。AIエージェント・マルチモーダルAI・推論（AIの）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/wordbook/kaisetsu/ai-kiso-02.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="AIの基礎の用語解説（2）｜AIエージェント・マルチモーダルAI・推論（AIの） わかりやすく">
+<meta property="og:description" content="AIの基礎の用語解説。AIエージェント・マルチモーダルAI・推論（AIの）など25用語を一言定義・具体例・混同用語との違いでわかりやすく解説。単語カードと一問一答ドリルへのリンク付き。">
+<meta property="og:url" content="https://ai.pug-o.jp/wordbook/kaisetsu/ai-kiso-02.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<main>
+<div class="wrap">
+<div class="pug-ad-slot" style="margin:8px auto;max-width:100%;text-align:center"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/ai/">生成AI・AI用語</a> ＞ AIの基礎の用語解説（2）</p>
+<h1>AIの基礎の用語解説（2）｜AIエージェント・マルチモーダルAI・推論（AIの） わかりやすく</h1>
+<p class="lead">AIとは何か、歴史・分類・代表的な考え方に関する用語を、一言定義と具体例・混同用語との違い・仕事での使い所で解説します。単語カードの「解説はこちら」からもこのページの該当用語へ直接着地できます。</p>
+<p><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></p>
+<section class="term-box" id="c-ai-kiso-026">
+<h3>AIエージェント</h3>
+<p class="term-back">目標を与えられ、自律的に計画・実行するAIシステム</p>
+<p class="term-exp">単発の回答生成と違い、ツール利用や複数ステップの実行を含む。生成AIの次の焦点。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-026">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-027">
+<h3>マルチモーダルAI</h3>
+<p class="term-back">テキスト・画像・音声など複数種類の情報を扱えるAI</p>
+<p class="term-exp">写真を見て説明する、図表を読み取るなどが可能。入力と出力の両方で多様化が進む。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-027">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-028">
+<h3>推論（AIの）</h3>
+<p class="term-back">学習済みモデルを使って予測・生成を行う処理</p>
+<p class="term-exp">学習（訓練）と対になる言葉。利用者がAIを使う場面はほぼ推論で、コストは推論回数で決まることが多い。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-028">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-029">
+<h3>学習（訓練）</h3>
+<p class="term-back">データを使ってモデルのパラメータを調整する処理</p>
+<p class="term-exp">推論の前工程。時間と計算資源がかかり、モデルの性能上限を決める。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-029">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-030">
+<h3>モデル</h3>
+<p class="term-back">データから学んだパターンを保持する計算の仕組み</p>
+<p class="term-exp">「AIモデル」と言うときは学習済みの実体を指す。同じモデルでも入力次第で出力が変わる。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-030">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-031">
+<h3>パラメータ</h3>
+<p class="term-back">学習によって調整されるモデルの内部数値</p>
+<p class="term-exp">LLMでは「◯億パラメータ」と規模の目安に使われる。数が多いほど表現力は上がるが運用コストも増える。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-031">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-032">
+<h3>データセット</h3>
+<p class="term-back">学習や評価に使うデータの集まり</p>
+<p class="term-exp">学習用・検証用・テスト用に分けるのが基本。質と偏りがモデル性能を左右する。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-032">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-033">
+<h3>教師データ（ラベル）</h3>
+<p class="term-back">入力に対して正解を付けたデータ</p>
+<p class="term-exp">教師あり学習に必要。ラベル付けのコストと品質管理が実務の山場になりやすい。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-033">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><div class="pug-ad-slot" style="margin:28px auto;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div><div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0;text-align:center"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div><script>(adsbygoogle = window.adsbygoogle || []).push({});</script><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><section class="term-box" id="c-ai-kiso-034">
+<h3>アノテーション</h3>
+<p class="term-back">データにラベルや注釈を付ける作業</p>
+<p class="term-exp">画像に物体の位置を付けるなど。人手が中心で、品質基準の統一が重要。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-034">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-035">
+<h3>特徴量</h3>
+<p class="term-back">予測に使う入力データの項目・変換した値</p>
+<p class="term-exp">売上予測なら曜日や天気など。ディープラーニングでは特徴抽出自体を自動化する点が違い。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-035">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-036">
+<h3>AI民主化</h3>
+<p class="term-back">専門家でなくてもAIを使えるようになる流れ</p>
+<p class="term-exp">生成AIの普及が代表例。現場部門が自分で試せる反面、統制の設計も必要になる。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-036">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-037">
+<h3>ノーコードAI</h3>
+<p class="term-back">コードを書かずにAIモデルやアプリを作れるツール</p>
+<p class="term-exp">現場の試作に有効だが、精度検証や運用は別途必要。「作れる」と「使える」は違う。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-037">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-038">
+<h3>AutoML</h3>
+<p class="term-back">モデル選択や調整を自動化する技術</p>
+<p class="term-exp">専門家の手間を減らすが、データ準備と評価設計は人が担う。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-038">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-039">
+<h3>エッジAI</h3>
+<p class="term-back">端末側（現場近く）でAI処理を行う方式</p>
+<p class="term-exp">通信遅延やプライバシーの面で有利。工場の検査カメラやスマートフォン内処理が例。クラウドAIと対比。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-039">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-040">
+<h3>クラウドAI</h3>
+<p class="term-back">クラウド上の計算資源でAI処理を行う方式</p>
+<p class="term-exp">大規模モデルを使いやすいが、通信とデータ送信の扱いに注意。エッジAIと使い分ける。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-040">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-041">
+<h3>AIチップ</h3>
+<p class="term-back">AI計算に特化した半導体</p>
+<p class="term-exp">GPUやTPU、NPUなど。生成AIブームで供給が戦略物資化している。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-041">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-042">
+<h3>GPU</h3>
+<p class="term-back">並列計算が得意な演算装置で、AI学習の主力</p>
+<p class="term-exp">元は画像処理用。行列演算を高速にこなすためディープラーニングに不可欠。CPUとの役割分担で理解する。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-042">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-043">
+<h3>CPU</h3>
+<p class="term-back">汎用的な逐次処理を担う中央演算装置</p>
+<p class="term-exp">AI学習ではGPUが主役だが、データ前処理などはCPUが担う。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-043">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-044">
+<h3>TPU</h3>
+<p class="term-back">Googleが開発したAI専用チップ</p>
+<p class="term-exp">行列演算に特化。クラウド経由で利用されることが多い。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-044">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-045">
+<h3>AI活用のPoC</h3>
+<p class="term-back">本格導入前に小さく試して効果を確かめる検証</p>
+<p class="term-exp">Proof of Conceptの略。PoCで終わらせず本番運用へつなげる設計が実務の課題。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-045">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-046">
+<h3>AI導入のROI</h3>
+<p class="term-back">AI投資に対する効果の回収度合い</p>
+<p class="term-exp">工数削減だけでなく品質・速度・機会創出も含めて測る。測り方を先に決めるのが定石。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-046">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-047">
+<h3>ヒューマン・イン・ザ・ループ</h3>
+<p class="term-back">AIの判断過程に人間が介在して確認・修正する設計</p>
+<p class="term-exp">医療や審査など誤りの影響が大きい場面で必須。人間の確認を形骸化させない運用が鍵。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-047">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-048">
+<h3>説明可能なAI（XAI）</h3>
+<p class="term-back">AIの判断理由を人が理解できる形で示す技術・考え方</p>
+<p class="term-exp">融資審査などで求められる。精度と説明可能性はトレードオフになりやすい。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-048">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-049">
+<h3>ブラックボックス問題</h3>
+<p class="term-back">AIの判断過程が内部で見えにくい問題</p>
+<p class="term-exp">ディープラーニングで顕著。説明可能性や監査の議論につながる。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-049">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section><section class="term-box" id="c-ai-kiso-050">
+<h3>AIのバイアス</h3>
+<p class="term-back">学習データの偏りがAIの判断に不公平として現れること</p>
+<p class="term-exp">採用AIが特定属性を不利に扱う事例が知られる。データと評価の両面で点検する。</p>
+<p class="term-links"><a href="/wordbook/?set=ai-kiso&card=ai-kiso-050">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a></p>
+</section>
+<div class="pug-ad-slot" style="margin:32px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1495735750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<nav class="pager" aria-label="解説ページ送り"><a href="/wordbook/kaisetsu/ai-kiso-01.html">← AIの基礎の用語解説（1）</a><a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）→</a></nav>
+<section>
+<h2>あわせて読みたい分野</h2>
+<ul class="set-list">
+<li><strong>機械学習</strong>（教師あり・なし学習、評価、過学習などの基礎）<br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong>（ニューラルネットワークと画像・音声・言語への応用）<br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong>（大規模言語モデル、Transformer、RAG、エージェント）<br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li>
+</ul>
+<p><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ 一問一答ドリルで試す</a>／<a href="/ai/">生成AI・AI用語ハブへ戻る</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both"><div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+</body>
+</html>
