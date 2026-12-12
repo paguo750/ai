@@ -58,7 +58,7 @@ function answer(choice){
     "　答えは「" + (q.answer ? "○" : "×") + "」</p>" +
     "<p><strong>" + q.term + "</strong>：" + q.exp + "</p>" +
     "<p class=\"term-links\"><a href=\"" + q.kaisetsu + "\">📖 「" + q.term + "」の解説はこちら</a>／" +
-    "<a href=\"/wordbook/?set=" + D.setId + "&card=" + q.uid + "\">📚 単語カードで復習する</a></p>";
+    "<a href=\"/wordbook/?set=" + D.setId + "&card=" + (q.cardUid || q.uid) + "\">📚 単語カードで復習する</a></p>";
   $("btn-next").style.display = "inline-block";
   $("btn-next").textContent = (idx >= queue.length - 1) ? "結果を見る →" : "次の問題へ →";
   renderStatus();
