@@ -192,11 +192,22 @@ function init(){
     else if(e.key === " "){ e.preventDefault(); flip(); }
   });
   // 全画面：カード上部固定＋下部コマンド固定、左上に「元の画面に戻す」常時表示
+  var fsStartedAt = 0;
+  function gaFs(name, extra){
+    try {
+      if (typeof window.gtag !== "function") return;
+      var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag("event", name, p);
+    } catch (e) { /* ignore */ }
+  }
   $("fs-open").addEventListener("click", function(){
+    if (!document.body.classList.contains("wb-fullscreen")) { fsStartedAt = Date.now(); gaFs("wordbook_fullscreen"); }
     document.body.classList.add("wb-fullscreen");
     window.scrollTo(0,0);
   });
   $("fs-close").addEventListener("click", function(){
+    if (document.body.classList.contains("wb-fullscreen")) { gaFs("wordbook_fullscreen_exit", { duration_sec: fsStartedAt ? Math.round((Date.now() - fsStartedAt) / 1000) : 0 }); fsStartedAt = 0; }
     document.body.classList.remove("wb-fullscreen");
   });
   document.addEventListener("paguo-coins", renderStatus);
