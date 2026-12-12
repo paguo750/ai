@@ -3,6 +3,7 @@
 (function(){
 "use strict";
 var P = window.PugAI;
+function gaEv(n,extra){try{if(typeof window.gtag!=="function")return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname,game_id:"ai_ikusei"};if(extra)for(var k in extra)p[k]=extra[k];window.gtag("event",n,p);}catch(e){}}
 var $ = function(id){ return document.getElementById(id); };
 // 9段階：初心者 → AI使いこなし → …
 var STAGES = [
@@ -55,10 +56,12 @@ document.addEventListener("DOMContentLoaded", function(){
     P.state.game.level = lv + 1;
     P.state.game.spent += next.cost;
     P.save();
+    gaEv("level_up",{stage:lv+2}); if(lv+1>=STAGES.length-1) gaEv("game_complete",{stage:lv+2});
     P.toast("🎉 「" + next.name + "」に育ちました！");
     render();
   });
   document.addEventListener("paguo-coins", render);
   render();
+  gaEv("game_start",{stage:P.state.game.level+1});
 });
 })();
