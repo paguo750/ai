@@ -29,7 +29,7 @@
 <body class="">
 <header class="hb hb--ai">
 <div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -41,7 +41,6 @@
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot-top -->
-
 
 <main>
 <div class="wrap">
@@ -104,7 +103,50 @@
   </ol>
   <p>順番の全体像は<a href="/roadmap/">学習ロードマップ</a>、資格を目指す方は<a href="/gkentei/">G検定の単語対策</a>もどうぞ。仕事でのAI活用術そのものは姉妹サイト<a href="https://biz.pug-o.jp/">ビジぱぐ</a>でも扱っています。</p>
 </section>
+
+<section>
+  <h2>活用ガイド｜用語の先にある「使い方」</h2>
+  <p>用語の意味が分かってきたら、次は実際に使う場面です。<a href="/guide/">活用ガイド</a>では、検索でよく調べられるテーマを具体例つきで掘り下げています。</p>
+  <div class="card-grid">
+    <div class="card"><h3><a href="/guide/prompt.html">プロンプトの書き方・例文集</a></h3><p>良い出力は良い指示から。役割・条件・出力形式・例示の型と用途別の例文を紹介します。</p></div>
+    <div class="card"><h3><a href="/guide/work.html">生成AIの仕事活用・業務効率化</a></h3><p>議事録・メール・資料作成の使い方と、入れてはいけない情報・出力確認の手順。</p></div>
+    <div class="card"><h3><a href="/guide/rag.html">RAGとは｜仕組みと使いどころ</a></h3><p>外部資料を検索して答える仕組み。社内文書検索への導入検討で出てくる言葉です。</p></div>
+    <div class="card"><h3><a href="/guide/agent.html">AIエージェントとは｜できることと限界</a></h3><p>目標を与えられ自律的に動くAI。任せてよい範囲と人間の確認範囲を整理しました。</p></div>
+<!-- pug-adsense-slot-infeed -->
+<div class="pug-ad-infeed" style="margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-infeed -->
+
+  </div>
+</section>
+
+<section>
+  <h2>AI用語学習でよくあるつまずき</h2>
+  <ul>
+    <li><strong>用語の包含関係があいまいになる</strong>：AI ⊃ 機械学習 ⊃ ディープラーニング、生成AIはその応用の一つ、という入れ子を最初に固定すると混乱が減ります（<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-002">機械学習</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-003">ディープラーニング（深層学習）</a>）。</li>
+    <li><strong>「学習」と「推論」を混同する</strong>：パラメータを調整するのが学習、学習済みモデルを使うのが推論です。生成AIの回答は推論の結果で、その場で新しく学んでいるわけではありません。</li>
+    <li><strong>生成AIの回答を事実として受け取る</strong>：もっともらしい誤り（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）が混ざるため、数字・固有名詞・出典は必ず一次情報で確認する習慣が要ります。</li>
+    <li><strong>似た言葉の境目が引けない</strong>：分類と回帰、適合率と再現率、認証と認可など、対になる用語は違いで覚えると定着します。各カードの解説に混同用語との違いを書いています。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+  <h3>Q. 非エンジニアでもAI用語を覚える意味はありますか？</h3>
+  <p>あります。生成AIツールの導入検討やベンダーとの打ち合わせでは、LLM・RAG・エージェントといった言葉が前提として使われます。用語が分かると「何ができて、何ができないか」の議論に参加でき、過大な期待や不要な不安を避けられます。まずは生成AI・LLMとプロンプト・AI活用の2分野からで十分です。</p>
+  <h3>Q. どの分野から始めればいいですか？</h3>
+  <p>仕事で使う目的なら「生成AI・LLM」→「プロンプト・AI活用」→「倫理・法規制・ガバナンス」の順が実用的です。資格や仕組みの理解が目的なら「AIの基礎」から入り、機械学習・ディープラーニングへ進んでください。順番の全体像は<a href="/roadmap/">学習ロードマップ</a>にまとめています。</p>
+  <h3>Q. 単語カードとドリル、どちらを先にやるべきですか？</h3>
+  <p>カードで覚えて（インプット）、ドリルで試す（アウトプット）の順が基本です。カードを一巡したら同じ分野の<a href="/drill/">一問一答ドリル</a>で○×判定の感覚を確認し、間違えた用語を☆で自作単語帳に戻して繰り返すと、隙間時間でも定着が進みます。</p>
+  <h3>Q. 用語の意味が変わることはありますか？</h3>
+  <p>AI分野は変化が速く、新しい手法名や概念が次々に登場します。当サイトでは変わりにくい基礎概念を中心に扱い、制度・料金・製品仕様のような変わりやすい情報は断定を避けています。重要な判断の前には、公式情報での確認をお願いします。</p>
+</section>
 <p class="sources">最終更新：2026年12月12日</p>
+
+
 
 </div>
 <!-- pug-adsense-slot -->
@@ -119,9 +161,10 @@
 <div class="footer-inner">
 <p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
 <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
-<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
 </div>
 </footer>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
