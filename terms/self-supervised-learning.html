@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己教師あり学習とは｜ラベルなしデータから学ぶ仕組み</title>
+<meta name="description" content="自己教師あり学習は、データ自体から正解の手がかりを作って学習する方法です。教師あり・教師なし学習との違い、大規模モデルの事前学習での役割を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/self-supervised-learning.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="自己教師あり学習とは｜ラベルなしデータから学ぶ仕組み">
+<meta property="og:description" content="自己教師あり学習は、データ自体から正解の手がかりを作って学習する方法です。教師あり・教師なし学習との違い、大規模モデルの事前学習での役割を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/self-supervised-learning.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 自己教師あり学習</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>自己教師あり学習とは｜ラベルなしデータから学ぶ仕組み</h1>
+<p class="lead">要点：自己教師あり学習は、データの一部を隠して当てさせるなど、データ自体から課題を作って学ぶ方法。大規模モデルの土台作りを支えています。</p>
+<p><a href="/wordbook/?set=ml&card=ml-005">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-005">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>自己教師あり学習とは何か</h2><p>自己教師あり学習は、人間が正解ラベルを付けなくても、データ自体から学習の手がかりを作ってモデルを鍛える方法です。たとえば文章の一部を隠して元の言葉を予測させる、画像の一部を隠して復元させる、といった課題を自動で作ります。「自己」は、正解がデータ自身から得られることを表します。</p><p>この方法の大きな利点は、ラベル付けされていない大量のデータをそのまま学習に使えることです。人手のアノテーションには時間と費用がかかりますが、自己教師あり学習なら、集めた文章や画像をそのまま材料にできます。大規模言語モデルや画像モデルの事前学習は、この考え方に支えられています。</p></section><section><h2>仕組み：隠して当てる、対にして比べる</h2><p>代表的な課題の作り方には、データの一部を隠して予測させる方法と、同じデータの異なる見え方同士を近づけ、異なるデータ同士を遠ざける方法があります。どちらも、モデルがデータの構造や意味の関係を捉えなければ解けない課題であり、解く過程で汎用的な特徴が身につくと期待されます。</p><p>こうして学んだ土台は、そのままでは特定の業務課題に直接答えるわけではありません。分類や生成など目的の課題に使うには、追加の調整や指示の工夫が必要です。土台の質が高いほど、その後の適応が少ないデータで済む傾向があるため、事前学習の方式はモデルの性能を左右する重要な要素です。</p></section><section><h2>仕事での使いどころと注意点</h2><p>仕事の現場で自己教師あり学習そのものを実装する機会は限られますが、考え方を知っておくと、基盤モデルがなぜ幅広い課題に対応できるのかを理解できます。モデル選定の際にも、どのようなデータで事前学習されたかは、得意分野や注意点を見極める手がかりになります。</p><p>注意点は、事前学習に使われたデータの偏りや誤りが、モデルに引き継がれることです。ラベル付けをしていない分、データの選別や品質管理の重要性はむしろ高まります。また、自社データを事前学習に使う場合は、機密情報や個人情報の混入を防ぐ設計が欠かせません。土台の由来を確認する習慣が大切です。</p></section><section><h2>混同しやすい用語との違い</h2><p>教師あり学習は人間が付けた正解ラベルで学ぶ方法、教師なし学習は正解なしにデータの構造やグループを見つける方法です。自己教師あり学習は、正解をデータ自体から自動生成して学ぶ点で両者と異なります。半教師あり学習は、少量のラベル付きデータと大量のラベルなしデータを組み合わせる方法です。</p><p>用語が似ていて混同しやすい領域ですが、「正解は誰が用意するのか」という軸で整理すると見通しが良くなります。人間が用意するのが教師あり、データ自体から作るのが自己教師あり、正解を使わないのが教師なしです。学習方式の違いを知ることは、モデルの得意・不得意を理解する近道になります。自己教師あり学習で得た土台は幅広い課題の出発点になりますが、個別課題の基準までは含んでいません。土台の力と、適応や指示による調整を組み合わせて初めて、仕事で使える形になります。方式の理解は、モデル選定の際の質問の質も高めてくれます。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 自己教師あり学習では、本当にラベルが不要なのですか？</h3><p>事前学習の段階では、人手のラベルなしにデータ自体から課題を作って学べます。ただし目的の課題へ適応させる段階では、ラベルや指示の工夫が必要になる場合があります。</p><h3>Q. 教師なし学習とはどう違いますか？</h3><p>教師なし学習は正解を使わずに構造やグループを見つける方法で、自己教師あり学習はデータ自体から正解の手がかりを自動生成して学ぶ方法です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-001">教師あり学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-002">教師なし学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-03.html#c-ml-060">事前学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-004">半教師あり学習</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>ディープラーニング</strong><br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
