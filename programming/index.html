@@ -29,7 +29,7 @@
 <body class="">
 <header class="hb hb--ai">
 <div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -41,7 +41,6 @@
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot-top -->
-
 
 <main>
 <div class="wrap">
@@ -104,7 +103,42 @@
   </ol>
   <p>全体の順番と目安は<a href="/roadmap/">学習ロードマップ</a>にまとめています。AI方向へ進みたい方は<a href="/ai/">生成AI・AI用語ハブ</a>へどうぞ。</p>
 </section>
+
+<section>
+  <h2>言語・分野の選び方</h2>
+  <table>
+    <tr><th>やりたいこと</th><th>最初の一歩</th><th>対応カード</th></tr>
+    <tr><td>業務の自動化・データ分析・AI</td><td>Pythonの文法とライブラリの用語から</td><td><a href="/wordbook/?set=python">Python基礎</a></td></tr>
+    <tr><td>Webサイト・Webアプリを作りたい</td><td>HTML/CSS/JavaScriptとHTTP・APIの仕組み</td><td><a href="/wordbook/?set=web">Web開発基礎</a></td></tr>
+    <tr><td>仕事でシステムやデータに関わる</td><td>SQLとテーブル設計、ネットワークの基礎</td><td><a href="/wordbook/?set=db">データベース</a>／<a href="/wordbook/?set=network">ネットワーク</a></td></tr>
+    <tr><td>情報セキュリティの基礎を固めたい</td><td>暗号・認証・代表的な攻撃と対策</td><td><a href="/wordbook/?set=security">セキュリティ</a></td></tr>
+    <tr><td>開発現場の言葉についていきたい</td><td>Git・テスト・アルゴリズムなど共通言語</td><td><a href="/wordbook/?set=prog">プログラミング共通・開発</a></td></tr>
+  </table>
+  <p>迷ったらPython基礎からで問題ありません。文法用語（変数・条件分岐・繰り返し・関数）は他言語でも共通する考え方なので、後から方向を変えても無駄になりにくい入口です。生成AIにコードを書かせる場面でも、変数や関数の言葉が分かっていると指示と確認の精度が上がります（<a href="/guide/prompt.html">プロンプトの書き方</a>のコード生成の例も参照）。</p>
+</section>
+
+<section>
+  <h2>初心者がよくつまずくポイント</h2>
+  <ul>
+    <li><strong>エラーメッセージを読まずに止まる</strong>：エラーは「どこで・何が起きたか」の手がかりです。用語（型・引数・インデックスなど）が分かると、検索やAIへの相談でも的確に伝えられます。</li>
+    <li><strong>用語を暗記だけで終わらせる</strong>：カードは教材を読むための下地です。覚えた用語は短いコードを実際に書いて動かし、目で確かめると定着します。</li>
+    <li><strong>最初から完璧な設計を目指す</strong>：まずは動く小さなものを作り、後から直す進め方のほうが続きます。Gitで履歴を残す習慣も早めに付けると安心です。</li>
+    <li><strong>範囲を広げすぎる</strong>：Web・データベース・ネットワークを同時に始めると用語が混ざります。分野を一つ決めてカードとドリルを一巡してから次へ進むのがおすすめです。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+  <h3>Q. プログラミング未経験でも単語カードから始めて意味がありますか？</h3>
+  <p>あります。入門書や動画で挫折する原因の多くは、説明文の中の用語が分からないことです。変数・リスト・関数といった言葉の下地があると教材の吸収速度が変わります。ただし用語だけではコードは書けるようにならないので、実際に手を動かす時間と組み合わせてください。</p>
+  <h3>Q. PythonとWeb、どちらを先に学ぶべきですか？</h3>
+  <p>目的次第です。業務効率化・データ分析・AI方向ならPython、目に見えるサイトやアプリを作りたいならWeb開発基礎が先です。どちらも基礎用語は重なる部分があるため、迷う場合はPython基礎のカードを一巡してから判断しても遅くありません。</p>
+  <h3>Q. 生成AIにコードを書かせれば用語学習は不要ですか？</h3>
+  <p>不要にはなりません。AIの出力が正しいか、どこを直すべきかを判断するには用語と仕組みの理解が要ります。むしろ用語が分かっている人ほど、AIへの指示が具体的になり、出力の検証も速くなります。仕事での使い方は<a href="/guide/work.html">生成AIの仕事活用ガイド</a>もどうぞ。</p>
+</section>
 <p class="sources">最終更新：2026年12月12日</p>
+
+
 
 </div>
 <!-- pug-adsense-slot -->
@@ -119,9 +153,10 @@
 <div class="footer-inner">
 <p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
 <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
-<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
 </div>
 </footer>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
