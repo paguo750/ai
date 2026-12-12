@@ -41,6 +41,16 @@
   <url><loc>https://ai.pug-o.jp/terms/data-augmentation.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://ai.pug-o.jp/terms/transfer-learning.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://ai.pug-o.jp/terms/self-supervised-learning.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/cnn.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/rnn.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/vanishing-gradient.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/batch-normalization.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/dropout.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/cross-validation.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/confusion-matrix.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/roc-auc.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/decision-tree.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai.pug-o.jp/terms/random-forest.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://ai.pug-o.jp/wordbook/</loc><lastmod>2026-12-13</lastmod><priority>0.95</priority></url>
   <url><loc>https://ai.pug-o.jp/wordbook/about/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://ai.pug-o.jp/wordbook/add/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
