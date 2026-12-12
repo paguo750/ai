@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントとは｜目標に向けて自ら手順を進めるAI</title>
+<meta name="description" content="AIエージェントは、目標を与えると計画を立て、検索やツール利用をしながら複数工程を進めるAIの使い方です。チャットボットとの違い、権限設計の注意点を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/ai-agent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="AIエージェントとは｜目標に向けて自ら手順を進めるAI">
+<meta property="og:description" content="AIエージェントは、目標を与えると計画を立て、検索やツール利用をしながら複数工程を進めるAIの使い方です。チャットボットとの違い、権限設計の注意点を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/ai-agent.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ AIエージェント</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>AIエージェントとは｜目標に向けて自ら手順を進めるAI</h1>
+<p class="lead">要点：AIエージェントは「一問一答」ではなく、目標に向けて計画・実行・確認を繰り返すAI。任せる範囲が広がる分、権限と人間承認の設計が要になります。</p>
+<p><a href="/wordbook/?set=ai-kiso&card=ai-kiso-026">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-026">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>AIエージェントとは何か</h2><p>AIエージェントは、与えられた目標に対して、必要な手順を自ら組み立て、検索や外部ツールの利用を交えながら作業を進めるAIの使い方を指します。質問に一度答えて終わる対話型AIと違い、「調べて、比較して、表にまとめる」といった複数工程の作業を、一つの依頼で進められる点が特徴です。</p><p>言葉自体は古くからありますが、現在の文脈では、大規模言語モデルを頭脳として、計画立案、ツール利用、結果の確認と修正を繰り返す構成を指すことが一般的です。どこまでをエージェントと呼ぶかには幅があり、単に検索を一度挟むだけのものから、長時間自律的に動くものまで、製品や論者によって範囲が異なります。</p></section><section><h2>仕組み：計画・実行・観察の繰り返し</h2><p>基本の流れは、目標を小さな工程に分ける計画立案、各工程でのツール利用（検索、計算、ファイル操作など）、結果の観察と次の行動の判断、という繰り返しです。途中で得た情報に応じて計画を修正できるため、あらかじめ全手順を固定できない作業にも対応しやすくなります。</p><p>過去の経緯を保持するメモリや、自分の出力を見直す自己反省の仕組みを組み合わせる構成も知られています。ただし、工程が増えるほど誤りが積み重なる可能性も高まります。途中で前提を取り違えたまま作業が進むと、最後まで気づけないこともあるため、節目での確認が重要になります。</p></section><section><h2>仕事での使いどころと注意点</h2><p>向いているのは、情報収集と比較表の作成、下調べと下書きの組み合わせ、定型的な確認作業の自動化など、工程は多いが判断基準が比較的明確な作業です。人間は目標と制約を与え、成果物と途中経過を確認する役割に回ります。単発の質問より任せられる範囲が広がる分、依頼の言語化が成果を左右します。</p><p>最大の注意点は権限です。メール送信、ファイル削除、外部への情報送信のような不可逆な操作を任せる場合は、人間の承認を挟む設計が欠かせません。プロンプトインジェクションのような攻撃で指示を乗っ取られた場合、被害はエージェントが持つ権限の範囲まで広がり得ます。最小権限と操作履歴の記録が前提になります。</p></section><section><h2>混同しやすい用語との違い</h2><p>チャットボットは対話形式で応答するプログラム全般の呼び名で、一問一答が中心です。AIエージェントは目標達成に向けて複数工程を自律的に進める点を指します。コパイロット型AIが人間の作業を横で補助する位置づけなのに対し、エージェントは作業そのものを引き受ける度合いが高い、という整理もできます。</p><p>マルチエージェントは、役割の異なる複数のエージェントが分担・協議して作業する構成です。分担により複雑な作業を扱いやすくなる一方、調整の複雑さやコストも増えます。まずは単一エージェントと人間確認の組み合わせで運用を固め、必要に応じて広げる順序が現実的です。任せる作業の範囲を少しずつ広げ、成功と失敗の記録を残すことが、安心して使える範囲を見極める方法になります。最初から大きな権限を与えるのではなく、確認しやすい作業から始めて、実績に応じて広げる順序が、現場への定着にもつながります。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. AIエージェントに任せれば、人間の確認は不要になりますか？</h3><p>いいえ。工程が多いほど誤りが積み重なる可能性があり、不可逆な操作には人間承認を挟む設計が前提です。任せる範囲と確認の節目を決めて使うのが安全です。</p><h3>Q. チャットAIとAIエージェントの違いは何ですか？</h3><p>チャットAIは一問一答の応答が中心で、AIエージェントは目標に向けて計画・ツール利用・確認を繰り返し、複数工程を進める点が異なります。境界には幅があります。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-029">ツール利用（Function Calling）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-031">マルチエージェント</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-04.html#c-genai-085">メモリ（AIエージェント）</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>AIの基礎</strong><br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html">AIの基礎の用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
