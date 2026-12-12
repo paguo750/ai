@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>埋め込み（Embedding）とは｜意味を数値ベクトルに変える技術</title>
+<meta name="description" content="埋め込みは単語や文書、画像を意味の近さを保った数値ベクトルに変換する技術です。意味検索やRAGの基盤となる仕組みと、キーワード検索との違いを解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/embedding.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="埋め込み（Embedding）とは｜意味を数値ベクトルに変える技術">
+<meta property="og:description" content="埋め込みは単語や文書、画像を意味の近さを保った数値ベクトルに変換する技術です。意味検索やRAGの基盤となる仕組みと、キーワード検索との違いを解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/embedding.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 埋め込み（Embedding）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>埋め込み（Embedding）とは｜意味を数値ベクトルに変える技術</h1>
+<p class="lead">要点：埋め込みは「意味の近さ」を距離で測れる数値表現。言葉が一致しなくても近い内容を探せるため、意味検索やRAGの心臓部になっています。</p>
+<p><a href="/wordbook/?set=dl&card=dl-044">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/dl-02.html#c-dl-044">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>埋め込みとは何か</h2><p>埋め込み（Embedding）は、単語・文章・画像などの対象を、数百から数千次元の数値ベクトルに変換する技術です。変換の際、意味の近いもの同士はベクトル空間でも近くに配置されるよう学習されているため、「自動車」と「車」のように表記が違っても、近さとして捉えられます。</p><p>この性質により、キーワードの完全一致に頼らない意味検索が可能になります。社内文書検索で「有給の申請方法」と検索して「年次休暇の取得手続き」の文書が見つかる、といった体験は埋め込みの働きによるものです。推薦や分類、重複検出など応用範囲は広く、生成AI以前から使われてきた基盤技術です。検索以外でも、「似た問い合わせ事例を提示する」「似た製品を探す」といった場面で、キーワード一致では拾えない候補を出せる点が評価されています。</p></section><section><h2>仕組み：学習と類似度計算</h2><p>埋め込みを作るモデルは、似た文脈で使われる言葉や、対応関係のある文章ペアなどを手がかりに学習します。単語単位の古典的手法であるWord2Vecでは、「王様−男＋女＝女王」のような意味の演算ができることで知られました。現在はTransformerベースのモデルが、文や段落全体の意味を一つのベクトルに圧縮します。</p><p>近さの測り方としては、ベクトルの向きの近さを見るコサイン類似度が標準的に使われます。検索では質問文をベクトル化し、登録済み文書のベクトルとの類似度が高い順に取り出します。この高速検索を担うのがベクトルデータベースで、RAGの検索基盤として組み合わされます。</p></section><section><h2>仕事での使いどころと注意点</h2><p>主な用途は、意味検索、RAGの文書検索、類似事例の提示、問い合わせの自動分類、重複・類似文書の検出などです。キーワード検索が苦手な言い換えや曖昧な表現に強い一方、固有名詞・型番・日付のような厳密な一致が重要な検索では、キーワード検索の方が確実な場合があります。両者を組み合わせるハイブリッド検索が実務の定番です。</p><p>注意点として、埋め込みモデルごとにベクトルの作り方が異なるため、登録時と検索時で同じモデルを使う必要があります。モデルを変更する場合は全文書の再登録が要ります。また、長すぎる文書を一つのベクトルに押し込むと意味がぼやけるため、チャンキングによる分割の設計が品質を左右します。分割が細かすぎると文脈が失われ、粗すぎると無関係な情報が混ざるため、文書の性質に合わせた調整と、実際の質問による評価が欠かせません。</p></section><section><h2>混同しやすい用語との違い</h2><p>ベクトルは数値の並びそのものを指す一般用語で、埋め込みは「意味を保つよう学習されたベクトル化」を指します。トークンはLLMがテキストを処理する単位であり、埋め込みとは別の概念です。LLMの内部でもトークンは埋め込みに変換されて処理されますが、検索用途の埋め込みモデルとは役割も学習方法も異なります。</p><p>マルチモーダル埋め込みは、画像とテキストを同じ空間に配置し、「写真と説明文の近さ」を測れるようにした発展形です。画像検索や図表を含む文書検索で活用が進んでいます。用語に出会ったら、対象が単語か文章か画像か、用途が検索か生成かを確認すると位置づけが掴めます。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 埋め込みを使えば検索精度は必ず上がりますか？</h3><p>言い換えに強くなる一方、固有名詞や型番の厳密検索では弱い場合があります。キーワード検索とのハイブリッド構成にし、実際の検索ログで評価するのが確実です。</p><h3>Q. 埋め込みモデルを変えると何が起きますか？</h3><p>ベクトルの空間自体が変わるため、登録済み文書のベクトルは使えなくなり、全件の再変換と再登録が必要になります。モデル選定と移行計画はセットで考えましょう。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-045">ベクトル</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-046">コサイン類似度</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-018">ベクトルデータベース</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-044">意味検索（セマンティック検索）</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>ディープラーニング</strong><br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
