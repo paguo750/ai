@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGとは｜検索拡張生成で社内文書に答える仕組み</title>
+<meta name="description" content="RAG（検索拡張生成）は、外部資料を検索して根拠にしながらLLMに回答させる方式です。仕組み、ファインチューニングとの使い分け、導入時の注意点を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/rag.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="RAGとは｜検索拡張生成で社内文書に答える仕組み">
+<meta property="og:description" content="RAG（検索拡張生成）は、外部資料を検索して根拠にしながらLLMに回答させる方式です。仕組み、ファインチューニングとの使い分け、導入時の注意点を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/rag.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ RAG（検索拡張生成）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>RAGとは｜検索拡張生成で社内文書に答える仕組み</h1>
+<p class="lead">要点：RAGは「探してから答える」方式。社内文書や最新情報を根拠にできるため、ハルシネーション抑制と情報の鮮度対応の定番構成になっています。</p>
+<p><a href="/wordbook/?set=genai&card=genai-017">📚 単語カードで覚える</a>／<a href="/drill/genai.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>RAGとは何か</h2><p>RAG（Retrieval-Augmented Generation、検索拡張生成）は、質問に関連する文書を外部のデータベースから検索し、その内容を入力に添えてLLMに回答を生成させる方式です。モデル自体は変更せず、答える材料を都度渡すのが特徴で、社内規程や製品マニュアルに基づく問い合わせ対応などが代表的な用途です。</p><p>LLM単体は学習時点の知識しか持たず、社内の非公開情報も知りません。RAGはこの弱点を補い、根拠となった文書を提示しやすくすることで、回答の検証可能性も高めます。生成AIを業務システムに組み込む際の、最も広く使われている構成の一つです。モデルを差し替えずに参照資料だけを更新できるため、規程改定や製品仕様の変更にも追随しやすい点が、企業導入で選ばれる理由の一つです。</p></section><section><h2>仕組み：登録と検索の二段階</h2><p>事前準備として、文書をチャンキングと呼ばれる小片に分割し、各小片を埋め込み（Embedding）で数値ベクトルに変換してベクトルデータベースに登録します。質問が来たら、質問文もベクトル化し、意味の近い小片を検索して取り出し、質問と一緒にLLMへ渡します。LLMは渡された資料を根拠に回答文を組み立てます。</p><p>検索の質が回答の質をほぼ決めるため、文書の切り方、埋め込みモデルの選択、キーワード検索と意味検索を組み合わせるハイブリッド検索、候補を並べ直すリランキングなど、検索側の工夫が重要です。資料に答えがなければ「資料にない」と答えさせる設計も、誤生成を防ぐ要になります。検索で候補が見つからない質問を記録しておくと、文書の不足や表現の揺れを発見でき、資料整備の優先順位付けにも役立ちます。</p></section><section><h2>仕事での使いどころと注意点</h2><p>向いているのは、根拠文書が存在し、更新頻度が高い領域です。規程・マニュアル・FAQ・過去事例など、文書を差し替えれば回答も追随する点が強みです。一方、文書自体の品質が低い、古い版が混ざっている、アクセス権限の管理が曖昧、といった状態では、誤った根拠に基づく回答や情報漏えいの温床になります。</p><p>特に注意すべきは権限管理です。検索対象に含める文書は、質問者が本来見てよい範囲に限定しなければなりません。また、検索で拾えなかった情報は回答に反映されないため、「資料にあるのに答えられない」ケースの評価と改善を継続する運用が欠かせません。</p></section><section><h2>ファインチューニングとの違い</h2><p>ファインチューニングは自社データでモデル自体を追加学習させる方法で、文体や専門用語、定型の応答様式を身につけさせるのに向きます。対してRAGは知識の参照を担い、情報の追加・更新・削除が文書側の操作で済みます。「知識はRAG、振る舞いはファインチューニング」と役割を分け、併用する構成も一般的です。</p><p>単にプロンプトへ資料を貼り付ける方法も、少量の文書なら有効です。ただし文書量が増えるとコンテキストウィンドウの上限やコストの問題が出るため、必要な部分だけを検索して渡すRAGの価値が高まります。規模と更新頻度を見て方式を選ぶのが判断の軸です。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. RAGを導入すればハルシネーションはなくなりますか？</h3><p>減らす効果は期待できますが、ゼロにはなりません。検索結果の取り違えや、資料の読み違いによる誤生成は残ります。出典提示と人間の確認を組み合わせる運用が前提です。</p><h3>Q. 社内文書がPDFや表計算でも使えますか？</h3><p>テキスト抽出ができれば対象にできます。ただし表や図の構造が崩れると検索・回答の質が落ちるため、抽出結果の確認と文書整備が導入作業の大きな部分を占めます。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-018">ベクトルデータベース</a>（用語解説）</li><li><a href="/terms/embedding.html">埋め込み（Embedding）の個別解説</a></li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-044">埋め込み（Embedding）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-019">チャンキング</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-044">意味検索（セマンティック検索）</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li><li><strong>データベース</strong><br><a href="/wordbook/?set=db">📚 データベースの単語カード</a>／<a href="/drill/db.html">⭕ データベースの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/db-01.html">データベースの用語解説（1）</a>／<a href="/wordbook/kaisetsu/db-02.html">データベースの用語解説（2）</a>／<a href="/wordbook/kaisetsu/db-03.html">データベースの用語解説（3）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
