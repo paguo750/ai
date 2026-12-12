@@ -143,6 +143,8 @@ function mark(kind){
   P.state.marks[card.uid] = kind;
   P.save();
   if(kind === "known") P.onKnown(card.uid); else P.onLearning();
+  gaFs('answer_submit',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
+  gaFs(kind==='known'?'answer_correct':'answer_incorrect',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
   if(reviewActive){ reviewJudged++; if(kind === "known") reviewCorrect++; }
   gaFs('answer_submit',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
   gaFs(kind==='known'?'answer_correct':'answer_incorrect',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});

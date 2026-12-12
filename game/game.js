@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   document.addEventListener("paguo-coins", render);
   render();
+  gaEv("game_start",{stage:P.state.game.level+1});
   gaRetention();
   gaEv("game_start",{stage:P.state.game.level+1});
 });
