@@ -29,7 +29,7 @@
 <body class="">
 <header class="hb hb--ai">
 <div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -41,7 +41,6 @@
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot-top -->
-
 <main>
 <div class="wrap">
 
@@ -88,9 +87,42 @@
   </ul>
   <p>各ペアの詳しい違いは、対応するカードの解説に書いています。</p>
 </section>
+
+<section>
+  <h2>対策の進め方（用語学習の位置づけ）</h2>
+  <p>G検定は範囲が広く、AIの歴史から最新の生成AI、法律・倫理までを横断します。最初から公式テキストを精読しようとすると、用語の壁で速度が落ちがちです。おすすめは、まず単語カードで用語の地図を作り、それからテキストや問題集で肉付けする順番です。</p>
+  <ol>
+    <li><strong>地図づくり</strong>：<a href="/wordbook/?set=gkentei">シラバス範囲のカード</a>を一巡し、知らない用語に☆を付ける。完璧に覚えるより「見たことがある」状態を増やす段階です。</li>
+    <li><strong>境目の確認</strong>：分野別<a href="/drill/">ドリル</a>で○×を試し、混同ペア（分類と回帰、適合率と再現率など）の境目を意識する。</li>
+    <li><strong>弱点の圧縮</strong>：「未習得のみ」で☆のカードだけを繰り返し、復習対象を絞っていく。</li>
+    <li><strong>出題形式への移行</strong>：用語が固まってきたら公式テキスト・問題集で、文章題の中での用語の使われ方に慣れる。</li>
+  </ol>
+  <p class="note">当サイトのカードは用語学習の補助であり、試験範囲のすべてを網羅するものではありません。シラバスの最新版と出題範囲はJDLA公式サイトでご確認ください。</p>
+</section>
+
+<section>
+  <h2>よくあるつまずき</h2>
+  <ul>
+    <li><strong>手法名の暗記に偏る</strong>：CNN・RNN・Transformerなどの名前だけでなく、「何のデータに強いか」「なぜその構造か」を一言で言えるようにすると、言い換え問題に強くなります。</li>
+    <li><strong>法律・倫理分野を後回しにする</strong>：著作権・個人情報・ガイドラインは、技術分野と並んで出題の柱です。<a href="/wordbook/kaisetsu/ethics-01.html#c-ethics-009">著作権法30条の4</a>や<a href="/wordbook/kaisetsu/ethics-01.html#c-ethics-019">AI事業者ガイドライン（詳細）</a>など、条文・文書名と中身の対応を早めに押さえてください。</li>
+    <li><strong>生成AIの最新動向だけを追う</strong>：歴史・探索・知識表現といった古典分野も範囲に含まれます。新しい話題ほど印象に残りますが、配点の土台は基礎概念です。</li>
+    <li><strong>数字の指標を丸暗記する</strong>：適合率・再現率・F値などは、混同行列のどこを見ているかで理解すると忘れにくくなります。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+  <h3>Q. プログラミングができなくてもG検定は受けられますか？</h3>
+  <p>G検定は知識と活用リテラシーを問う検定で、コードを書く試験ではありません。プログラミング未経験でも、用語と概念の学習から入ることができます。当サイトのカードもその前提で作っています。</p>
+  <h3>Q. 単語カードだけで合格できますか？</h3>
+  <p>保証はできません。用語学習は土台であり、公式テキストでの体系理解や問題演習と組み合わせる前提です。当サイトは「用語の壁を越える」部分を担当し、合格を保証するものではありません。</p>
+  <h3>Q. どの分野から始めるべきですか？</h3>
+  <p>AIの基礎で全体像をつかんでから、機械学習→ディープラーニング→生成AI→倫理・法規制の順が標準的です。仕事で生成AIを使っている方は、生成AI分野から入って興味を保ちながら基礎へ戻る進め方でも構いません。全体の順番は<a href="/roadmap/">学習ロードマップ</a>のルートBも参照してください。</p>
+  <h3>Q. 試験日程や受験料はどこで確認できますか？</h3>
+  <p>JDLA公式サイトでご確認ください。日程・費用・シラバスは改定されることがあるため、当サイトでは断定した掲載を避けています。</p>
+</section>
 <p class="sources">最終更新：2026年12月12日／試験情報はJDLA公式サイトでご確認ください。</p>
 
-</div>
 <!-- pug-adsense-slot -->
 <div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
 <div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
@@ -98,14 +130,17 @@
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot -->
+
+</div>
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
 <p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
 <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
-<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
 </div>
 </footer>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
