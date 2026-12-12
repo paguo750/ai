@@ -109,10 +109,18 @@ function render(){
   $("prev-btn").disabled = idx <= 0;
   $("next-btn").disabled = idx >= total - 1;
 }
+function gaFs(name, extra){
+  try {
+    if (typeof window.gtag !== "function") return;
+    var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+    if (extra) for (var k in extra) p[k] = extra[k];
+    window.gtag("event", name, p);
+  } catch (e) { /* ignore */ }
+}
 function flip(toBack){
   var card = current(); if(!card) return;
   var next = (typeof toBack === "boolean") ? toBack : !flipped;
-  if(next && !flipped) P.onFlip(card.uid);
+  if(next && !flipped){ P.onFlip(card.uid); gaFs('wordbook_card_flip',{set_id:currentSet}); if(!window.__wbStudyStarted){window.__wbStudyStarted=1;gaFs('wordbook_study_start',{set_id:currentSet});} }
   flipped = next;
   render();
 }
@@ -127,10 +135,12 @@ function mark(kind){
   P.state.marks[card.uid] = kind;
   P.save();
   if(kind === "known") P.onKnown(card.uid); else P.onLearning();
+  gaFs('answer_submit',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
+  gaFs(kind==='known'?'answer_correct':'answer_incorrect',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
   if(idx >= queue.length - 1){
     if(!completedFired){
       completedFired = true;
-      P.onComplete(currentSet);
+      P.onComplete(currentSet); gaFs('wordbook_complete',{set_id:currentSet,total:queue.length});
       P.toast("🎉 この範囲を最後まで終えました！");
     }
     render();
@@ -166,7 +176,7 @@ function init(){
   $("star-btn").addEventListener("click", function(e){
     e.stopPropagation();
     var card = current(); if(!card) return;
-    var added = P.toggleStar(card.uid);
+    var added = P.toggleStar(card.uid); if(added) gaFs('wordbook_create',{source:'star',set_id:currentSet});
     P.toast(added ? "⭐︎自作単語帳に入れました" : "自作単語帳から外しました");
     if(currentSet === "starred" && !added) buildQueue();
     else render();
@@ -211,7 +221,7 @@ function init(){
     document.body.classList.remove("wb-fullscreen");
   });
   document.addEventListener("paguo-coins", renderStatus);
-  buildQueue(startCard || null);
+  buildQueue(startCard || null); gaFs('wordbook_open',{set_id:currentSet});
 }
 document.addEventListener("DOMContentLoaded", init);
 })();
