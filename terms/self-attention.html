@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己アテンションとは｜文中の関係を重みで読む仕組み</title>
+<meta name="description" content="自己アテンションは、文中の各要素が他の要素へどれだけ注目すべきかを計算する仕組みです。Transformerの中核として、文脈の読み取り方と長文での注意点を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/self-attention.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="自己アテンションとは｜文中の関係を重みで読む仕組み">
+<meta property="og:description" content="自己アテンションは、文中の各要素が他の要素へどれだけ注目すべきかを計算する仕組みです。Transformerの中核として、文脈の読み取り方と長文での注意点を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/self-attention.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 自己アテンション（Self-Attention）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>自己アテンションとは｜文中の関係を重みで読む仕組み</h1>
+<p class="lead">要点：自己アテンションは、単語同士の関係の強さを数値化し、関係の深い相手の情報を重く取り込む仕組み。離れた言葉の結びつきを直接捉えられる点が強みです。</p>
+<p><a href="/wordbook/?set=dl&card=dl-032">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/dl-02.html#c-dl-032">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>自己アテンションとは何か</h2><p>自己アテンション（Self-Attention）は、入力された系列の中で、各要素が他の要素とどれほど関係しているかを計算し、その重みに応じて情報を混ぜ合わせる仕組みです。文章であれば各単語やトークンが対象になり、「彼」が誰を指すのか、「それ」が何を受けるのかといった、文脈依存の意味の読み取りに使われます。</p><p>「自己」と付くのは、注目する側と注目される側が同じ系列の中にあるためです。翻訳のように入力文と出力文の対応を見るアテンションとは区別されます。Transformerはこの自己アテンションを中心に据えた構造で、現在の大規模言語モデルの多くがその流れをくんでいます。仕組みの名前として単体で調べられることも多い用語です。</p></section><section><h2>仕組み：クエリ・キー・バリュー</h2><p>計算では、各要素からクエリ（探したいもの）、キー（探される側の目印）、バリュー（実際に取り込む内容）という三つの表現を作ります。クエリとキーの近さから注目度の重みを求め、バリューをその重みで加重平均することで、文脈を反映した新しい表現が得られます。検索の比喩で説明されることが多い部分です。</p><p>これを複数の視点で並行して行うのがマルチヘッドアテンションです。文法的な関係を見る視点、意味的な関係を見る視点など、異なる結びつきを同時に捉えることが期待されます。また、アテンション自体は語順を持たないため、位置エンコーディングなどで順序情報を別途与える工夫が組み合わされます。</p></section><section><h2>強みと、長文での注意点</h2><p>強みは、離れた位置にある要素同士の関係を、距離によらず直接計算できることです。順番に読み進める方式では遠い関係が薄れがちでしたが、自己アテンションでは文頭と文末の結びつきも一回の計算で扱えます。全要素の関係を並行して計算できるため、GPUの並列処理とも相性が良い構造です。</p><p>一方、関係の計算量は系列の長さに応じて大きく増えるため、非常に長い文書では処理コストが膨らみます。コンテキストウィンドウの上限や応答速度の制約は、この事情とも関係しています。また、注目度の重みは解釈の手がかりにはなりますが、それだけで判断理由の完全な説明になるとは限らない点にも注意が必要です。</p></section><section><h2>混同しやすい用語との違い</h2><p>アテンション（注意機構）は「どこに注目するか」を重みで表す考え方全般を指し、自己アテンションはそのうち同じ系列内で行う形です。Transformerは自己アテンションを含む構造全体の名前であり、部品と全体の関係にあります。用語の階層を押さえると、技術記事の読み違いが減ります。</p><p>また、自己アテンションは文章専用ではありません。画像を小さな領域に分けて関係を計算したり、音声や時系列データに応用したりする例もあります。対象が何であれ、「要素同士の関係を重みで捉える」という芯は共通です。仕事でこの言葉に出会ったら、まずその芯に立ち返ると理解が進みます。また、注目度の計算は入力の長さやモデルの構成によって負担が変わるため、長文処理の方式を検討する際にも、この仕組みの性質が判断材料になります。部品の性質を知ることは、道具の得意・不得意を見極める近道です。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 自己アテンションの重みを見れば、AIの判断理由が分かりますか？</h3><p>手がかりにはなりますが、完全な説明とは限りません。重みは情報の混ぜ合わせ方の一側面であり、最終的な出力は多くの層の計算を経て決まります。解釈は慎重に行う必要があります。</p><h3>Q. 自己アテンションとTransformerは同じ意味ですか？</h3><p>異なります。自己アテンションは部品の仕組み、Transformerはそれを中心に組み立てたモデル構造全体の名前です。部品と全体、という関係で覚えると整理できます。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/terms/transformer.html">Transformerの個別解説</a></li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-031">Transformer</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-030">アテンション（注意機構）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-033">マルチヘッドアテンション</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-034">位置エンコーディング</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>ディープラーニング</strong><br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
