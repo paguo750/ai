@@ -6,6 +6,7 @@ var P = window.PugAI;
 var $ = function(id){ return document.getElementById(id); };
 var SESSION = 20;
 var queue = [], idx = 0, correct = 0, answered = false;
+function gaEv(n,extra){try{if(typeof window.gtag!=="function")return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname};if(extra)for(var k in extra)p[k]=extra[k];window.gtag("event",n,p);}catch(e){}}
 
 function shuffleArr(a){
   for(var i = a.length - 1; i > 0; i--){
@@ -24,6 +25,7 @@ function start(){
   idx = 0; correct = 0;
   $("drill-result").style.display = "none";
   $("drill-stage").style.display = "block";
+  gaEv("drill_start",{set_id:D.setId,total:queue.length});
   render();
 }
 function render(){
@@ -44,6 +46,8 @@ function answer(choice){
   var q = queue[idx];
   var ok = (choice === q.answer);
   if(ok){ correct++; P.onDrillCorrect(q.uid); }
+  gaEv("answer_submit",{source:"drill",result:ok?"correct":"incorrect",set_id:D.setId,position:idx+1});
+  gaEv(ok?"answer_correct":"answer_incorrect",{source:"drill",result:ok?"correct":"incorrect",set_id:D.setId,position:idx+1});
   $("btn-maru").disabled = true;
   $("btn-batsu").disabled = true;
   var fb = $("q-feedback");
@@ -75,6 +79,7 @@ function finish(){
      pct >= 70 ? "<br>いい調子です。間違えた用語を単語カードで復習しましょう。" :
      "<br>まずは単語カードで用語を覚えてから、もう一度挑戦してみましょう。");
   P.onDrillComplete(D.setId);
+  gaEv("drill_complete",{set_id:D.setId,total:queue.length,correct:correct,accuracy_bucket:(function(p){return p>=90?'90_plus':p>=70?'70_89':p>=50?'50_69':'under_50';})(Math.round(correct/queue.length*100))});
   renderStatus();
 }
 document.addEventListener("DOMContentLoaded", function(){
