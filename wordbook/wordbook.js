@@ -16,6 +16,14 @@ var queue = [];      // 表示中のカード配列
 var idx = 0;
 var flipped = false;
 var completedFired = false;
+/* 復習計測（2026-12-13）: 専用SRS復習モードが無いため「未習得のみ」表示を復習セッションとして review_start/review_complete（受験命名）で測る。 */
+var reviewActive = false, reviewJudged = 0, reviewCorrect = 0, reviewDone = false;
+function reviewToggle(){
+  if($("opt-unlearned").checked){
+    reviewActive = true; reviewJudged = 0; reviewCorrect = 0; reviewDone = false;
+    if(queue.length) gaFs('review_start',{count:queue.length,set_id:currentSet,mode:'unlearned'});
+  }else{ reviewActive = false; }
+}
 
 function setName(id){
   if(id === "starred") return "⭐︎自作単語帳";
@@ -135,12 +143,14 @@ function mark(kind){
   P.state.marks[card.uid] = kind;
   P.save();
   if(kind === "known") P.onKnown(card.uid); else P.onLearning();
+  if(reviewActive){ reviewJudged++; if(kind === "known") reviewCorrect++; }
   gaFs('answer_submit',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
   gaFs(kind==='known'?'answer_correct':'answer_incorrect',{source:'wordbook',result:kind==='known'?'correct':'incorrect',set_id:currentSet});
   if(idx >= queue.length - 1){
     if(!completedFired){
       completedFired = true;
       P.onComplete(currentSet); gaFs('wordbook_complete',{set_id:currentSet,total:queue.length});
+      if(reviewActive && !reviewDone){ reviewDone = true; gaFs('review_complete',{judged:reviewJudged,correct:reviewCorrect,set_id:currentSet,mode:'unlearned'}); }
       P.toast("🎉 この範囲を最後まで終えました！");
     }
     render();
@@ -187,7 +197,7 @@ function init(){
   $("btn-flip").addEventListener("click", function(){ flip(true); });
   $("btn-known").addEventListener("click", function(){ mark("known"); });
   ["opt-unlearned","opt-shuffle"].forEach(function(id){
-    $(id).addEventListener("change", function(){ buildQueue(); });
+    $(id).addEventListener("change", function(){ buildQueue(); if(id === "opt-unlearned") reviewToggle(); });
   });
   $("opt-reverse").addEventListener("change", function(){ flipped = false; render(); });
   $("pos-slider").addEventListener("input", function(e){
