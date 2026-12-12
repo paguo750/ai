@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過学習とは｜学習データに合わせすぎて本番で崩れる現象</title>
+<meta name="description" content="過学習は、モデルが学習データの細部やノイズまで覚え込み、未知データへの性能が下がる現象です。見分け方、データ分割の役割、代表的な対策を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/overfitting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="過学習とは｜学習データに合わせすぎて本番で崩れる現象">
+<meta property="og:description" content="過学習は、モデルが学習データの細部やノイズまで覚え込み、未知データへの性能が下がる現象です。見分け方、データ分割の役割、代表的な対策を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/overfitting.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 過学習（オーバーフィッティング）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>過学習とは｜学習データに合わせすぎて本番で崩れる現象</h1>
+<p class="lead">要点：過学習は「過去問の丸暗記」状態。学習時の成績が良いほど安心、とは限らず、未知データでの評価と対策の組み合わせで防ぎます。</p>
+<p><a href="/wordbook/?set=ml&card=ml-023">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-023">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>過学習とは何か</h2><p>過学習（オーバーフィッティング）は、モデルが学習データに合わせすぎて、そのデータ特有の細部やノイズまで覚え込み、未知のデータに対する性能が下がる現象です。学習データでの正解率は高いのに、本番の新しいデータでは当たらない、という形で現れます。機械学習の最も基本的な落とし穴の一つです。</p><p>過去問を丸暗記した受験生に似ています。見たことのある問題は解けても、少し形が変わると対応できません。モデルの表現力が高いほど、また学習データが少ないほど起こりやすくなります。逆に、単純すぎて学習データにも合わない状態は未学習（アンダーフィッティング）と呼ばれ、こちらも性能不足の原因になります。</p></section><section><h2>見分け方：データ分割と評価の役割</h2><p>見分ける基本は、データを訓練用・検証用・テスト用に分け、学習に使っていないデータで性能を測ることです。訓練データでの成績だけが伸び、検証データでの成績が頭打ちや悪化に転じたら、過学習の兆候と判断できます。学習の経過とともに両者の差が開いていく様子が、典型的なサインです。</p><p>データが少ない場合は、分割の役割を入れ替えて評価する交差検証が有効です。注意すべきは、テストデータを何度も見て調整を繰り返すと、テストデータ自体に合わせ込む形になり、最終評価の意味が薄れることです。調整は検証データで行い、テストデータは最後の確認に温存するのが原則です。</p></section><section><h2>代表的な対策</h2><p>対策は複数あります。学習データを増やす、データ拡張でバリエーションを作る、モデルの複雑さを抑える、正則化でパラメータの暴走を抑える、検証性能が悪化し始めたら学習を止める早期終了、ディープラーニングではドロップアウトなども使われます。どれか一つで万全ではなく、組み合わせて様子を見るのが実務です。</p><p>業務では、モデルの性能数値だけでなく、本番データの性質が学習時とずれていないかも重要です。データの傾向が時間とともに変わるデータドリフトが起きると、過学習でなくても性能は落ちます。導入後のモデル監視と再学習の計画まで含めて設計することが、安定運用の条件になります。</p></section><section><h2>混同しやすい用語との違い</h2><p>汎化性能は、未知データでも通用する能力そのものを指し、過学習はそれを損なう現象です。リーケージ（情報漏れ）は、本来使えない未来の情報が学習に混ざり、評価が不当に良く見える事故で、過学習とは原因が異なります。どちらも「評価は良いのに本番で崩れる」形を取るため、切り分けが大切です。</p><p>また、生成AIの文脈で「学習させすぎると同じ出力ばかりになる」といった使われ方をすることもありますが、本来は未知データへの性能低下を指す用語です。会議で話題に出たら、どのデータで測った性能の話なのかを確認すると、議論が噛み合いやすくなります。評価の数値を報告する際は、どのデータで測った値なのかを必ず添えることが大切です。訓練データでの成績と未知データでの成績を取り違えると、導入判断そのものが誤ります。性能の見せ方まで含めて、過学習への警戒は実務の基本動作と言えます。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 学習データでの正解率が100%に近いのは良いことですか？</h3><p>必ずしも良くありません。未知データでの性能が伴わなければ、過学習の疑いがあります。検証データやテストデータでの成績と合わせて判断しましょう。</p><h3>Q. データを増やせば過学習は必ず解消しますか？</h3><p>改善が期待できますが、保証はありません。データの偏りやモデルの複雑さも影響するため、正則化や早期終了など他の対策と組み合わせるのが確実です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-025">汎化性能</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-02.html#c-ml-031">正則化</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-02.html#c-ml-029">交差検証</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-03.html#c-ml-068">早期終了（Early Stopping）</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
