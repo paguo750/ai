@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハルシネーションとは｜生成AIがもっともらしく間違える現象</title>
+<meta name="description" content="ハルシネーション（幻覚）は生成AIが事実でない内容を自信ありげに出力する現象です。起こる理由、業務での対策、単なる誤りとの違いを整理します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/hallucination.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ハルシネーションとは｜生成AIがもっともらしく間違える現象">
+<meta property="og:description" content="ハルシネーション（幻覚）は生成AIが事実でない内容を自信ありげに出力する現象です。起こる理由、業務での対策、単なる誤りとの違いを整理します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/hallucination.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ ハルシネーション</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>ハルシネーションとは｜生成AIがもっともらしく間違える現象</h1>
+<p class="lead">要点：ハルシネーションは、LLMが「次に来やすい言葉」を選ぶ仕組み上避けられない誤生成。なくすのではなく、検証フローと検索併用で影響を抑えるのが現実解です。</p>
+<p><a href="/wordbook/?set=ai-kiso&card=ai-kiso-069">📚 単語カードで覚える</a>／<a href="/drill/ai-kiso.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>ハルシネーションとは何か</h2><p>ハルシネーション（幻覚）は、生成AIが事実に基づかない内容を、もっともらしい文章で出力する現象です。存在しない論文や判例を引用したり、実在しない人物の経歴を語ったり、数字や日付を自信ありげに間違えたりする形で現れます。文章が流暢で断定的な口調であるほど、読み手が誤りに気づきにくい点が厄介です。</p><p>これはAIが嘘をつこうとしているわけではなく、後述する生成の仕組みから生じる性質です。モデルの性能向上や対策技術により頻度は下がってきましたが、完全になくなる性質のものではないと考えるのが安全です。業務利用では「起こり得る前提」で運用を設計することが重要になります。特に、対外文書や顧客への回答にそのまま使う場合は、誤りが信頼に直結するため、確認工程を省かない設計が求められます。</p></section><section><h2>なぜ起こるのか</h2><p>LLMは、直前までの文脈から次に来やすい言葉を予測して文章を作ります。学習データに含まれるパターンから「ありそうな続き」を生成するため、知識が曖昧な領域でも、空白をそれらしい言葉で埋めてしまいます。事実かどうかを判定する仕組みが生成の中心にあるわけではない、という点が根本的な理由です。</p><p>また、学習データ自体の誤りや古さ、質問の前提が間違っている場合にその前提に沿って答えてしまう迎合的な振る舞いも、誤生成の一因になります。知らないことを「分からない」と答えるよう調整は進んでいますが、調整の度合いはモデルやサービスによって異なります。</p></section><section><h2>仕事での注意点と対策</h2><p>対策の基本は多層防御です。第一に、固有名詞・数字・引用など検証可能な要素は一次情報と照合する運用を徹底します。第二に、出典の提示を求め、提示された出典自体が実在するか確認します。出典らしく見える文字列も生成され得るため、リンク先の確認まで含めて初めて意味を持ちます。</p><p>仕組み側では、社内文書やWeb検索の結果を根拠として答えさせるRAGが、誤生成の抑制と最新情報への対応に有効とされます。ただし検索結果の取り違えや要約時の歪みは残るため、RAGを入れれば検証不要、とはなりません。誤りの影響が大きい業務では、人間の確認を工程に組み込むヒューマン・イン・ザ・ループの設計が前提になります。あわせて、どの範囲までAIに任せ、どこから人間が責任を持つかを事前に決めておくと、現場の判断がぶれません。</p></section><section><h2>混同しやすい用語との違い</h2><p>単なる計算ミスや推論の誤りとは区別されます。ハルシネーションは主に「事実の捏造」を指し、計算の間違いは推論能力の問題として別に扱われることが多い用語です。また、学習データの偏りから生じるバイアスとも異なります。バイアスは判断の偏り、ハルシネーションは事実でない内容の生成、と切り分けると整理しやすくなります。</p><p>ディープフェイクは画像・音声・動画の偽造を指す言葉で、意図的な悪用が前提です。ハルシネーションは悪意なく起こる誤生成であり、対策も「検出と処罰」ではなく「検証と設計」が中心になります。用語を取り違えると対策の方向もずれるため、会議では意味の確認から入るのが確実です。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. プロンプトの工夫でハルシネーションはなくせますか？</h3><p>「分からない場合は分からないと答えて」と指示するなど、頻度を下げる工夫はありますが、完全にはなくせません。指示の工夫に加え、出典確認やRAGなど仕組み側の対策を組み合わせるのが現実的です。</p><h3>Q. 温度（Temperature）を下げれば防げますか？</h3><p>生成のランダムさが減り、出力は安定しますが、事実誤認そのものが消えるわけではありません。安定して同じ誤りを出すこともあります。正確さの担保は検証フローで行いましょう。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/terms/rag.html">RAG（検索拡張生成）の個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-020">グラウンディング</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-047">幻覚（ハルシネーション）対策</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li><li><strong>倫理・法規制・ガバナンス</strong><br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html">倫理・法規制・ガバナンスの用語解説（1）</a>／<a href="/wordbook/kaisetsu/ethics-02.html">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html">倫理・法規制・ガバナンスの用語解説（3）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
