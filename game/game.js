@@ -4,6 +4,25 @@
 "use strict";
 var P = window.PugAI;
 function gaEv(n,extra){try{if(typeof window.gtag!=="function")return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname,game_id:"ai_ikusei"};if(extra)for(var k in extra)p[k]=extra[k];window.gtag("event",n,p);}catch(e){}}
+/* 継続計測（2026-12-13）: return_visit は計測専用キー paguo-ai-analytics-v1 のみ使用（既存セーブ不変）。play_5min は滞在5分・セッション内1回。 */
+function gaRetention(){
+  try{
+    var meta={};
+    try{ meta=JSON.parse(localStorage.getItem("paguo-ai-analytics-v1")||"{}")||{}; }catch(e){ meta={}; }
+    var d=new Date();
+    var td=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    var last=meta.lastVisit||"";
+    if(last && last<td){
+      var days=Math.round((Date.parse(td)-Date.parse(last))/86400000);
+      if(days>=1) gaEv("return_visit",{days_since:Math.min(days,365),return_bucket:days===1?"next_day":days<=6?"2_6_days":days===7?"7_days":days<=29?"8_29_days":"30_plus_days",page_area:"game"});
+    }
+    if(meta.lastVisit!==td){ meta.lastVisit=td; try{ localStorage.setItem("paguo-ai-analytics-v1",JSON.stringify(meta)); }catch(e){} }
+  }catch(e){}
+  setTimeout(function(){
+    try{ if(sessionStorage.getItem("paguoAiPlay5")) return; sessionStorage.setItem("paguoAiPlay5","1"); }catch(e){}
+    gaEv("play_5min",{});
+  },5*60*1000);
+}
 var $ = function(id){ return document.getElementById(id); };
 // 9段階：初心者 → AI使いこなし → …
 var STAGES = [
@@ -62,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   document.addEventListener("paguo-coins", render);
   render();
+  gaRetention();
   gaEv("game_start",{stage:P.state.game.level+1});
 });
 })();
