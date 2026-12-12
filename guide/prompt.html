@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロンプトの書き方・例文集｜生成AIへの指示のコツと用途別テンプレート</title>
+<meta name="description" content="プロンプトの書き方を、役割・目的・条件・出力形式・例示の5要素で解説。要約・メール・議事録・アイデア出し・比較表など用途別の自作例文と、誤情報・個人情報・著作権の注意点もまとめました。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/prompt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="プロンプトの書き方・例文集｜生成AIへの指示のコツと用途別テンプレート">
+<meta property="og:description" content="プロンプトの書き方を、役割・目的・条件・出力形式・例示の5要素で解説。要約・メール・議事録・アイデア出し・比較表など用途別の自作例文と、誤情報・個人情報・著作権の注意点もまとめました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/prompt.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ プロンプトの書き方</p>
+<section class="hero">
+<p class="kicker">プロンプト 書き方・例文集</p>
+<h1>プロンプトの書き方・例文集｜生成AIへの指示のコツと用途別テンプレート</h1>
+<p class="lead"><strong>要点：</strong>良い出力は良い指示から生まれます。プロンプトは「役割・目的・条件・出力形式・例示」の5要素をそろえるだけで安定し、不足分は対話で足していくのが基本です。このページでは型の説明と、そのまま真似できる自作の例文を用途別に紹介します。</p>
+</section>
+
+<section>
+<h2>プロンプトとは</h2>
+<p><a href="/wordbook/kaisetsu/genai-01.html#c-genai-007">プロンプト</a>とは、生成AIへ渡す指示・入力文のことです。同じモデルでも、指示の具体性で出力の質は大きく変わります。「いい感じに書いて」のような曖昧な指示では、AIは不足した前提を勝手に補って答えるため、期待とずれた出力になりがちです。逆に、前提・条件・形式を明示すると、ずれは目に見えて減ります。指示の工夫全般は<a href="/wordbook/kaisetsu/genai-01.html#c-genai-023">プロンプトエンジニアリング</a>と呼ばれますが、特別な技術というより「相手が迷わない依頼文を書く」ことに近い営みです。</p>
+</section>
+
+<section>
+<h2>基本の型：5つの要素</h2>
+<table>
+<tr><th>要素</th><th>書くこと</th><th>例</th></tr>
+<tr><td>役割</td><td>AIに担わせる立場</td><td>「あなたは企業の広報担当です」</td></tr>
+<tr><td>目的・依頼内容</td><td>何をしてほしいか</td><td>「次の会議メモを議事録に整えてください」</td></tr>
+<tr><td>条件・前提</td><td>読み手、背景、制約、禁止事項</td><td>「読み手は役員。専門用語は避け、推測で補わない」</td></tr>
+<tr><td>出力形式</td><td>長さ、構成、表・箇条書きの指定</td><td>「決定事項／宿題／次回日程の3見出しで、各5行以内」</td></tr>
+<tr><td>例示</td><td>良い出力の見本を1〜2個</td><td>「次の見本の文体に合わせてください：…」</td></tr>
+</table>
+<p>毎回5要素すべてが要るわけではありません。短い依頼なら目的と形式だけで十分なこともあります。出力がずれたら、不足していた要素を足して再指示する、という<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-025">プロンプトの改善サイクル</a>で磨いていくのが現実的です。関連用語：<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-001">プロンプトの基本構造</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-002">役割設定</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-003">出力形式の指定</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-004">条件の明示</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-005">例示（Few-shot）</a>。</p>
+<h3>悪い例と良い例</h3>
+<div class="guide-example">
+新商品の紹介文を書いて。</div>
+<div class="guide-example">
+あなたは食品メーカーの広報担当です。次の新商品について、一般消費者向けの紹介文を書いてください。
+条件：150字以内／専門用語を使わない／価格には触れない／事実は下記の情報だけを使い、推測で補わない。
+商品情報：（ここに商品名・特徴・発売時期などを貼る）</div>
+<p>良い例では、読み手・長さ・禁止事項・根拠の範囲が決まっているため、出力のぶれが小さくなります。「事実は与えた情報だけを使う」「分からないことは分からないと書く」と明示するのは、誤情報を減らす定番の工夫です。</p>
+</section>
+
+<section>
+<h2>用途別プロンプト例文集</h2>
+<h3>1. 要約</h3>
+<div class="guide-example">次の文章を、忙しい上司が30秒で読めるように要約してください。
+形式：結論を1文 → 根拠を箇条書き3点 → 残っている課題があれば1点。
+条件：原文にない情報を足さない。数字は原文のまま使う。
+文章：（ここに貼る）</div>
+<p>ポイントは「誰が・何のために読むか」と構成の指定です（<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-010">要約の指示</a>）。</p>
+<h3>2. メールの下書き</h3>
+<div class="guide-example">取引先へのお詫びメールの下書きを書いてください。
+状況：納品が予定より2日遅れる。原因は部材の入荷遅延。新しい納品日は〇月〇日。
+条件：丁寧だが言い訳がましくならない文体／件名も提案する／300字程度／相手の担当者名は「〇〇様」と表記する。</div>
+<p>固有名詞や日付は伏せ字にして、送信前に自分で差し替える形にすると、個人情報の入力も避けられます（<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-019">メール文面の作成</a>）。</p>
+<h3>3. 議事録の整形</h3>
+<div class="guide-example">次の会議メモを議事録に整えてください。
+形式：決定事項／保留事項／宿題（担当者と期限つき）の3見出し。
+条件：メモにない内容を補わない。担当者や期限が不明な宿題は「要確認」と明記する。
+メモ：（ここに貼る）</div>
+<p>「不明は要確認と書く」を入れておくと、AIが担当者を勝手に決める事故を防げます（<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-020">議事録の整形</a>）。</p>
+<h3>4. アイデア出し・壁打ち</h3>
+<div class="guide-example">社内勉強会のテーマ案を10個出してください。
+前提：参加者は非エンジニアの社会人。1回60分。生成AIの仕事活用が軸。
+条件：似た案はまとめ、難易度（初級／中級）を付け、最後に「まずやるならこの3つ」を理由つきで選んでください。</div>
+<p>数を指定して広く出し、最後に絞らせる二段構えが有効です。反対意見をあえて求める<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-008">反対意見の要求</a>や、相談相手として使う<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-009">壁打ち相手としてのAI</a>も定番の使い方です。</p>
+<h3>5. 表形式での整理・比較</h3>
+<div class="guide-example">次の3つの案を比較表にしてください。
+列：案の名前／メリット／デメリット／向いている場面。
+条件：与えた情報の範囲で書き、評価の根拠が薄いセルは「情報不足」と書く。
+案の情報：（ここに貼る）</div>
+<p>表は見比べやすく、情報不足の明示で無理な断定を避けられます（<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-013">表形式での整理</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-029">比較表の作成指示</a>）。</p>
+<h3>6. コードや関数の相談</h3>
+<div class="guide-example">表計算ソフトで、A列の日付が今月で、B列の金額が1万円以上の行だけを数える関数を教えてください。
+条件：関数の式に加えて、各部分が何をしているか1行ずつ説明する。環境は一般的な表計算ソフトを想定する。</div>
+<p>「説明も付ける」と頼むと、丸写しではなく理解しながら使えます。エラー相談では、エラーメッセージと再現手順を添えるのが近道です（<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-015">コード生成の指示</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-016">エラー相談</a>）。</p>
+<h3>7. 自己点検させる</h3>
+<div class="guide-example">いま書いた回答について、自分で点検してください。
+観点：事実の裏付けが弱い箇所／条件に違反している箇所／読み手に誤解されそうな表現。
+見つかった問題は箇条書きで挙げ、修正案も添えてください。</div>
+<p><a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-007">自己点検の指示</a>は誤りの早期発見に役立ちますが、AIの自己点検自体も完全ではないため、最終確認は人間が行ってください。</p>
+</section>
+
+<section>
+<h2>うまくいかないときの直し方</h2>
+<ul>
+<li><strong>出力が長すぎる・短すぎる</strong>：文字数や行数、見出し構成を指定し直す（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-046">文字数・分量指定</a>）。</li>
+<li><strong>話がずれる</strong>：前提条件を明示し直す。長い対話では文脈が混ざるため、話題が変わったら新しいチャットを始める（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-050">新規チャットの使い分け</a>）。</li>
+<li><strong>一度に頼みすぎて崩れる</strong>：作業を分割して順に頼む（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-028">分割統治（タスク分割）</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-006">段階的指示</a>）。</li>
+<li><strong>根拠が怪しい</strong>：出典の提示を求め、提示された出典自体を一次情報で確かめる（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-042">出典の要求</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-041">ファクトチェック</a>）。出典の捏造も起こりうるため、確認を省略しないことが大切です。</li>
+</ul>
+</section>
+
+<section>
+<h2>注意点：誤情報・個人情報・著作権</h2>
+<ul>
+<li><strong>誤情報</strong>：生成AIは事実でない内容をもっともらしく出すことがあります。数字・日付・固有名詞・法令や制度の内容は、公式情報で裏を取るまで確定扱いしないでください。</li>
+<li><strong>個人情報・機密情報</strong>：顧客名、連絡先、未公開の社内情報などは、社内ルールとサービスの利用規約で許可された範囲でのみ入力してください。伏せ字や一般化で置き換える工夫も有効です。</li>
+<li><strong>著作権</strong>：他人の文章を大量に貼って書き換えさせる使い方や、生成物をそのまま公開・商用利用する場合は、権利関係の確認が必要です。利用規約の範囲もあわせて確認してください。</li>
+</ul>
+<p>仕事全体の使い方は<a href="/guide/work.html">生成AIの仕事活用ガイド</a>にまとめています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. プロンプトは長いほうが良いのですか？</h3>
+<p>長さ自体が目的ではありません。読み手・条件・形式といった「ずれの原因」を先回りして潰す情報が入っているかが重要です。短い依頼で十分な場面も多く、不足したら対話で足す進め方で問題ありません。</p>
+<h3>Q. 例文をそのままコピーして使ってよいですか？</h3>
+<p>当ページの例文は自作の汎用テンプレートです。状況に合わせて伏せ字や条件を差し替えて使ってください。ただし出力の正確さは保証できないため、送信・公開の前の確認は必ず行ってください。</p>
+<h3>Q. 良いプロンプトをチームで共有するコツは？</h3>
+<p>用途・入力例・期待する出力形式をセットにして残すと再利用しやすくなります（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-037">プロンプト共有・資産化</a>）。個人情報や機密情報を含む実例は共有前に除去してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>プロンプト・AI活用</strong><br><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html">プロンプト・AI活用の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prompt-02.html">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html">プロンプト・AI活用の用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-001">プロンプトの基本構造</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-002">役割設定</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-003">出力形式の指定</a>／<a href="/wordbook/kaisetsu/prompt-01.html#c-prompt-005">例示（Few-shot）</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-041">ファクトチェック</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-039">入力禁止情報</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+</section>
+<p class="sources">最終更新：2026年12月12日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
