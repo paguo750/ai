@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformerとは｜LLMを支えるアテンションの仕組み</title>
+<meta name="description" content="Transformerは現在のLLMや画像認識の基盤となるモデル構造です。自己アテンションの考え方、RNNとの違い、仕事で知っておくべき意味をやさしく解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/transformer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Transformerとは｜LLMを支えるアテンションの仕組み">
+<meta property="og:description" content="Transformerは現在のLLMや画像認識の基盤となるモデル構造です。自己アテンションの考え方、RNNとの違い、仕事で知っておくべき意味をやさしく解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/transformer.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ Transformer</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>Transformerとは｜LLMを支えるアテンションの仕組み</h1>
+<p class="lead">要点：Transformerは「文中のどこに注目するか」を計算する自己アテンションを中心にした構造。並列処理しやすく大規模化に向いたため、現代AIの標準基盤になりました。</p>
+<p><a href="/wordbook/?set=dl&card=dl-031">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/dl-02.html#c-dl-031">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>Transformerとは何か</h2><p>Transformerは、2017年に発表された論文「Attention Is All You Need」で提案されたニューラルネットワークの構造です。もともとは機械翻訳のために考案されましたが、その後、文章生成・理解・画像認識・音声処理など幅広い分野に広がり、現在の大規模言語モデル（LLM）のほぼすべてがこの構造を土台にしています。</p><p>名前の通り、入力の系列（単語の並びなど）を別の表現へ「変換」する仕組みで、入力を意味表現に変えるエンコーダと、表現から出力を作るデコーダという部品を持ちます。理解が得意なモデルはエンコーダ中心、文章生成が得意なモデルはデコーダ中心、というように、用途に応じて部品の組み合わせが変わります。</p></section><section><h2>仕組み：自己アテンション</h2><p>核になるのが<strong>自己アテンション（Self-Attention）</strong>です。各単語について、文中の他の単語との関係の強さを数値で計算し、関係の深い単語の情報を重く取り込んで表現を更新します。たとえば「彼は銀行でお金を下ろした」では、「銀行」と「お金」の結びつきが強くなり、川岸の意味ではないことが表現に反映されます。</p><p>これを複数の視点で並行して行うのがマルチヘッドアテンションで、文法的な関係や意味的な関係など、異なる結びつきを同時に捉えます。アテンション自体は順序を持たないため、単語の位置情報を別途与える位置エンコーディングも組み合わされます。こうした層を何十層も重ねることで、文脈を段階的に深く読み取ります。</p></section><section><h2>なぜ主流になったのか</h2><p>従来のRNNは単語を一つずつ順に処理するため、長い文では遠く離れた単語同士の関係を捉えにくく、学習も直列で時間がかかりました。Transformerは全単語の関係を一度に計算できるため、GPUの並列計算と相性が良く、データと計算量を増やす「大規模化」がしやすい構造でした。これがLLMの急速な性能向上を支えました。</p><p>一方で、関係の計算量は系列の長さの二乗に比例して増えるため、非常に長い文書を扱うと計算コストが膨らみます。コンテキストウィンドウの上限や応答速度・コストの制約は、この構造的な事情とも関係しています。長文を扱う技術は今も研究が進む領域で、方式はモデルごとに異なります。</p></section><section><h2>混同しやすい用語との違い</h2><p>Transformerは「構造」の名前であり、特定の製品やモデル名ではありません。BERTはエンコーダ中心で分類や検索などの理解タスクに強く、GPT系列はデコーダ中心で文章生成に強い、というように、同じTransformerでも構成と学習方法で性格が変わります。Vision Transformer（ViT）のように画像へ応用した派生もあります。</p><p>アテンション（注意機構）はTransformer以前からあった部品の概念で、Transformerはそれを中心に据えた構造全体を指します。「アテンションを使っている＝Transformer」とは限らない点に注意が必要です。仕事で用語に出会ったら、構造の話なのか、個別モデルの話なのかを切り分けると理解が進みます。モデルの性能比較では、構造の新しさだけでなく、学習データと調整方法の違いが結果を左右することも覚えておきましょう。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Transformerを知らないとLLMは使えませんか？</h3><p>使うだけなら不要です。ただ、長い文書で精度が落ちる理由や、文脈の読み取り方の癖を理解する助けになります。AI活用を企画・評価する立場では、押さえておくとベンダーとの会話が噛み合います。</p><h3>Q. Transformerは文章専用の技術ですか？</h3><p>いいえ。画像を小さなパッチに分けて処理するVision Transformerや、音声・時系列データへの応用もあります。系列や集合の関係を捉える汎用的な構造として、多くの分野で使われています。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-032">自己アテンション（Self-Attention）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-030">アテンション（注意機構）</a>（用語解説）</li><li><a href="/terms/llm.html">大規模言語モデル（LLM）の個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-037">BERT</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>ディープラーニング</strong><br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
