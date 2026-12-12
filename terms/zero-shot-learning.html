@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゼロショット学習とは｜例なしで新しい課題に答える仕組み</title>
+<meta name="description" content="ゼロショット学習は、その課題の例を一度も与えずにAIへ答えさせる使い方です。Few-shotとの違い、得意な場面と精度が落ちやすい場面、仕事での確かめ方を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/zero-shot-learning.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ゼロショット学習とは｜例なしで新しい課題に答える仕組み">
+<meta property="og:description" content="ゼロショット学習は、その課題の例を一度も与えずにAIへ答えさせる使い方です。Few-shotとの違い、得意な場面と精度が落ちやすい場面、仕事での確かめ方を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/zero-shot-learning.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ ゼロショット学習</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>ゼロショット学習とは｜例なしで新しい課題に答える仕組み</h1>
+<p class="lead">要点：ゼロショット学習は、例を見せずに指示だけで新しい課題へ答えさせる方法。手軽な反面、形式や基準が伝わりにくい課題では出力がぶれやすくなります。</p>
+<p><a href="/wordbook/?set=ml&card=ml-061">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ml-03.html#c-ml-061">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>ゼロショット学習とは何か</h2><p>ゼロショット学習は、解かせたい課題について具体例を一つも与えず、指示や説明だけでAIに答えさせる使い方を指します。「この文章を要約して」「次の文は肯定的か否定的か判定して」といった、例なしの依頼は日常的に行われており、生成AIの利用では最も基本的な形です。「ゼロ」は例の数がゼロという意味です。</p><p>これが成り立つのは、大規模言語モデルなどが事前学習で膨大な文章に触れ、言葉の意味や課題の型をある程度身につけているためです。ただし、学習で見たことのない基準や、組織独自のルールまでは知り得ません。「例なしで答えられる」ことと「期待どおりの基準で答えられる」ことは別であり、この区別が実務では重要になります。</p></section><section><h2>仕組み：指示の言葉が手がかりになる</h2><p>例がない分、指示文の言葉そのものが唯一の手がかりになります。課題名や分類名が一般的な言葉で表せる場合は、モデルが学習時に身につけた知識と結びつきやすく、比較的安定した答えが返ります。逆に、社内用語や独自の区分名だけを渡すと、言葉の意味を推測で補うため、判断がずれやすくなります。</p><p>分類のように答えの候補が決まっている課題では、候補とその定義を指示に含めることで精度が上がる場合があります。例を与える代わりに、基準を言葉で定義するわけです。定義が長くなるほど指示は重くなりますが、例を集める手間とのトレードオフとして検討する価値があります。</p></section><section><h2>仕事での使いどころと注意点</h2><p>向いているのは、要約・言い換え・下書き作成のように、正解が一つに定まらない作業や、まず叩き台が欲しい場面です。例の準備が不要なため、試すまでの時間が短く、用途の当たりを付ける段階で重宝します。分類や抽出でも、一般的な基準で足りる場合は十分に使えることがあります。</p><p>注意点は、出力形式と判断基準のぶれです。同じ指示でも言い回しが変われば結果が変わることがあり、定型処理として組み込む場合は検証が必要です。精度が足りない場合は、指示の定義を厚くするか、例を与えるFew-shotへ切り替えるか、そもそもルールベースの処理が向いていないかを順に検討します。</p></section><section><h2>混同しやすい用語との違い</h2><p>Few-shot学習は、数件の例を与えてから答えさせる方法で、例の数による対比が名前の由来です。ゼロショットプロンプティングは、生成AIへの指示の出し方として同じ考え方を指す言葉で、文脈によって使い分けられます。いずれもモデルの重み自体は変更せず、入力の工夫で答えを引き出す点が共通しています。</p><p>ファインチューニングはモデル自体を追加学習させる方法であり、準備と管理の負担が大きく変わります。まずは例なしで試し、不足があれば例示、さらに必要なら追加学習、という順序で重い手段へ進むのが現実的です。段階を踏むことで、どこまでの工夫で足りるかを見極められます。試した指示と結果を記録しておくと、後から例示へ切り替える際の比較材料にもなります。最初から完璧な指示を目指すより、小さく試して不足を見つける進め方の方が、結果として早く安定した使い方にたどり着けます。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. ゼロショット学習では、AIは本当に初めての課題を解いているのですか？</h3><p>課題の例は与えられていませんが、事前学習で似た文章や課題の型に触れている可能性はあります。完全に未知の基準までは知り得ないため、独自ルールの課題では定義や例の提示が必要です。</p><h3>Q. ゼロショットとFew-shotはどちらが正確ですか？</h3><p>一般に、基準が伝わりにくい課題では例を与えるFew-shotの方が安定しやすい傾向があります。ただし例の質が悪いと逆効果にもなるため、実際の課題で比べて選ぶのが確実です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/terms/few-shot-learning.html">Few-shot学習の個別解説</a></li><li><a href="/wordbook/kaisetsu/ml-03.html#c-ml-062">Few-shot学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-03.html#c-ml-060">事前学習</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-026">ゼロショットプロンプティング</a>（用語解説）</li><li><a href="/terms/prompt-engineering.html">プロンプトエンジニアリングの個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-023">プロンプトエンジニアリング</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
