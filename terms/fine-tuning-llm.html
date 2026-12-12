@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ファインチューニングとは｜LLMを追加学習させる方法と使い分け</title>
+<meta name="description" content="ファインチューニングは学習済みLLMを自社データで追加学習させる手法です。向いている課題、RAGとの違い、データ準備と評価の注意点を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/fine-tuning-llm.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="ファインチューニングとは｜LLMを追加学習させる方法と使い分け">
+<meta property="og:description" content="ファインチューニングは学習済みLLMを自社データで追加学習させる手法です。向いている課題、RAGとの違い、データ準備と評価の注意点を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/fine-tuning-llm.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ ファインチューニング（LLM）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>ファインチューニングとは｜LLMを追加学習させる方法と使い分け</h1>
+<p class="lead">要点：ファインチューニングはモデルの振る舞いや文体を寄せる手法。知識の参照はRAGが得意で、目的によって使い分け・併用するのが実務の基本です。</p>
+<p><a href="/wordbook/?set=genai&card=genai-021">📚 単語カードで覚える</a>／<a href="/drill/genai.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-021">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>ファインチューニングとは何か</h2><p>ファインチューニングは、事前学習済みのモデルを、目的に合わせたデータで追加学習させる手法です。LLMの場合、自社の文書や応答例を学習させて、専門用語の使い方、文体、定型フォーマットへの応答などを身につけさせます。ゼロからモデルを作る事前学習に比べ、必要なデータ量と計算量ははるかに小さく済みます。</p><p>機械学習全般では転移学習の実践形として古くから使われてきた考え方で、画像認識などでも標準的です。LLMでは、指示に従うよう調整する指示チューニングも広い意味ではファインチューニングの一種であり、利用者が触れる対話モデルはこの工程を経ています。</p></section><section><h2>仕組みと代表的な方式</h2><p>基本は、入力と望ましい出力のペアを大量に用意し、モデルのパラメータを少しずつ更新することです。全パラメータを更新する方式のほか、LoRAのように少数の追加パラメータだけを学習する効率的な方式も広く使われ、計算コストと保存容量を抑えられます。方式の選択は、モデルを自社で保持できるかどうかにも左右されます。外部サービス経由で学習させる場合は、学習データの扱いと、学習済みモデルの利用条件を事前に確認しておくことが重要です。</p><p>学習データの品質が結果をほぼ決めます。誤った応答例や偏った事例を学習させれば、その癖がそのまま定着します。また、追加学習によって元の汎用能力が落ちる「忘却」も起こり得るため、学習前後で評価用の質問セットを用意し、改善と劣化の両方を測ることが欠かせません。</p></section><section><h2>仕事での使いどころと注意点</h2><p>向いているのは、出力の形式や文体を安定させたい場合、専門領域の言い回しを徹底させたい場合、プロンプトで毎回長々と指示するよりモデル側に覚えさせたい場合です。一方、頻繁に更新される知識を覚えさせる用途には向きません。情報を変えるたびに再学習が必要になり、古い知識を消すことも難しいためです。</p><p>コスト面でも、データ整備・学習・評価・運用の引き継ぎまで含めた総額で判断する必要があります。まずはプロンプトの工夫やRAGで要件を満たせないかを試し、それでも不足する場合に検討する、という順序が失敗を減らします。学習に使うデータの権利関係と個人情報の扱いの確認も前提です。学習させた内容を後から取り除くことは一般に難しいため、入れてよいデータの線引きは学習前に済ませておく必要があります。</p></section><section><h2>RAG・プロンプトとの違い</h2><p>三者の役割は、プロンプトが「その場の指示」、RAGが「資料の参照」、ファインチューニングが「振る舞いの習得」と整理できます。知識の正確さと鮮度はRAG、形式や口調の安定はファインチューニング、試行錯誤の速さはプロンプトが担います。実務では組み合わせて使うことが多く、排他的な選択ではありません。</p><p>「自社データを学習させれば何でも答える」という期待は誤解のもとです。学習させた知識はモデル内部に溶け込み、出典の提示や部分的な修正が難しくなります。答えの根拠を示す必要がある業務では、RAGを軸に据え、ファインチューニングは補助と位置づけるのが無難です。逆に、出力形式の乱れが品質問題の中心なら、ファインチューニングの効果が費用に見合う場合もあります。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. ファインチューニングにはどれくらいのデータが必要ですか？</h3><p>目的と方式により大きく異なり、一概には言えません。形式を覚えさせる程度なら少量の良質な例でも効果が出る場合があります。量より、望ましい出力の例が一貫していることの方が重要です。</p><h3>Q. 自社文書を学習させれば社内QAができますか？</h3><p>文書の内容を正確に引用して答える用途には、一般にRAGの方が向きます。ファインチューニングは言い回しや形式の習得が主眼で、知識の参照や更新は苦手なためです。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-012">事前学習（LLM）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-022">LoRA</a>（用語解説）</li><li><a href="/terms/rag.html">RAG（検索拡張生成）の個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-013">指示チューニング（Instruction Tuning）</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html">機械学習の用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
