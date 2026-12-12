@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拡散モデルとは｜ノイズ除去で画像を生み出す生成モデル</title>
+<meta name="description" content="拡散モデルは、ノイズを段階的に除去しながら画像などを生成するモデルです。学習と生成の流れ、GANとの違い、画像生成AIでの注意点を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/diffusion-model.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="拡散モデルとは｜ノイズ除去で画像を生み出す生成モデル">
+<meta property="og:description" content="拡散モデルは、ノイズを段階的に除去しながら画像などを生成するモデルです。学習と生成の流れ、GANとの違い、画像生成AIでの注意点を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/diffusion-model.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 拡散モデル（Diffusion Model）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>拡散モデルとは｜ノイズ除去で画像を生み出す生成モデル</h1>
+<p class="lead">要点：拡散モデルは「ノイズまみれの状態から、少しずつ本物らしく整える」生成方式。現在の画像生成AIの主流で、指示文との対応付けが鍵になります。</p>
+<p><a href="/wordbook/?set=dl&card=dl-042">📚 単語カードで覚える</a>／<a href="/drill/dl.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/dl-02.html#c-dl-042">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>拡散モデルとは何か</h2><p>拡散モデル（Diffusion Model）は、データに少しずつノイズを加えて壊していく過程を学習し、その逆向きの「ノイズを取り除いて整える」過程で新しいデータを生成するモデルです。画像生成AIの主流方式として知られ、テキストの指示から画像を作るサービスの多くがこの考え方を土台にしています。</p><p>生成の出発点は、意味を持たないランダムなノイズです。そこから段階的にノイズを除去していくことで、指示に沿った画像が姿を現します。一度に完成品を出すのではなく、粗い輪郭から細部へと少しずつ整える進め方が、安定した高品質な生成につながっているとされています。</p></section><section><h2>仕組み：ノイズを加える学習、除く生成</h2><p>学習では、実画像に段階的にノイズを加えたものを用意し、「どの程度のノイズが混ざっているか」「元の画像へ戻すにはどう直せばよいか」を予測させます。このノイズ除去の予測を繰り返し学習することで、モデルは壊れた状態から整った状態への戻し方を身につけます。</p><p>生成時は、指示文を数値表現に変換し、ノイズ除去の各段階で「指示に沿う方向」へ誘導します。指示との対応は、画像と説明文のペアを大量に学習することで獲得されます。除去の段階数が多いほど処理時間は増えるため、品質と速度のバランスを取る高速化手法の研究も進んでいます。</p></section><section><h2>仕事での使いどころと注意点</h2><p>活用例は、資料用のイラストやイメージ画像の作成、デザイン案のたたき台、製品イメージの検討などです。撮影や作画の手間を省ける一方、細部の破綻（手や文字の不自然さなど）が残る場合があり、公開前の目視確認は欠かせません。実在の人物や商標に似た生成物への配慮も必要です。</p><p>権利面では、学習データと生成物の扱いをめぐる議論が続いており、利用するサービスの規約確認が前提になります。生成物であることの表示を求めるルールやガイドラインも整備が進んでいるため、商用利用の際は最新の条件を確認しましょう。事実を伝える用途では、実写と誤認される使い方を避ける配慮も求められます。</p></section><section><h2>混同しやすい用語との違い</h2><p>GAN（敵対的生成ネットワーク）は、生成器と識別器を競わせて本物らしさを高める方式で、拡散モデルとは学習の進め方が根本的に異なります。VAE（変分オートエンコーダ）はデータを圧縮した表現から復元する方式です。いずれも生成モデルの仲間ですが、得意な性質や安定性に違いがあります。</p><p>画像生成AIは用途を指す言葉で、拡散モデルはその中核技術の一つです。マルチモーダルAIが画像の理解と生成を組み合わせる概念であるのに対し、拡散モデルは生成の方式そのものを指します。技術名と用途名を切り分けると、記事や製品説明の読み違いが減ります。生成の試行錯誤では、指示文の言い回しや参考画像の与え方で結果が大きく変わります。狙いに近い結果が得られた条件を記録しておくと、再現性が高まり、担当者が変わっても品質をそろえやすくなります。生成の速さだけでなく、確認と修正まで含めた全体の手間で評価することが、業務利用では大切です。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 拡散モデルは画像専用の技術ですか？</h3><p>画像が代表的ですが、音声・動画・テキストなどへの応用も研究されています。ノイズ除去という考え方自体は、対象を問わず適用できる枠組みです。</p><h3>Q. 生成した画像はそのまま商用利用できますか？</h3><p>利用するサービスの規約と、生成物の内容によります。権利関係の議論も続いているため、規約確認と、実在の人物・商標等への類似チェックが前提です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-040">GAN（敵対的生成ネットワーク）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/dl-02.html#c-dl-041">VAE（変分オートエンコーダ）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-02.html#c-genai-032">画像生成AI</a>（用語解説）</li><li><a href="/terms/generative-ai.html">生成AIの個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-001">生成AI</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>ディープラーニング</strong><br><a href="/wordbook/?set=dl">📚 ディープラーニングの単語カード</a>／<a href="/drill/dl.html">⭕ ディープラーニングの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/dl-01.html">ディープラーニングの用語解説（1）</a>／<a href="/wordbook/kaisetsu/dl-02.html">ディープラーニングの用語解説（2）</a>／<a href="/wordbook/kaisetsu/dl-03.html">ディープラーニングの用語解説（3）</a></li><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
