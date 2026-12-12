@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温度（Temperature）とは｜AI出力のランダムさを調整する設定</title>
+<meta name="description" content="温度（Temperature）は、生成AIの出力のばらつきを調整するパラメータです。低い場合と高い場合の違い、用途別の考え方、Top-pとの関係を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/temperature.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="温度（Temperature）とは｜AI出力のランダムさを調整する設定">
+<meta property="og:description" content="温度（Temperature）は、生成AIの出力のばらつきを調整するパラメータです。低い場合と高い場合の違い、用途別の考え方、Top-pとの関係を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/temperature.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 温度（Temperature）</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>温度（Temperature）とは｜AI出力のランダムさを調整する設定</h1>
+<p class="lead">要点：温度は出力候補の選び方にランダムさを加える度合いの設定。低いほど無難で安定し、高いほど多様だが外れも増えます。用途で使い分けます。</p>
+<p><a href="/wordbook/?set=genai&card=genai-009">📚 単語カードで覚える</a>／<a href="/drill/genai.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-009">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>温度（Temperature）とは何か</h2><p>温度（Temperature）は、生成AIが次の単語やトークンを選ぶ際に、候補の選び方へどれだけランダムさを加えるかを調整するパラメータです。名前は物理学の温度の比喩で、低いほど落ち着いた選び方、高いほど活発でばらつきのある選び方になります。多くのサービスやAPIで設定項目として用意されています。</p><p>言語モデルは、各候補に「次に来る確率」を割り当てています。温度が低いと確率の高い候補が選ばれやすくなり、出力は無難で再現性が高くなります。温度が高いと確率の低い候補も選ばれやすくなり、意外性のある表現が出る一方、文意が崩れたり事実から離れたりする可能性も高まります。</p></section><section><h2>仕組み：確率分布の尖りと広がり</h2><p>内部的には、候補ごとのスコアを温度で割ってから確率に変換します。温度が小さいとスコアの差が拡大され、分布は尖って最上位候補に集中します。温度が大きいと差が縮み、分布は平らになって多くの候補に確率が分散します。同じモデル・同じ指示でも、温度次第で出力の性格が変わるのはこのためです。</p><p>似た設定にTop-p（核サンプリング）があり、こちらは確率の累積が一定割合に達するまでの候補だけから選ぶ方式です。両方を同時に大きく変えると影響が読みにくくなるため、調整する際は片方を固定して片方だけを動かすのが基本です。設定可能範囲や既定値はサービスごとに異なるため、利用先の仕様確認が前提になります。</p></section><section><h2>仕事での使いどころと注意点</h2><p>分類・抽出・定型文の生成のように、正確さと再現性が求められる作業では低めの設定が向いています。同じ入力に同じ出力が返る方が、検証や運用管理がしやすくなります。逆に、アイデア出しや文章のバリエーション作りでは高めにすることで、似た案ばかり並ぶ状態を避けやすくなります。</p><p>注意点は、温度を下げても誤情報がなくなるわけではないことです。低い温度は「最もらしく無難な答え」を選びやすくするだけで、事実の正しさは保証しません。また、温度を0に近くしても、サービス側の仕様により完全な再現性が得られない場合があります。重要な出力は設定に頼らず、人間が確認する工程が欠かせません。</p></section><section><h2>混同しやすい用語との違い</h2><p>Top-pは候補の絞り込み方、温度は確率分布の形そのものを変える設定であり、役割が異なります。次単語予測はモデルが候補と確率を出す仕組み自体を指し、温度はその候補からどう選ぶかの調整です。仕組みと調整つまみ、という関係で整理すると混同が減ります。</p><p>また、温度はモデルの賢さや知識量を変える設定ではありません。知識が不足している課題では、温度をどう変えても正しい答えは得にくく、資料の提示や検索の併用といった別の対策が必要になります。設定の調整は、指示文や資料の整備と合わせて考えるのが実務的です。用途ごとに設定値を記録しておくと、再現や引き継ぎがしやすくなります。同じ作業でも、試作段階では多様性を重視し、本番運用では安定性を重視するなど、段階によって適した設定は変わります。設定の意図まで残しておくことが、後からの調整を容易にします。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 温度を下げれば、AIの答えは必ず正しくなりますか？</h3><p>いいえ。無難で安定した答えになりやすいだけで、事実の正しさは保証されません。数字や固有名詞などは一次情報での確認が必要です。</p><h3>Q. 温度とTop-pは両方変えてもよいですか？</h3><p>可能ですが、影響が読みにくくなります。調整時は片方を固定し、もう片方だけを少しずつ変えて結果を比べるのが基本です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-010">Top-p（核サンプリング）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-011">次単語予測</a>（用語解説）</li><li><a href="/terms/llm.html">大規模言語モデル（LLM）の個別解説</a></li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/genai-01.html#c-genai-007">プロンプト</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html">生成AI・LLMの用語解説（4）</a></li><li><strong>プロンプト・AI活用</strong><br><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html">プロンプト・AI活用の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prompt-02.html">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html">プロンプト・AI活用の用語解説（3）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
