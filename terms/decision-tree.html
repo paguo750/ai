@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決定木とは｜条件分岐を重ねて予測する分かりやすいモデル</title>
+<meta name="description" content="決定木は、条件分岐を木構造で重ねて分類や回帰を行う機械学習モデルです。分岐の決め方、過学習しやすさ、ランダムフォレストなどアンサンブル学習との関係を解説します。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/terms/decision-tree.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="決定木とは｜条件分岐を重ねて予測する分かりやすいモデル">
+<meta property="og:description" content="決定木は、条件分岐を木構造で重ねて分類や回帰を行う機械学習モデルです。分岐の決め方、過学習しやすさ、ランダムフォレストなどアンサンブル学習との関係を解説します。">
+<meta property="og:url" content="https://ai.pug-o.jp/terms/decision-tree.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-row1"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><a class="hb-search" href="/wordbook/" aria-label="単語帳を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語カード</a><a class="nav-main" href="/drill/">⭕ 一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">🌱 AIぱぐお育成</a><a href="/wordbook/add/">＋ 単語帳に追加</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/terms/">用語個別解説</a> ＞ 決定木</p>
+<section class="hero">
+<p class="kicker">AI用語 個別解説</p>
+<h1>決定木とは｜条件分岐を重ねて予測する分かりやすいモデル</h1>
+<p class="lead">要点：決定木は、「もし〜なら」という条件分岐を木のように重ねて答えを出すモデル。判断の過程を図で追える分かりやすさが最大の特徴です。</p>
+<p><a href="/wordbook/?set=ml&card=ml-013">📚 単語カードで覚える</a>／<a href="/drill/ml.html">⭕ 一問一答ドリルで試す</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-013">用語解説の該当箇所へ</a></p>
+</section>
+<section><h2>決定木とは何か</h2><p>決定木は、データの条件による分岐を木構造で重ね、最終的に分類や数値の予測を行う機械学習モデルです。たとえば「年齢が40歳以上か」「購入回数が3回以上か」といった質問を順にたどり、葉の部分で結論に到達します。フローチャートに似た形で表せるため、判断過程を人間が追いやすい点が特徴です。</p><p>分類だけでなく、金額や件数のような数値を予測する回帰にも使われます。数値データとカテゴリデータの両方を扱いやすく、前処理の負担が比較的軽いのも利点です。機械学習の入門で最初に学ぶモデルであり、発展形であるランダムフォレストや勾配ブースティングの土台にもなっています。</p></section><section><h2>仕組み：よく分かれる条件を選んで分岐する</h2><p>学習では、各分岐で「どの条件で分けると、グループの中身がきれいにそろうか」を評価しながら、木を伸ばしていきます。分類であれば、分けられたグループの中でクラスの偏りが大きくなる条件が選ばれます。この手続きを繰り返すことで、データの規則性が木の形に表れます。</p><p>ただし、木を深く伸ばしすぎると、学習データの細部まで覚えてしまう過学習が起こります。深さの上限や、葉に含まれる最小のデータ数といった設定で木の大きさを制限したり、伸ばした木を切り戻したりする工夫が必要です。分かりやすさと性能のバランスは、木の大きさの調整で決まります。</p></section><section><h2>仕事での使いどころと注意点</h2><p>使いどころは、判断根拠の説明が求められる場面です。顧客の離脱要因の探索や、審査の条件整理など、木の図そのものが議論の材料になります。どの条件が上位の分岐に現れるかを見ることで、重要な特徴量の当たりも付けられます。まず決定木で全体像をつかむ進め方は実務でも有効です。</p><p>注意点は、データの小さな変化で木の形が大きく変わりやすい点と、単体では性能が頭打ちになりやすい点です。性能を重視する場合は、多数の決定木を組み合わせるアンサンブル学習が選ばれることが多くなります。説明のしやすさと性能のどちらを優先するかを、用途から決めることが大切です。</p></section><section><h2>混同しやすい用語との違い</h2><p>ランダムフォレストは、多数の決定木を作って多数決や平均で答えを出す方法です。勾配ブースティングは、前の木の誤りを次の木で補うように順番に木を積み重ねる方法です。どちらも決定木を部品とするアンサンブル学習であり、単体の決定木とは性能と説明のしやすさが異なります。</p><p>フローチャートは人間が手順を図示したものであり、決定木はデータから分岐条件を自動で学ぶ点が異なります。似た見た目でも、条件の由来が違います。用語の区別を押さえると、モデルの説明資料を読む際の誤解が減ります。決定木の分かりやすさは、機械学習の考え方を学ぶ入口としても優れています。分岐条件がデータから学ばれる過程を理解すると、他のモデルの学習のイメージもつかみやすくなります。まずは小さな木を図で追い、過学習との関係を体感することが、評価指標の理解にもつながります。分岐の条件を言葉で説明できることは、業務側との合意形成でも大きな助けになります。</p></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 決定木はなぜ説明しやすいと言われるのですか？</h3><p>条件分岐を図の形で追えるため、どの条件でどう判定されたかを人間が確認しやすいからです。判断根拠の共有に向いています。</p><h3>Q. 決定木の過学習はどう防ぎますか？</h3><p>木の深さや葉の最小データ数などの設定で大きさを制限し、検証データで性能を測りながら調整するのが基本です。</p>
+</section>
+<section>
+<h2>関連用語</h2>
+<ul><li><a href="/terms/random-forest.html">ランダムフォレストの個別解説</a></li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-014">ランダムフォレスト</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-015">勾配ブースティング</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-006">分類</a>（用語解説）</li><li><a href="/wordbook/kaisetsu/ml-01.html#c-ml-007">回帰</a>（用語解説）</li></ul>
+</section>
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<ul class="set-list"><li><strong>機械学習</strong><br><a href="/wordbook/?set=ml">📚 機械学習の単語カード</a>／<a href="/drill/ml.html" data-recirc="next">⭕ 機械学習の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ml-01.html" data-recirc="next">機械学習の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ml-02.html" data-recirc="next">機械学習の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ml-03.html" data-recirc="next">機械学習の用語解説（3）</a>／<a href="/wordbook/kaisetsu/ml-04.html" data-recirc="next">機械学習の用語解説（4）</a></li><li><strong>AIの基礎</strong><br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html" data-recirc="next">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html" data-recirc="next">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html" data-recirc="next">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html" data-recirc="next">AIの基礎の用語解説（3）</a></li></ul>
+<p><a href="/terms/">用語個別解説の一覧へ戻る</a>／<a href="/guide/">活用ガイド</a>／<a href="/ai/">生成AI・AI用語ハブ</a></p>
+</section>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説の一覧</a></li><li><a href="/guide/" data-recirc="next">活用ガイド</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li></ul></details></section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
