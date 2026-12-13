@@ -92,6 +92,32 @@ body.wb-fullscreen #fs-close{display:block;position:fixed;top:10px;left:10px;z-i
   .slider-row .slider-label{color:#c5e1a5}
   body.wb-fullscreen #fs-close{background:#1c2814;color:#c5e1a5;border-color:#9ccc65}
 }
+
+.memo-panel{background:#ffffff;color:#22301a;border:2px solid #558b2f;border-radius:14px;padding:14px 16px;margin:14px 0}
+.memo-panel h2{font-size:1.1rem;margin:0 0 8px;color:#33691e}
+.memo-panel h3{font-size:1rem;margin:16px 0 6px;color:#33691e}
+.memo-now{background:#f1f8e9;color:#22301a;border:1px solid #c9dcb4;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.memo-now .memo-empty{color:#5c6b52}
+.memo-panel textarea{width:100%;box-sizing:border-box;font-size:1rem;line-height:1.6;padding:10px;border-radius:10px;border:1px solid #c9dcb4;background:#ffffff;color:#22301a;font-family:inherit}
+.memo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.memo-row button{background:#558b2f;color:#ffffff;border:none;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:900;cursor:pointer}
+.memo-row button.sub{background:#ffffff;color:#33691e;border:2px solid #558b2f}
+.memo-row button.danger{background:#ffffff;color:#b03a3a;border:2px solid #b03a3a}
+.memo-row button:disabled{opacity:.45;cursor:default}
+.memo-note{font-size:.85rem;color:#5c6b52;margin:6px 0 0;line-height:1.6}
+.memo-count{font-size:.85rem;font-weight:700;color:#5c6b52;margin-left:auto}
+.memo-badge{position:absolute;top:10px;left:10px;background:#fff7e0;color:#7a5410;border:2px solid #e3b341;border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:900;z-index:2;box-shadow:0 2px 8px rgba(122,84,16,.25)}
+@media (prefers-color-scheme:dark){
+  .memo-panel{background:#1c2814;color:#e9f2dd;border-color:#9ccc65}
+  .memo-panel h2,.memo-panel h3{color:#c5e1a5}
+  .memo-now{background:#22331a;color:#e9f2dd;border-color:#3a4d2a}
+  .memo-now .memo-empty{color:#b3c49c}
+  .memo-panel textarea{background:#1c2814;color:#e9f2dd;border-color:#3a4d2a}
+  .memo-row button.sub{background:#1c2814;color:#c5e1a5;border-color:#9ccc65}
+  .memo-row button.danger{background:#1c2814;color:#ef9a9a;border-color:#ef9a9a}
+  .memo-note,.memo-count{color:#b3c49c}
+  .memo-badge{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+}
 </style></head>
 <body class="">
 <header class="hb hb--ai">
@@ -104,7 +130,7 @@ body.wb-fullscreen #fs-close{display:block;position:fixed;top:10px;left:10px;z-i
 <div class="wb-wrap">
 <p class="breadcrumb wb-hide-fs"><a href="/">トップ</a> ＞ 自作単語帳</p>
 <h1 class="wb-hide-fs" style="font-size:1.5rem">⭐︎自作単語帳｜AI用語・プログラミング用語の単語カード</h1>
-<p class="lead wb-hide-fs">表は用語、裏は一言定義。カードをタップで表裏を行き来できます。覚えたいカードは☆で自作単語帳へ集めて繰り返しましょう。使い方は<a href="/wordbook/about/">単語帳の使い方</a>、追加は<a href="/wordbook/add/">単語帳に追加</a>から。</p>
+<p class="lead wb-hide-fs">表は用語、裏は一言定義。カードをタップで表裏を行き来できます。覚えたいカードは☆で自作単語帳へ集めて繰り返しましょう。使い方は<a href="/wordbook/about/">単語帳の使い方</a>、追加は<a href="/wordbook/add/">単語帳に追加</a>から。カードごとに自分のメモも残せます。</p>
 <div class="wb-status wb-hide-fs">
   <span class="coin-big">🪙 <span id="coin-count">0</span>コイン</span>
   <span>🔥 ストリーク <span id="streak-count">0</span>日</span>
@@ -167,6 +193,34 @@ body.wb-fullscreen #fs-close{display:block;position:fixed;top:10px;left:10px;z-i
   </ul>
   <p>貯めたコインは<a href="/game/">AIぱぐお育成</a>で使えます。学習記録は端末内のみに保存されます。</p>
 </div>
+
+<div class="memo-panel wb-hide-fs" id="memo-panel">
+<h2>📝 カードメモ</h2>
+<p class="memo-note">いま表示しているカードに、自分の覚え方・間違えた理由などをメモできます（1枚200字まで）。メモがあるカードにはカード左上に「📝 メモあり」と表示されます。メモはこの端末の中だけに保存され、下のあいことばにも含まれます。</p>
+<div class="memo-now" id="memo-now" aria-live="polite"><span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span></div>
+<label for="memo-input" style="font-weight:800">メモを書く・編集する</label>
+<textarea id="memo-input" rows="3" maxlength="200" placeholder="例：RAGは「検索してから答える」。社内文書の質問応答で使う" aria-label="カードメモ"></textarea>
+<div class="memo-row">
+<button type="button" id="memo-save">メモを保存</button>
+<button type="button" id="memo-delete" class="danger">メモを削除</button>
+<span class="memo-count" id="memo-count"></span>
+</div>
+<p class="memo-note" id="memo-total"></p>
+<h3>🔑 データ・あいことば</h3>
+<p class="memo-note">学習記録（覚えた・まだ・★・コイン・連続日数・育成・メモ）を、あいことばとして別の端末やブラウザへ移せます。あいことばはセーブデータそのものなので、公開したり知らない人に送ったりしないでください。</p>
+<div class="memo-row">
+<button type="button" id="wb-export">あいことばを表示する</button>
+<button type="button" id="wb-copy" class="sub">コピーする</button>
+</div>
+<textarea id="wb-code-out" rows="4" readonly placeholder="ここにあいことばが表示されます" aria-label="あいことば（表示用）"></textarea>
+<p class="memo-note">復元すると、いまの学習記録はあいことばの内容で置き換わります（旧形式のあいことばでは、メモは今の内容が保持されます）。</p>
+<textarea id="wb-code-in" rows="4" placeholder="あいことばを貼り付けてください（AWB2-…／旧AWB1-…のどちらも読めます）" aria-label="あいことば（貼り付け用）"></textarea>
+<div class="memo-row">
+<button type="button" id="wb-import" class="sub">このあいことばで復元する</button>
+<span class="memo-count" id="wb-import-msg" aria-live="polite"></span>
+</div>
+</div>
+
 <section class="wb-hide-fs">
   <h2>分野別カード・ドリル・解説</h2>
   <ul class="set-list"><li><strong>AIの基礎</strong>（AIとは何か、歴史・分類・代表的な考え方）<br><a href="/wordbook/?set=ai-kiso">📚 AIの基礎の単語カード</a>／<a href="/drill/ai-kiso.html" data-recirc="next">⭕ AIの基礎の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html" data-recirc="next">AIの基礎の用語解説（1）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html" data-recirc="next">AIの基礎の用語解説（2）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html" data-recirc="next">AIの基礎の用語解説（3）</a></li>
@@ -181,10 +235,272 @@ body.wb-fullscreen #fs-close{display:block;position:fixed;top:10px;left:10px;z-i
 <li><strong>セキュリティ</strong>（暗号、認証、攻撃手法と対策）<br><a href="/wordbook/?set=security">📚 セキュリティの単語カード</a>／<a href="/drill/security.html" data-recirc="next">⭕ セキュリティの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/security-01.html" data-recirc="next">セキュリティの用語解説（1）</a>／<a href="/wordbook/kaisetsu/security-02.html" data-recirc="next">セキュリティの用語解説（2）</a>／<a href="/wordbook/kaisetsu/security-03.html" data-recirc="next">セキュリティの用語解説（3）</a></li>
 <li><strong>プログラミング共通・開発</strong>（アルゴリズム、Git、テスト、開発の進め方）<br><a href="/wordbook/?set=prog">📚 プログラミング共通・開発の単語カード</a>／<a href="/drill/prog.html" data-recirc="next">⭕ プログラミング共通・開発の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prog-01.html" data-recirc="next">プログラミング共通・開発の用語解説（1）</a>／<a href="/wordbook/kaisetsu/prog-02.html" data-recirc="next">プログラミング共通・開発の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prog-03.html" data-recirc="next">プログラミング共通・開発の用語解説（3）</a>／<a href="/wordbook/kaisetsu/prog-04.html" data-recirc="next">プログラミング共通・開発の用語解説（4）</a></li></ul></details>
 </section>
+<div class="wb-guide wb-hide-fs">
+  <b>更新履歴</b>
+  <ul>
+    <li>2026年12月13日：メモ機能を追加しました。カードごとに自分の覚え方や間違えた理由を残せます。</li>
+  </ul>
+</div>
 </div>
 <script src="/shared.js?v=20261212a"></script>
 <script src="/wordbook/data.js?v=20261212a"></script>
-<script src="/wordbook/wordbook.js?v=20261212a"></script>
+<script>
+/* ===== カードメモ＋あいことば（2026-12-13）: 保存キーは追加のみ ai_card_memos ===== */
+(function(){
+  var MKEY='ai_card_memos';
+  var MEMO_MAX=200, MEMO_MAX_CARDS=300, MEMO_TOTAL_MAX=20000, CODE_MAX=80000;
+  var PREFIX_NEW='AWB2-', PREFIX_OLD='AWB1-';
+
+  function gaMemo(name, extra){
+    try{
+      if(typeof window.gtag!=='function') return;
+      var p={site:location.hostname, host:location.hostname, page_path:location.pathname};
+      if(extra) for(var k in extra) p[k]=extra[k];
+      window.gtag('event', name, p);
+    }catch(e){}
+  }
+  function toast(msg){ if(window.PugAI && PugAI.toast) PugAI.toast(msg); }
+  function sanitizeMemos(obj){
+    var out={}, total=0, count=0;
+    if(!obj || typeof obj!=='object') return out;
+    var keys=Object.keys(obj).sort();
+    for(var i=0;i<keys.length;i++){
+      var uid=keys[i], text=obj[uid];
+      if(typeof uid!=='string' || !uid || uid.length>64) continue;
+      if(typeof text!=='string') continue;
+      text=text.trim().slice(0, MEMO_MAX);
+      if(!text) continue;
+      if(count>=MEMO_MAX_CARDS) break;
+      if(total+text.length>MEMO_TOTAL_MAX) continue;
+      out[uid]=text; total+=text.length; count++;
+    }
+    return out;
+  }
+  function loadMemos(){
+    try{ return sanitizeMemos(JSON.parse(localStorage.getItem(MKEY)||'{}')); }
+    catch(e){ return {}; }
+  }
+  function storeMemos(memos){
+    try{ localStorage.setItem(MKEY, JSON.stringify(sanitizeMemos(memos))); }catch(e){}
+  }
+  function fnv(str){
+    var h=0x811c9dc5;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+    return ('0000000'+h.toString(16)).slice(-8);
+  }
+  function b64urlEncode(str){
+    var bytes=new TextEncoder().encode(str), bin='';
+    bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64urlDecode(s){
+    s=s.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4) s+='=';
+    var bin=atob(s), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeCode(payload){
+    var body=b64urlEncode(JSON.stringify(payload));
+    return PREFIX_NEW+body+'.'+fnv(body);
+  }
+  function decodeCode(code){
+    if(typeof code!=='string') return null;
+    code=code.trim().replace(/\s+/g,'');
+    var isNew=code.indexOf(PREFIX_NEW)===0, isOld=code.indexOf(PREFIX_OLD)===0;
+    if(!isNew && !isOld) return null;
+    var rest=code.slice(PREFIX_NEW.length), dot=rest.lastIndexOf('.');
+    var body=dot>=0? rest.slice(0,dot) : rest;
+    var sum=dot>=0? rest.slice(dot+1) : '';
+    if(sum && fnv(body)!==sum) return null;
+    try{
+      var payload=JSON.parse(b64urlDecode(body));
+      if(!payload || typeof payload!=='object') return null;
+      payload._legacy=isOld || !('memos' in payload);
+      return payload;
+    }catch(e){ return null; }
+  }
+  function uidList(list){
+    var out=[], seen={};
+    if(Array.isArray(list)) list.forEach(function(u){
+      if(typeof u==='string' && u && u.length<=64 && !seen[u]){ seen[u]=1; out.push(u); }
+    });
+    return out.sort();
+  }
+  function sanitizeMarks(obj){
+    var out={};
+    if(obj && typeof obj==='object') Object.keys(obj).sort().forEach(function(u){
+      if(u && u.length<=64 && (obj[u]==='known' || obj[u]==='learning')) out[u]=obj[u];
+    });
+    return out;
+  }
+  function collectState(){
+    var s=(window.PugAI && PugAI.state) || {};
+    return {
+      v:2,
+      marks:sanitizeMarks(s.marks),
+      starred:uidList(s.starred),
+      coin:(s.coins|0),
+      streak:{last:String((s.streak&&s.streak.last)||'').slice(0,16),
+              count:Math.max(0,(s.streak&&s.streak.count)|0)},
+      knownOnce:uidList(s.knownOnce),
+      game:{level:Math.max(0,(s.game&&s.game.level)|0),
+            spent:Math.max(0,(s.game&&s.game.spent)|0)},
+      memos:loadMemos()
+    };
+  }
+  function applyState(payload){
+    if(!payload || typeof payload!=='object') return false;
+    if(window.PugAI && PugAI.state){
+      var s=PugAI.state;
+      if('marks' in payload) s.marks=sanitizeMarks(payload.marks);
+      if('starred' in payload) s.starred=uidList(payload.starred);
+      if(typeof payload.coin==='number') s.coins=Math.max(0,payload.coin|0);
+      if(payload.streak && typeof payload.streak==='object'){
+        s.streak={last:String(payload.streak.last||'').slice(0,16),
+                  count:Math.max(0,payload.streak.count|0)};
+      }
+      if('knownOnce' in payload) s.knownOnce=uidList(payload.knownOnce);
+      if(payload.game && typeof payload.game==='object'){
+        s.game={level:Math.max(0,payload.game.level|0),
+                spent:Math.max(0,payload.game.spent|0)};
+      }
+      if(PugAI.save) PugAI.save();
+    }
+    /* 旧形式（memos欠落）では既存メモを保持し、消さない */
+    if('memos' in payload) storeMemos(payload.memos);
+    return true;
+  }
+  window.PugCardMemo={
+    max:MEMO_MAX, maxCards:MEMO_MAX_CARDS, totalMax:MEMO_TOTAL_MAX,
+    sanitizeMemos:sanitizeMemos, loadMemos:loadMemos,
+    encodeCode:encodeCode, decodeCode:decodeCode,
+    collectState:collectState, applyState:applyState
+  };
+
+  var nowEl=document.getElementById('memo-now');
+  var input=document.getElementById('memo-input');
+  var saveBtn=document.getElementById('memo-save');
+  var delBtn=document.getElementById('memo-delete');
+  var countEl=document.getElementById('memo-count');
+  var totalEl=document.getElementById('memo-total');
+  if(!nowEl||!input||!saveBtn||!delBtn) return;
+
+  var badge=document.createElement('div');
+  badge.className='memo-badge'; badge.id='memo-badge';
+  badge.textContent='📝 メモあり'; badge.style.display='none';
+  var cardbox=document.querySelector('.cardbox');
+  if(cardbox) cardbox.appendChild(badge);
+
+  var currentUid=null, currentWord='', shownText='';
+  function renderMemo(){
+    var memos=loadMemos();
+    var text=currentUid? (memos[currentUid]||'') : '';
+    badge.style.display=text? '' : 'none';
+    if(!currentUid){
+      nowEl.innerHTML='<span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span>';
+      input.value=''; input.disabled=true; saveBtn.disabled=true; delBtn.disabled=true;
+    }else if(text){
+      nowEl.textContent='📝 '+text;
+      if(document.activeElement!==input || input.value===shownText) input.value=text;
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=false;
+    }else{
+      nowEl.innerHTML='<span class="memo-empty">このカードにはまだメモがありません。下に書いて保存できます。</span>';
+      if(document.activeElement!==input || input.value===shownText) input.value='';
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=true;
+    }
+    shownText=text;
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+    var n=Object.keys(memos).length;
+    totalEl.textContent=n? ('メモは全部で'+n+'枚のカードに付いています（最大'+MEMO_MAX_CARDS+'枚）。')
+                         : 'メモはまだありません。苦手なカードから付けるのがおすすめです。';
+  }
+  document.addEventListener('wb-card', function(e){
+    var d=e.detail;
+    currentUid=d? d.uid : null;
+    currentWord=d? (d.word||'') : '';
+    renderMemo();
+  });
+  input.addEventListener('input', function(){
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+  });
+  saveBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var text=input.value.trim().slice(0, MEMO_MAX);
+    var memos=loadMemos();
+    if(!text){ toast('メモが空です。消すときは「メモを削除」を押してください'); return; }
+    if(!memos[currentUid] && Object.keys(memos).length>=MEMO_MAX_CARDS){
+      toast('メモは最大'+MEMO_MAX_CARDS+'枚までです。不要なメモを削除してください'); return;
+    }
+    var trial={}; for(var k in memos) trial[k]=memos[k]; trial[currentUid]=text;
+    if(Object.keys(sanitizeMemos(trial)).length!==Object.keys(trial).length){
+      toast('メモの合計が上限（'+MEMO_TOTAL_MAX+'字）に達しています'); return;
+    }
+    memos[currentUid]=text; storeMemos(memos);
+    toast('📝 メモを保存しました');
+    gaMemo('wordbook_memo_save',{});
+    renderMemo();
+  });
+  delBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var memos=loadMemos();
+    if(!memos[currentUid]) return;
+    delete memos[currentUid]; storeMemos(memos);
+    input.value='';
+    toast('メモを削除しました');
+    gaMemo('wordbook_memo_delete',{});
+    renderMemo();
+  });
+
+  var outEl=document.getElementById('wb-code-out');
+  var inEl=document.getElementById('wb-code-in');
+  var msgEl=document.getElementById('wb-import-msg');
+  document.getElementById('wb-export').addEventListener('click', function(){
+    var code=encodeCode(collectState());
+    if(code.length>CODE_MAX){
+      outEl.value='';
+      msgEl.textContent='あいことばが長すぎるため発行できません。メモを減らしてください。';
+      return;
+    }
+    outEl.value=code;
+    msgEl.textContent='あいことばを表示しました（'+code.length+'字）。控えておくと復元できます。';
+    gaMemo('wordbook_aikotoba_export',{});
+  });
+  document.getElementById('wb-copy').addEventListener('click', function(){
+    if(!outEl.value){ msgEl.textContent='先に「あいことばを表示する」を押してください。'; return; }
+    outEl.select();
+    function done(){ msgEl.textContent='コピーしました。'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(outEl.value).then(done, function(){
+        try{ document.execCommand('copy'); done(); }catch(e){}
+      });
+    }else{
+      try{ document.execCommand('copy'); done(); }catch(e){}
+    }
+  });
+  var armed=false, armTimer=null;
+  document.getElementById('wb-import').addEventListener('click', function(){
+    var btn=this;
+    var payload=decodeCode(inEl.value);
+    if(!payload){
+      msgEl.textContent='あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
+      return;
+    }
+    if(!armed){
+      armed=true; btn.textContent='もう一度押すと復元します（今の記録は置き換わります）';
+      armTimer=setTimeout(function(){ armed=false; btn.textContent='このあいことばで復元する'; }, 5000);
+      return;
+    }
+    clearTimeout(armTimer); armed=false; btn.textContent='このあいことばで復元する';
+    applyState(payload);
+    gaMemo('wordbook_aikotoba_import',{legacy:payload._legacy?1:0});
+    msgEl.textContent='復元しました。画面を読み直します…';
+    setTimeout(function(){ location.reload(); }, 600);
+  });
+  renderMemo();
+})();
+</script>
+<script src="/wordbook/wordbook.js?v=20261213a"></script>
 <section class="pv-batch3-links" style="margin:24px auto;max-width:860px;padding:16px;background:#fff8ec;color:#333;border:1px solid #e8d9b8;border-radius:12px"><h2 style="color:#333">自作単語帳の使い方</h2><ul style="line-height:1.9"><li><a data-recirc="related" href="/wordbook/about/">単語帳の使い方</a></li></ul></section>
 <section class="pv-batch3-daily" style="margin:20px auto;max-width:860px;padding:14px 16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">今日の1問から</h2><p style="color:#333">毎日少しずつ積み上げるのが近道です。<a data-recirc="daily" href="/wordbook/">今日の単語カードを始める</a></p></section>
 <!-- pv-batch6 --><section class="pv-batch6" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/wordbook/about/" data-recirc="next">自作単語帳の使い方</a></li><li><a href="https://lin.ee/oo0LmqKr" data-recirc="next">新作のお知らせは公式LINEで届く</a></li></ul></section>
