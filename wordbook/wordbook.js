@@ -88,6 +88,7 @@ function render(){
     }else{
       $("wb-empty-text").textContent = "表示できるカードがありません。";
     }
+    document.dispatchEvent(new CustomEvent('wb-card', {detail: null}));
     return;
   }
   empty.style.display = "none";
@@ -116,6 +117,7 @@ function render(){
   $("slider-label").textContent = (idx + 1) + " / " + total;
   $("prev-btn").disabled = idx <= 0;
   $("next-btn").disabled = idx >= total - 1;
+  document.dispatchEvent(new CustomEvent('wb-card', {detail: {uid: card.uid, word: card.term}}));
 }
 function gaFs(name, extra){
   try {
@@ -208,7 +210,7 @@ function init(){
     render();
   });
   document.addEventListener("keydown", function(e){
-    if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
     if(e.key === "ArrowRight") move(1);
     else if(e.key === "ArrowLeft") move(-1);
     else if(e.key === " "){ e.preventDefault(); flip(); }
