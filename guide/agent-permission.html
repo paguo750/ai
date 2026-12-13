@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントの権限管理とは｜承認・最小権限・監査ログの決め方</title>
+<meta name="description" content="AIエージェントの権限管理を解説。2026年12月第2週の業務向けエージェント発表を受けて、最小権限・承認の位置・監査ログの3原則、操作の3段階の線引き、導入前チェックリストをまとめました。出典と確認日つき。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/agent-permission.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="AIエージェントの権限管理とは｜承認・最小権限・監査ログの決め方">
+<meta property="og:description" content="AIエージェントの権限管理を解説。2026年12月第2週の業務向けエージェント発表を受けて、最小権限・承認の位置・監査ログの3原則、操作の3段階の線引き、導入前チェックリストをまとめました。出典と確認日つき。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/agent-permission.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ AIエージェントの権限管理</p>
+<section class="hero">
+<p class="kicker">AIエージェント 権限管理・承認</p>
+<h1>AIエージェントの権限管理とは｜承認・最小権限・監査ログの決め方</h1>
+<p class="lead"><strong>要点：</strong>AIエージェントを業務に使うとき、先に決めるべきはモデルの性能よりも「どこまで権限を渡すか」「誰が承認するか」「何を記録するか」の3点です。読むだけの作業と、送信・記帳・削除のように取り消しにくい操作を分け、後者には必ず人間の承認を挟む設計が基本になります。</p>
+</section>
+
+<section>
+<h2>なぜ今、権限管理なのか（2026年12月14日時点）</h2>
+<p>2026年12月第2週は、業務向けAIエージェントの発表が相次いだ週でした。報道・まとめ記事によれば、Googleは12月9日に業務向けのGeminiエージェントと役割専用エージェント「minis」をWorkspaceへ段階展開すると発表し、外部へのメール送信などの前には承認を求める仕組みが示されました。またIntuitとAnthropicは12月8日に会計ソフト連携「QuickBooks in Claude」を公開し、変更は記帳の前に表示され、利用者が承認してから保存される形だと報じられています。OpenAIの新モデル「GPT-6.3 Astra」（12月11日発表と報道）でも、長時間自律的に課題へ取り組むモードが話題になりました。</p>
+<p>共通するのは、AIが「答える」だけでなく、メール・ファイル・業務データに接続して「実行する」方向へ進んでいることです。実行できる範囲が広がるほど、誤った実行の影響も大きくなります。だからこそ、性能の比較と並んで権限・承認・記録の設計が導入判断の中心になります。なお、提供範囲や機能の詳細は国・プラン・時期で変わります。導入を検討する際は、必ず各社の公式発表と利用規約で最新情報を確認してください。</p>
+<p class="sources">出典・確認日：AIニュースまとめ（2026年12月13日公開、公式発表を確かめ直したと明記）https://chaen.ai/journal/2026-12-13-ai-news-weekly-astra-gemini-agent-w50-26-w50/ を2026年12月14日に確認。性能数値は本ページでは扱わず、未確認の情報は事実として書いていません。</p>
+</section>
+
+<section>
+<h2>権限管理の3原則</h2>
+<table>
+<tr><th>原則</th><th>意味</th><th>具体例</th></tr>
+<tr><td>最小権限</td><td>作業に必要な範囲だけを渡す</td><td>読むだけの調査に書き込み権限を渡さない／対象フォルダ・サービスを絞る</td></tr>
+<tr><td>承認の位置</td><td>取り消しにくい操作の直前に人間が止める</td><td>外部送信・公開・記帳・削除・購入・権限拡大の前に承認</td></tr>
+<tr><td>監査ログ</td><td>何を・いつ・誰の指示で実行したか追える</td><td>実行履歴、参照した資料、承認者と時刻を後から確認できる</td></tr>
+</table>
+<p><a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>は<a href="/wordbook/kaisetsu/genai-02.html#c-genai-029">ツール利用（Function Calling）</a>を通じて外部の道具を操作します。道具の数が増えるほど便利になりますが、同時に「うっかり触れてしまう範囲」も広がります。最小権限は不便にするための制限ではなく、誤りの影響範囲を小さく保つための設計です。</p>
+</section>
+
+<section>
+<h2>操作を3段階に分ける</h2>
+<table>
+<tr><th>段階</th><th>操作の例</th><th>扱い方</th></tr>
+<tr><td>そのまま任せてよい</td><td>公開情報の調査、要約、下書き作成、比較表のたたき台</td><td>結果を人間が検証できる形で受け取る</td></tr>
+<tr><td>承認してから実行</td><td>社外への送信、資料の公開、会計データへの書き込み、予定の確定</td><td><a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a>として承認者を決める</td></tr>
+<tr><td>原則として任せない</td><td>パスワードそのものの共有、無制限の削除権限、契約・支払いの最終確定</td><td>人間が直接行う。認証情報はAIに見せない設計を優先</td></tr>
+</table>
+<p>線引きは業種や社内ルールで変わります。大切なのは、導入前にこの表を自社の言葉で埋めておくことです。使い始めてから決めると、便利さに引かれて境界が少しずつ緩みやすくなります。</p>
+</section>
+
+<section>
+<h2>導入前チェックリスト</h2>
+<ul>
+<li><strong>接続範囲</strong>：どのメール・ファイル・業務アプリに接続するか。初期状態で非公開データにアクセスしない設定になっているか。</li>
+<li><strong>送信先の範囲</strong>：AIの返信や成果物が社外の誰に届きうるか。共有リンクの公開範囲はどうなっているか。</li>
+<li><strong>承認者</strong>：重要な操作を誰が承認するか。承認画面で「何が変わるか」が事前に表示されるか。</li>
+<li><strong>記録</strong>：実行ログが残るか。誤りが起きたとき、原因と影響範囲を後から特定できるか。</li>
+<li><strong>止め方</strong>：想定外の動きをしたとき、すぐに停止・権限剥奪できるか。実行回数や時間の上限はあるか。</li>
+<li><strong>外部情報の扱い</strong>：Webページや文書内の指示にAIが従ってしまう<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>への対策や<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>があるか。</li>
+<li><strong>提供範囲</strong>：自社の国・プランで実際に使えるか。データ保存場所や管理機能の提供時期は公式情報で確認したか。</li>
+</ul>
+</section>
+
+<section>
+<h2>小さく始める進め方</h2>
+<ol>
+<li><strong>検証用の範囲で試す</strong>：実データではなくテスト用データで、調査・下書きなど影響の小さい作業から始める。</li>
+<li><strong>承認つきで範囲を広げる</strong>：挙動が安定したら、送信・書き込みなどは承認を挟む形で段階的に広げる。</li>
+<li><strong>定期的に見直す</strong>：接続先や共有範囲が増えていないか、使われていない権限が残っていないかを点検する。</li>
+</ol>
+<p>エージェントそのものの仕組みは<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>、仕事全体への取り入れ方は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>、社内文書を検索して答える仕組みは<a href="/guide/rag.html" data-recirc="next">RAGとは</a>もあわせてどうぞ。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 権限を絞ると、エージェントの便利さが減りませんか？</h3>
+<p>多少の手間は増えますが、誤実行や情報漏えいの影響を抑える効果のほうが大きい場面がほとんどです。まずは読む・下書きする範囲を広く、書く・送る範囲を狭くする形が、便利さと安全のバランスを取りやすい設計です。</p>
+<h3>Q. 承認を挟めば、全部任せても大丈夫ですか？</h3>
+<p>承認は重要な防御ですが、万能ではありません。承認者が内容を確認せずに押し続けると形骸化します。変更内容が事前に分かりやすく表示されること、承認件数が現実的な量であること、実行ログを後から追えることをあわせて整えてください。</p>
+<h3>Q. パスワードをAIに渡してログインさせるのは問題ですか？</h3>
+<p>認証情報をAIそのものに見せない設計が望ましいとされています。ログイン代行の仕組みを使う場合も、対象アカウントや承認の有効期間、法人アカウントで使えるかどうかを公式情報で確認してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></li><li><strong>倫理・法規制・ガバナンス</strong><br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html" data-recirc="next">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（1）</a>／<a href="/wordbook/kaisetsu/ethics-02.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（3）</a></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-029">ツール利用（Function Calling）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月14日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
