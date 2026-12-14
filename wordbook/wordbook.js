@@ -82,7 +82,7 @@ function render(){
     stage.style.display = "none";
     empty.style.display = "block";
     if(currentSet === "starred" && P.state.starred.length === 0){
-      $("wb-empty-text").innerHTML = "自作単語帳はまだ空です。<br>カード右上の「☆ 自作単語帳に入れる」で、覚えたいカードだけ集められます。まずは下のセットから始めてみましょう。";
+      $("wb-empty-text").innerHTML = "自作単語帳はまだ空です。<br>カード右上の「☆ 単語帳に入れる」で、覚えたいカードだけ集められます。まずは下のセットから始めてみましょう。";
     }else if($("opt-unlearned").checked){
       $("wb-empty-text").innerHTML = "この範囲はすべて「覚えた」になっています。🎉<br>「未習得のみ」のチェックを外すと復習できます。";
     }else{
@@ -102,7 +102,7 @@ function render(){
   $("card-hint").textContent = flipped ? "カードをタップで表に戻る" : "カードをタップで答えを見る";
   var star = P.isStarred(card.uid);
   var sb = $("star-btn");
-  sb.textContent = star ? "★ 自作単語帳から外す" : "☆ 自作単語帳に入れる";
+  sb.textContent = star ? "★ 入っています（外す）" : "☆ 単語帳に入れる";
   sb.setAttribute("aria-pressed", star ? "true" : "false");
   $("kaisetsu-link").href = card.kaisetsu;
   $("kaisetsu-link").textContent = "📖 「" + card.term + "」の解説はこちら";
@@ -191,7 +191,7 @@ function init(){
     e.stopPropagation();
     var card = current(); if(!card) return;
     var added = P.toggleStar(card.uid); if(added) gaFs('wordbook_create',{source:'star',set_id:currentSet});
-    P.toast(added ? "⭐︎自作単語帳に入れました" : "自作単語帳から外しました");
+    P.toast(added ? "★ 単語帳に追加しました" : "☆ 単語帳から外しました");
     if(currentSet === "starred" && !added) buildQueue();
     else render();
   });
