@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAGとは｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</title>
+<title>RAG活用ガイド｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</title>
 <meta name="description" content="RAG（検索拡張生成）とは何かを、文書分割・埋め込み・ベクトル検索・根拠付き生成の仕組みで解説。社内文書検索などの使いどころ、ファインチューニングとの違い、権限管理や誤情報の注意点もまとめました。">
 <link rel="stylesheet" href="/style.css?v=20261213a">
 <meta name="theme-color" content="#558b2f">
 <link rel="canonical" href="https://ai.pug-o.jp/guide/rag.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIぱぐお">
-<meta property="og:title" content="RAGとは｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い">
+<meta property="og:title" content="RAG活用ガイド｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い">
 <meta property="og:description" content="RAG（検索拡張生成）とは何かを、文書分割・埋め込み・ベクトル検索・根拠付き生成の仕組みで解説。社内文書検索などの使いどころ、ファインチューニングとの違い、権限管理や誤情報の注意点もまとめました。">
 <meta property="og:url" content="https://ai.pug-o.jp/guide/rag.html">
 <meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
@@ -25,6 +25,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "RAGを入れれば誤情報はなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なくなりますとは言えません。根拠に基づくため誤りは減りますが、検索漏れや読み違えは残ります。根拠表示と人間の確認を組み合わせる前提で設計してください。"}}, {"@type": "Question", "name": "社内文書が整理されていないと始められませんか？", "acceptedAnswer": {"@type": "Answer", "text": "小さい範囲から始めることはできます。ただし旧版の混在や権限の不整合は回答の事故に直結するため、対象文書を絞って最新版を特定するところから始めるのが現実的です。"}}, {"@type": "Question", "name": "RAGとAI検索は同じものですか？", "acceptedAnswer": {"@type": "Answer", "text": "近い技術の組み合わせですが、AI検索は一般にWeb上の情報を検索して答えるサービス全般を指し、RAGは自社の文書など特定の情報源を根拠にする方式を指すことが多い言葉です。文脈で使い分けを確認してください（AI検索）。"}}]}</script>
 </head>
 <body class="">
 <header class="hb hb--ai">
@@ -47,7 +48,7 @@
 <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ RAGとは</p>
 <section class="hero">
 <p class="kicker">RAG とは・検索拡張生成</p>
-<h1>RAGとは｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</h1>
+<h1>RAG活用ガイド｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</h1>
 <p class="lead"><strong>要点：</strong><a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>は、質問に関連する文書を先に検索し、その内容を根拠としてLLMに回答させる方式です。社内文書やマニュアルなど「自社の情報」を答えさせたい場面の定番で、モデル自体を再学習させる方法とは役割が異なります。</p>
 </section>
 
