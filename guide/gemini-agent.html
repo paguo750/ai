@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini agentとは｜先回りして用事を代行する個人向けAIエージェントを解説</title>
+<meta name="description" content="Gemini agentとは何かを、2026年12月14日のGoogle発表報道をもとに解説。1本の会話で調査から実行まで進める形、メール・カレンダー連携による先回り通知、承認の仕組み、日本は対象外で2027年初頭に拡大予定とされる提供範囲を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gemini-agent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Gemini agentとは｜先回りして用事を代行する個人向けAIエージェントを解説">
+<meta property="og:description" content="Gemini agentとは何かを、2026年12月14日のGoogle発表報道をもとに解説。1本の会話で調査から実行まで進める形、メール・カレンダー連携による先回り通知、承認の仕組み、日本は対象外で2027年初頭に拡大予定とされる提供範囲を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gemini-agent.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini agentは日本でもすぐ使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "報道では、当初の提供は米国・カナダ・オーストラリア・韓国の4カ国で、日本は対象外とされています。2027年初頭に対象国を拡大予定と報じられていますが、日本が含まれるかや具体的な時期は示されておらず、公式発表で確認してください。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "報道では、対象国では無料プランから利用できるとされています。利用枠や条件の詳細は国や時期で変わる可能性があるため、公式情報で確認してください。"}}, {"@type": "Question", "name": "先回り通知は止められますか？", "acceptedAnswer": {"@type": "Answer", "text": "通知の対象は言葉で指示して変更できると報じられています。どこまで細かく調整できるか、完全に止められるかは、提供開始後の公式説明や実際の設定画面で確認が必要です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Gemini agentとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新機能速報</p>
+<h1>Gemini agentとは｜先回りして用事を代行する個人向けAIエージェントを解説</h1>
+<p class="lead"><strong>要点：</strong>Gemini agentは、2026年12月14日にGoogleが発表したと報じられた個人向けのAIエージェント機能です。質問に答えるだけでなく、メールやカレンダーをもとに予定の重複や未払いなどを先回りして知らせ、調査から手配までを1本の会話で進める形が示されました。当初の提供は米国・カナダ・オーストラリア・韓国の4カ国で無料とされ、日本は対象外、2027年初頭に対象国を拡大予定と報じられています。本ページは特定サービスの推奨ではなく、発表内容の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月15日時点）</h2>
+<p>複数の報道によれば、Googleは2026年12月14日（現地時間）に個人向け「Gemini agent」を発表し、同日から順次提供を始めました。対象は米国・カナダ・オーストラリア・韓国で、個人用Googleアカウントを使う18歳以上の利用者が、Web・Android・iOS・Windows・macOSで無料で使えるとされています。日本は当初の対象に含まれず、2027年初頭に対象国を拡大する予定と報じられています。先日発表された法人・業務向けの同名機能とは別物で、こちらは個人向けです。提供範囲・料金・条件は国や時期で変わるため、利用を検討する場合は必ず公式発表で最新情報を確認してください。</p>
+<p class="sources">出典・確認日：Googleの2026年12月14日の発表に関する報道（PC Watch「Google、予定管理や買い物など日々のタスクを代行する『Gemini agent』」https://pc.watch.impress.co.jp/docs/news/2164946.html 、ITmedia「Google、Muse対抗『Geminiエージェント』無料公開　日本はまだ」https://www.itmedia.co.jp/aiplus/article/2612/15/2000004031/ 、いずれも2026年12月15日公開）を2026年12月15日に確認。性能数値は本ページでは扱わず、未確認の情報は事実として書いていません。</p>
+</section>
+
+<section>
+<h2>仕組み1：1本の会話で「調べる」から「実行する」まで</h2>
+<p>報道によれば、Gemini agentはアプリ左メニューに新設された「Agent」タブから呼び出し、質問・進行中の計画・バックグラウンドでの用事代行を1つの連続した会話スレッドで完結できる形です。美術館の開館時間を調べた流れでチケット手配を任せる、といった「調査→実行」の連続指示を想定しています。従来の個別チャットも維持されるとされています。これは<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>で整理した「目標に向けて複数手順を自律実行する」方向を、個人の日常タスクへ広げた形と読めます。</p>
+<p>できることの例として報じられているのは、メールからの予定登録や返信の下書き、製品比較、パスワードマネージャー経由の代理サインイン、米国でのGoogle Payによる購入手続き、一部地域での店舗への電話代行などです。Web操作は分離された仮想マシン内で実行されるとされています。いずれも提供地域・条件つきの話であり、自分の国で使えるかどうかは公式情報の確認が必要です。</p>
+</section>
+
+<section>
+<h2>仕組み2：「先回り」通知と、その前提になる個人データ連携</h2>
+<p>今回の発表で特徴的なのは、指示を待たずに先回りする点です。報道によれば、毎朝、受信トレイとカレンダーから優先事項・予定の重複・重要な更新をまとめて表示し、日中は延滞料が発生する前の未払い請求書、予定の二重登録、返信が必要な緊急メールなど「知らせる価値がある場合に限り」通知するとされています。通知の対象は言葉で指示して変更できるとのことです。</p>
+<p>先回りが成り立つ前提は、メール・カレンダー・ドライブ・フォトといった個人データへの継続的なアクセスです。便利さと引き換えに「何を見てよいか」の範囲設定が重要になります。任せる範囲の線引きは<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>の3原則（最小権限・承認の位置・監査ログ）で考えると整理しやすくなります。特に、送信や購入などの重要な操作の前には音声または1タップでの承認を求めると報じられており（<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a>）、承認画面で「何が実行されるか」が分かる形になっているかは、使う前に確認したい点です。</p>
+<ul>
+<li><strong>通知の調整</strong>：先回り通知が多すぎると見なくなります。止める・絞る指示がどこまで効くかを確認してください。</li>
+<li><strong>誤りの影響</strong>：予定の重複や未払いの指摘が誤っていることもあります（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。金額や期限が関わる指摘は元のメール・請求書で裏を取ってください。</li>
+<li><strong>外部情報への注意</strong>：受信メールやWebページ内の文言にAIが引きずられる危険は、常時接続型では特に重要です（<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>）。</li>
+</ul>
+</section>
+
+<section>
+<h2>あわせて発表されたGemini Liveの強化</h2>
+<p>同じ発表で、音声対話機能「Gemini Live」に新モデル「Gemini 4 Live」を搭載し、Android・iOS向けに日本語を含む70以上の言語・方言で無料提供を始めたと報じられています。カメラ映像や画面共有で見せた内容をスプレッドシートやドキュメントに整理したり、通話を終了してスマートフォンをロックした後も作業を継続して完了時に通知したりできる、とされています。提供地域の範囲は報道により表現が異なるため、自分の地域で使えるかは公式発表で確認してください。音声・映像を直接扱う方向は<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>の進み方として理解でき、先日の新モデルの読み方は<a href="/guide/gpt-6-3-astra.html" data-recirc="next">GPT-6.3 Astraとは</a>、画面操作型の新機能は<a href="/guide/skydive.html" data-recirc="next">Skydiveとは</a>にまとめています。</p>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<table>
+<tr><th>見る点</th><th>確認すること</th></tr>
+<tr><td>提供範囲</td><td>自分の国で使えるか。日本向け開始時期は公式に示されているか</td></tr>
+<tr><td>接続範囲</td><td>メール・カレンダー・ドライブ等、どの個人データに接続するか。切断方法</td></tr>
+<tr><td>承認と停止</td><td>送信・購入など確認が入る操作の範囲、途中停止の方法</td></tr>
+<tr><td>先回り通知</td><td>通知の条件を言葉でどこまで調整・停止できるか</td></tr>
+<tr><td>データの扱い</td><td>個人データが学習に使われるか、保存期間と削除方法</td></tr>
+</table>
+<p>個人向けエージェントの発表が相次ぐ時期は、提供元の説明が先行し、実際の使い勝手や誤りの頻度は後から分かってきます。「速報で方向をつかみ、日常の要所を任せる判断は検証が揃ってから」という順番が安全です。仕事全体への取り入れ方は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>もあわせてどうぞ。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Gemini agentは日本でもすぐ使えますか？</h3>
+<p>報道では、当初の提供は米国・カナダ・オーストラリア・韓国の4カ国で、日本は対象外とされています。2027年初頭に対象国を拡大予定と報じられていますが、日本が含まれるかや具体的な時期は示されておらず、公式発表で確認してください。</p>
+<h3>Q. 無料で使えますか？</h3>
+<p>報道では、対象国では無料プランから利用できるとされています。利用枠や条件の詳細は国や時期で変わる可能性があるため、公式情報で確認してください。</p>
+<h3>Q. 先回り通知は止められますか？</h3>
+<p>通知の対象は言葉で指示して変更できると報じられています。どこまで細かく調整できるか、完全に止められるかは、提供開始後の公式説明や実際の設定画面で確認が必要です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a>／<a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></li><li><strong>倫理・法規制・ガバナンス</strong><br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html" data-recirc="next">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（1）</a>／<a href="/wordbook/kaisetsu/ethics-02.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（3）</a></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-048">プロンプトインジェクション</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月15日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
