@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Titaniumとは｜審査済み組織だけに開かれたサイバー防御AIを解説</title>
+<meta name="description" content="Gemini Titaniumとは何かを、2026年12月16日のGoogle DeepMind公式発表をもとに解説。脆弱性の発見・検証・修正やマルウェア解析など7つの防御能力、Fairwind Beaconによる審査済み組織限定の提供、価格を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gemini-titanium.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Gemini Titaniumとは｜審査済み組織だけに開かれたサイバー防御AIを解説">
+<meta property="og:description" content="Gemini Titaniumとは何かを、2026年12月16日のGoogle DeepMind公式発表をもとに解説。脆弱性の発見・検証・修正やマルウェア解析など7つの防御能力、Fairwind Beaconによる審査済み組織限定の提供、価格を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gemini-titanium.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini Titaniumは誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。2026年12月16日の公式発表時点では、追加審査を経た重要インフラ事業者・同盟国政府・認可されたセキュリティ事業者など、Fairwind Beaconの承認組織だけが対象です。一般公開の計画は現時点ではないとされています。"}}, {"@type": "Question", "name": "ふつうのGeminiと何が違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "汎用の会話・生成ではなく、脆弱性の発見・検証・修正、マルウェア解析、セキュリティ運用、AIへの攻撃テストといった防御の仕事に特化して調整されている点が違いです。提供の絞り方も含めて、用途限定のモデルとして発表されています。"}}, {"@type": "Question", "name": "中小企業や個人のセキュリティ対策には関係ありますか？", "acceptedAnswer": {"@type": "Answer", "text": "直接使う対象ではなくても、「強いAI能力は渡す相手と条件を絞る」という考え方は、業務でAIエージェントに権限を渡す場面に応用できます。まずは権限管理の基本を押さえるのが近道です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Gemini Titaniumとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Gemini Titaniumとは｜審査済み組織だけに開かれたサイバー防御AIを解説</h1>
+<p class="lead"><strong>要点：</strong>Gemini Titaniumは、2026年12月16日にGoogle DeepMindが発表したサイバーセキュリティ専用のモデルです。ソフトウェアの<a href="/wordbook/kaisetsu/security-01.html#c-security-024">脆弱性</a>を見つけ、実際に悪用できるか確かめ、修正案まで書く防御側の仕事を担うとされています。最大の特徴は性能そのものより提供の絞り方で、一般公開はされず、追加審査を経た重要インフラ事業者・同盟国政府・認可されたセキュリティ事業者だけが使えます。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月17日時点）</h2>
+<p>Google DeepMindの公式発表（2026年12月16日）によれば、Gemini Titaniumは防御専用に調整された最先端モデルで、信頼できる防御者向けプログラム「Fairwind Program」に新設された、より厳格な枠「Fairwind Beacon」の承認組織へ提供されます。価格は入力100万<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>あたり6ドル、出力100万トークンあたり30ドルと示され、脆弱性の発見と修正を行うエージェント「CodeMender」にも数週間以内に組み込まれる予定とされています。対象組織や条件は審査で決まるため、利用を検討する場合は公式発表と案内で最新情報を確認してください。</p>
+<p class="sources">出典・確認日：Google DeepMind公式発表「Advancing frontier cyber defense with Gemini Titanium」（2026年12月16日公開）を2026年12月17日に確認。ベンチマーク等の性能数値は提供元の公表値が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：防御の仕事を一通り担う「7つの能力」</h2>
+<p>公式発表では、対応する仕事として、大きなコードベースからの脆弱性発見、悪用可能性の検証（エクスプロイトの確認）、許可を得て侵入を試みる<a href="/wordbook/kaisetsu/security-03.html#c-security-062">ペネトレーションテスト</a>、修正パッチの作成、マルウェアやコンパイル済みプログラムの解析（リバースエンジニアリング）、アラート調査などのセキュリティ運用、そしてAIシステム自体への攻撃テスト（AIレッドチーミング）の7つが挙げられています。後半3つはGemini系で新たに加わった領域と説明されています。</p>
+<ul>
+<li><strong>「見つける」から「直す」まで</strong>：発見だけでは運用は回りません。悪用できるかの裏付けと修正案まで一続きで出せるかが、現場の負担を減らす鍵になります。</li>
+<li><strong>AIを守るAI</strong>：AIシステムの弱点を突くテスト自体をモデルが担う点は、エージェントが業務に入る時代の新しい防御項目です。権限の渡し方は<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>もあわせてどうぞ。</li>
+<li><strong>数値は割り引いて読む</strong>：発表直後のスコアは提供元の測定条件によるもので、実環境での再現は別問題です。第三者の検証が揃うまでは方向感として受け止めるのが安全です。</li>
+</ul>
+</section>
+
+<section>
+<h2>読みどころ2：なぜ一般公開されず「審査済み組織だけ」なのか</h2>
+<p>脆弱性を突く能力は、防御にも攻撃にも使える両用（デュアルユース）の技術です。公式発表では、能力の強さに見合う審査と統制を組み合わせるため、Fairwind Beaconでは対象を承認済みの重要インフラ事業者・同盟国政府・認可されたレッドチーム／セキュリティ研究事業者に絞り、通常枠より厳しい資格基準と安全策を課すと説明されています。一般向けのGeminiモデルとして出す計画は現時点ではない、とも報じられています。</p>
+<p>これは、画面を操作するエージェントや先回りする個人向けエージェントが広く配られる流れ（<a href="/guide/skydive.html" data-recirc="next">Skydiveとは</a>、<a href="/guide/gemini-agent.html" data-recirc="next">Gemini agentとは</a>）とは対照的で、「強い能力ほど、渡す相手と条件を絞る」という設計判断が表れています。業務でAIに強い権限を渡す場面でも、最小権限・承認の位置・記録の3点で考える発想は共通します。仕事全体への取り入れ方は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>にまとめています。</p>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<table>
+<tr><th>見る点</th><th>確認すること</th></tr>
+<tr><td>提供範囲</td><td>自組織が対象区分に入るか。審査の条件と期間</td></tr>
+<tr><td>使える経路</td><td>API経由か、CodeMender等のエージェント経由かで変わる範囲</td></tr>
+<tr><td>性能の裏付け</td><td>提供元の数値か、第三者検証があるか。実環境での再現性</td></tr>
+<tr><td>統制の条件</td><td>利用者の特定、用途の限定、記録・監査の要件</td></tr>
+<tr><td>価格と上限</td><td>トークン単価（入力6ドル／出力30ドル・100万トークンあたり）と利用枠</td></tr>
+</table>
+<p>新モデルの発表直後は提供元の説明が先行し、第三者の検証は後から揃います。「速報で方向をつかみ、導入判断は検証と条件確認が揃ってから」という順番が安全です。同じ週の新モデル発表は<a href="/guide/lyria-4.html" data-recirc="next">Lyria 4とは</a>と<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Gemini Titaniumは誰でも使えますか？</h3>
+<p>いいえ。2026年12月16日の公式発表時点では、追加審査を経た重要インフラ事業者・同盟国政府・認可されたセキュリティ事業者など、Fairwind Beaconの承認組織だけが対象です。一般公開の計画は現時点ではないとされています。</p>
+<h3>Q. ふつうのGeminiと何が違うのですか？</h3>
+<p>汎用の会話・生成ではなく、脆弱性の発見・検証・修正、マルウェア解析、セキュリティ運用、AIへの攻撃テストといった防御の仕事に特化して調整されている点が違いです。提供の絞り方も含めて、用途限定のモデルとして発表されています。</p>
+<h3>Q. 中小企業や個人のセキュリティ対策には関係ありますか？</h3>
+<p>直接使う対象ではなくても、「強いAI能力は渡す相手と条件を絞る」という考え方は、業務でAIエージェントに権限を渡す場面に応用できます。まずは権限管理の基本を押さえるのが近道です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li><li><strong>倫理・法規制・ガバナンス</strong><br><a href="/wordbook/?set=ethics">📚 倫理・法規制・ガバナンスの単語カード</a>／<a href="/drill/ethics.html" data-recirc="next">⭕ 倫理・法規制・ガバナンスの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/ethics-01.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/ethics-02.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（2）</a>／<a href="/wordbook/kaisetsu/ethics-03.html" data-recirc="next">倫理・法規制・ガバナンスの用語解説（3）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/security-01.html#c-security-024">脆弱性</a>／<a href="/wordbook/kaisetsu/security-03.html#c-security-062">ペネトレーションテスト</a>／<a href="/wordbook/kaisetsu/security-03.html#c-security-061">脆弱性診断</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-047">ヒューマン・イン・ザ・ループ</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月17日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
