@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyria 4とは｜鼻歌から曲を作り部分だけ直せる音楽生成AIを解説</title>
+<meta name="description" content="Lyria 4とは何かを、2026年12月15日のGoogle公式発表をもとに解説。曲の設計図を先に作る仕組み、鼻歌・録音を起点にした生成、部分編集と歌詞翻訳、SynthIDの透かしと著作権まわりの注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/lyria-4.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Lyria 4とは｜鼻歌から曲を作り部分だけ直せる音楽生成AIを解説">
+<meta property="og:description" content="Lyria 4とは何かを、2026年12月15日のGoogle公式発表をもとに解説。曲の設計図を先に作る仕組み、鼻歌・録音を起点にした生成、部分編集と歌詞翻訳、SynthIDの透かしと著作権まわりの注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/lyria-4.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Lyria 4は誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月15日の公式発表時点では、Google Flow MusicやGemini API、Google AI Studioへの順次展開と、Geminiアプリでの対象加入者向け早期プレビューが案内されています。使える範囲は時期・地域・契約形態で変わるため、公式案内で確認してください。"}}, {"@type": "Question", "name": "鼻歌から曲を作るとはどういうことですか？", "acceptedAnswer": {"@type": "Answer", "text": "鼻歌や録音したリフを「軸」として渡し、モデルがそのメロディーやリズムに合わせて他の楽器やボーカルを重ね、構成のある曲に仕上げる形です。気に入らない部分は設計図の該当箇所を指定して直せるとされています。"}}, {"@type": "Question", "name": "作った曲を商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "利用範囲はサービスや契約形態、利用規約で決まります。公式発表では透かし（SynthID）の埋め込みが明記されています。商用利用の前には規約と権利関係を必ず確認してください。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Lyria 4とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Lyria 4とは｜鼻歌から曲を作り部分だけ直せる音楽生成AIを解説</h1>
+<p class="lead"><strong>要点：</strong>Lyria 4は、2026年12月15日にGoogle（Google DeepMind）が発表した最新の音楽生成モデルです。従来の「文章で指示して短い曲を受け取り、気に入らなければ作り直す」形から、鼻歌や自分の録音を起点に曲を組み立て、気に入らない部分だけを直せる「共同制作」型へ進んだ点が柱です。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月16日時点）</h2>
+<p>Googleの公式発表（2026年12月15日）によれば、Lyria 4は同日からGoogle Flow Music、Gemini API、Google AI Studioへ順次展開され、Geminiアプリでは対象のGoogle AI Ultra加入者向けに早期プレビューとして提供が始まりました。提供範囲や使える機能は製品・地域・契約形態で異なるため、利用を検討する場合は必ず公式発表と各製品の案内で最新情報を確認してください。</p>
+<p class="sources">出典・確認日：Google公式ブログ「Lyria 4: AI music generation and co-production」（2026年12月15日公開）https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/ を2026年12月16日に確認。音質などの評価は提供元の説明が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：音を出す前に「曲の設計図」を作る</h2>
+<p>Lyria 4の仕組みの核は、生成の前にイントロ・Aメロ・サビ・ブリッジ・アウトロといった構成、テンポ（BPM）、楽器編成、歌詞を時刻つきの設計図として組み立てる点です。公式発表では45秒から最長5分、48kHzの音声を生成できるとされています。設計図が構造として残るため、聴いたあとに「サビの歌詞だけ」「この楽器だけ」を指定して直せます。</p>
+<ul>
+<li><strong>作り直しのコストが下がる</strong>：一部が気に入らないたびに全体を生成し直す必要が減り、試行錯誤の回数を増やせます。</li>
+<li><strong>指示の言葉が変わる</strong>：一発の指示文（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-007">プロンプト</a>）の巧拙より、構成をどう組み替えたいかを会話で伝える力が効いてきます。指示の基本は<a href="/guide/prompt.html" data-recirc="next">プロンプトの書き方</a>も参照してください。</li>
+<li><strong>限界も明記されている</strong>：公式発表では、混み合ったミックスの中のごく短い修正、細かなミキシング調整、複雑な拍子変化、一部言語の歌詞の発音はまだ改善中とされています。</li>
+</ul>
+</section>
+
+<section>
+<h2>読みどころ2：自分の録音・鼻歌が起点になる</h2>
+<p>もう一つの柱は、テキストではなく音そのものを入力にできる点です。ドラムパターンやギターのリフ、鼻歌のメロディー、5〜20秒のスタイル用クリップを渡すと、それを軸に他の楽器やボーカルを重ねて曲に仕上げるとされています。鼻歌を楽器の音色に変換したり、歌詞をメロディーと声の質感を保ったまま他言語（日本語を含む）へ訳したりする機能も発表されています。</p>
+<p>これは、文章・画像・音声を横断して扱う<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>の流れの一例です。仕事での使いどころと確認手順は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>にまとめています。入力に使う録音が他人の演奏や歌声の場合は、権利と同意の確認が先です。</p>
+</section>
+
+<section>
+<h2>著作権と「AI生成の表示」の読み方</h2>
+<p>公式発表では、生成・編集したすべての曲に、人には聞こえない透かし（SynthID）が埋め込まれ、Geminiアプリ等で確認できるとされています。学習にはYouTubeとGoogleが権利を持つ素材を使ったとし、アーティスト名を指定した指示は大まかな作風の参考として扱い、既存コンテンツとの照合フィルターも用意すると説明されています。</p>
+<ul>
+<li><strong>商用利用の可否は規約で確認</strong>：生成物の利用範囲はサービスや契約形態で異なります。公開・商用利用の前に利用規約を確認してください（<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-040">出力の著作権確認</a>／<a href="/wordbook/kaisetsu/ethics-01.html#c-ethics-010">生成物の著作権</a>）。</li>
+<li><strong>既存の曲との類似</strong>：フィルターがあっても、意図せず似てしまう可能性は残ります。公開前に自分の耳でも確かめる工程が要ります。</li>
+<li><strong>表示の扱い</strong>：透かしで生成物と分かる仕組みが広がるほど、「AI生成であることを隠す」前提の使い方は成り立ちにくくなります。表示が求められる場面では省かないのが安全です。</li>
+</ul>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<table>
+<tr><th>見る点</th><th>確認すること</th></tr>
+<tr><td>提供範囲</td><td>自分の地域・契約形態で使えるか。製品ごとに使える機能の差</td></tr>
+<tr><td>入力の権利</td><td>アップロードする録音・歌声の権利と同意が揃っているか</td></tr>
+<tr><td>出力の権利</td><td>商用利用の可否、表示義務、規約の改定条件</td></tr>
+<tr><td>品質の検証</td><td>提供元の作例だけでなく、第三者の試用報告が出てから判断する</td></tr>
+<tr><td>データの扱い</td><td>入力した音声が学習に使われるか、保存期間と削除方法</td></tr>
+</table>
+<p>新モデルの発表直後は提供元の説明が先行し、第三者の検証は後から揃います。「速報で方向をつかみ、導入判断は検証と規約確認が揃ってから」という順番が安全です。同じ週の新モデル発表は<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>、個人向けエージェントの動きは<a href="/guide/gemini-agent.html" data-recirc="next">Gemini agentとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Lyria 4は誰でも使えますか？</h3>
+<p>2026年12月15日の公式発表時点では、Google Flow MusicやGemini API、Google AI Studioへの順次展開と、Geminiアプリでの対象加入者向け早期プレビューが案内されています。使える範囲は時期・地域・契約形態で変わるため、公式案内で確認してください。</p>
+<h3>Q. 鼻歌から曲を作るとはどういうことですか？</h3>
+<p>鼻歌や録音したリフを「軸」として渡し、モデルがそのメロディーやリズムに合わせて他の楽器やボーカルを重ね、構成のある曲に仕上げる形です。気に入らない部分は設計図の該当箇所を指定して直せるとされています。</p>
+<h3>Q. 作った曲を商用利用できますか？</h3>
+<p>利用範囲はサービスや契約形態、利用規約で決まります。公式発表では透かし（SynthID）の埋め込みが明記されています。商用利用の前には規約と権利関係を必ず確認してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li><li><strong>プロンプト・AI活用</strong><br><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html" data-recirc="next">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html" data-recirc="next">プロンプト・AI活用の用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/prompt-02.html" data-recirc="next">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html" data-recirc="next">プロンプト・AI活用の用語解説（3）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-007">プロンプト</a>／<a href="/wordbook/kaisetsu/ethics-01.html#c-ethics-010">生成物の著作権</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-040">出力の著作権確認</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月16日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
