@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral 5とは｜GPU1基で動くNanoと422BのFlash、オープンウェイト2モデルを解説</title>
+<meta name="description" content="Mistral 5とは何かを、2026年12月17日のMistral発表とTechCrunch報道をもとに解説。GPU1基で動くNanoと約4,220億パラメータのFlash、オープンウェイトで自社環境に置ける意味、ライセンスと日本語性能の注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/mistral-5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Mistral 5とは｜GPU1基で動くNanoと422BのFlash、オープンウェイト2モデルを解説">
+<meta property="og:description" content="Mistral 5とは何かを、2026年12月17日のMistral発表とTechCrunch報道をもとに解説。GPU1基で動くNanoと約4,220億パラメータのFlash、オープンウェイトで自社環境に置ける意味、ライセンスと日本語性能の注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/mistral-5.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mistral 5は誰でも無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "重みは公開されていますが、ライセンスは改変版MITと報じられており、大規模な企業やホスティング事業者には条件が付く形とされます。個人の検証と商用提供では扱いが変わりうるため、利用前に公式のライセンス文を確認してください。API経由の利用には別途料金体系があります。"}}, {"@type": "Question", "name": "NanoとFlashはどちらを選べばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "同社の説明では、Nanoは文書分析のように回数が多い処理、Flashは金融や開発支援など重い処理が想定用途です。ただし両方ともプレビューで、日本語性能や実環境の速度は未確認のため、まずは小さな検証で自社の用途に合うか確かめる順番が安全です。"}}, {"@type": "Question", "name": "オープンウェイトとオープンソースは何が違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "オープンウェイトは学習済みモデルの重み（パラメータ）を公開する形式で、学習データや学習コードまで公開されるとは限りません。使える範囲はライセンス条件で決まるため、「公開されている＝自由に商用利用できる」とは限らない点に注意が必要です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Mistral 5とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Mistral 5とは｜GPU1基で動くNanoと422BのFlash、オープンウェイト2モデルを解説</h1>
+<p class="lead"><strong>要点：</strong>Mistral 5は、フランスのAI企業Mistralが2026年12月17日にプレビュー公開した<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>の新ファミリーで、小型の「Mistral 5 Nano」と大型の「Mistral 5 Flash」の2モデルからなります。学習済みの重みが公開されるため、クラウドのAPIだけでなく自社のサーバー環境（オンプレミス）に置いて動かす選択肢があるのが最大の特徴です。NanoはGPU1基で動くとされ、Flashは約4,220億パラメータで同週の中国系オープンモデルに並ぶと同社は主張しています。本ページは特定サービスの推奨ではなく、発表と報道の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月18日時点）</h2>
+<p>TechCrunchの報道（2026年12月17日）などによれば、MistralはMistral 5 NanoとMistral 5 Flashをオープンウェイトのプレビューとして公開し、重みはHugging Faceで配布され、API経由でも試せる形になっています。両モデルはNVIDIAとの協業でゼロから事前学習され、長い文脈やエージェント的な処理に適するよう<a href="/wordbook/kaisetsu/dl-02.html#c-dl-030">アテンション（注意機構）</a>（アテンション機構）の設計に力を入れたと説明されています。ライセンスは改変版MITと報じられており、大規模な企業やホスティング事業者には条件が付く形とされます。商用利用の可否は用途と規模で変わりうるため、使う場合は公式のライセンス文で最新条件を確認してください。</p>
+<p class="sources">出典・確認日：TechCrunch「Mistral takes aim at China's open AI dominance with two new models」（2026年12月17日公開）https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models ほかの同日報道を2026年12月18日に確認。パラメータ数や性能比較は提供元の公表値・主張が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：NanoとFlash、2モデルの違い</h2>
+<table>
+<tr><th>見る点</th><th>Mistral 5 Nano</th><th>Mistral 5 Flash</th></tr>
+<tr><td>規模（公表値）</td><td>総約952億パラメータ、推論時に働くのは約67億（MoE方式）</td><td>総約4,221億パラメータ、推論時に働くのは約241億（MoE方式）</td></tr>
+<tr><td>必要なGPUの目安</td><td>NVIDIA H100／H200を1基</td><td>H100を8基、H200を4基、またはB200／B300を2基</td></tr>
+<tr><td>想定用途（同社の説明）</td><td>文書分析など、回数が多く<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>消費の大きい処理</td><td>金融、エージェント型の開発支援、サイバー防衛など重い処理</td></tr>
+<tr><td>位置づけの主張</td><td>標準的なフロンティアモデルの約10分の1のサイズ</td><td>同週公開のDeepSeek最新モデルと同等と同社が主張（第三者検証はこれから）</td></tr>
+</table>
+<p>ポイントは「小さいモデルで数をこなし、難しい判断だけ大きいモデルに回す」という組み合わせを、同じファミリー内で揃えた形です。Nanoのコンテキスト長は100万トークンと報じられており、長い文書を一度に渡す使い方も想定されています。ただし数値はすべて発表時点の公表値で、実際の応答速度や日本語の文章での品質は、実測が揃うまで未確認として扱うのが安全です。同じ週に重み公開で話題になった<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>もあわせて読むと、オープンウェイト競争の全体像が見えてきます。</p>
+</section>
+
+<section>
+<h2>読みどころ2：「重み公開」が変えること、変えないこと</h2>
+<ul>
+<li><strong>データを外に出さずに済む</strong>：自社環境に置けば、機密文書や個人情報を外部のAPIへ送らずに処理できます。運用責任（更新・監視・安全策）も自社に移る点は表裏一体です。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>にまとめています。</li>
+<li><strong>「オープン」でも条件はある</strong>：重みの公開は学習データやコードの公開とは範囲が違い、ライセンスには規模や提供形態による条件が付く場合があります。<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-064">オープンソースライセンス</a>の確認は導入前の必須項目です。</li>
+<li><strong>出自の説明が競争軸になっている</strong>：Mistralは、自社またはNVIDIAのデータで学習し欧州のインフラで追加学習したという「系譜と追跡可能性」を前面に出しています。性能だけでなく、どこでどう作られたかを説明できることが調達の判断材料になる流れです。</li>
+<li><strong>権限の渡し方は別問題</strong>：自社で動かせることと、エージェントに強い権限を渡してよいことは別です。承認・最小権限・記録の考え方は<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>を参照してください。</li>
+</ul>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<ul>
+<li><strong>プレビューであること</strong>：両モデルともプレビュー公開で、正式版までに仕様や条件が変わる可能性があります。本番導入は正式版と条件確定を待つのが無難です。</li>
+<li><strong>日本語性能は未確認</strong>：発表・報道の範囲では日本語での実測は示されていません。日本語の業務文書で使う場合は、自社データでの小さな検証から始めてください。</li>
+<li><strong>GPU要件から逆算する</strong>：Nanoは1基、Flashは複数基と、必要な設備が大きく違います。API利用と自社運用のコスト比較は、利用量とGPU調達の可否で結論が変わります。</li>
+<li><strong>比較の主張は割り引いて読む</strong>：「同等」「上回る」といった比較は提供元の測定条件によるものが中心です。第三者の再現評価が揃うまでは方向感として受け止めましょう。</li>
+</ul>
+<p>同じ週の新モデル発表は<a href="/guide/gemini-live-duplex-1.html" data-recirc="next">Gemini Live Duplex 1とは</a>と<a href="/guide/gemini-titanium.html" data-recirc="next">Gemini Titaniumとは</a>に、モデルの基礎用語は<a href="/terms/llm.html" data-recirc="next">LLMとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Mistral 5は誰でも無料で使えますか？</h3>
+<p>重みは公開されていますが、ライセンスは改変版MITと報じられており、大規模な企業やホスティング事業者には条件が付く形とされます。個人の検証と商用提供では扱いが変わりうるため、利用前に公式のライセンス文を確認してください。API経由の利用には別途料金体系があります。</p>
+<h3>Q. NanoとFlashはどちらを選べばよいですか？</h3>
+<p>同社の説明では、Nanoは文書分析のように回数が多い処理、Flashは金融や開発支援など重い処理が想定用途です。ただし両方ともプレビューで、日本語性能や実環境の速度は未確認のため、まずは小さな検証で自社の用途に合うか確かめる順番が安全です。</p>
+<h3>Q. オープンウェイトとオープンソースは何が違うのですか？</h3>
+<p>オープンウェイトは学習済みモデルの重み（パラメータ）を公開する形式で、学習データや学習コードまで公開されるとは限りません。使える範囲はライセンス条件で決まるため、「公開されている＝自由に商用利用できる」とは限らない点に注意が必要です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-064">オープンソースライセンス</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>／<a href="/wordbook/kaisetsu/dl-02.html#c-dl-030">アテンション（注意機構）</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月18日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
