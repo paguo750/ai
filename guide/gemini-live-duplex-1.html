@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Live Duplex 1とは｜聞きながら話す全二重の音声・映像AIを解説</title>
+<meta name="description" content="Gemini Live Duplex 1とは何かを、2026年12月16日のGoogle公式発表をもとに解説。聞く・見る・話すを同時に行う全二重の仕組み、相づちと割り込み、同時発表のGemini Live 1との違いと日本語対応の注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gemini-live-duplex-1.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Gemini Live Duplex 1とは｜聞きながら話す全二重の音声・映像AIを解説">
+<meta property="og:description" content="Gemini Live Duplex 1とは何かを、2026年12月16日のGoogle公式発表をもとに解説。聞く・見る・話すを同時に行う全二重の仕組み、相づちと割り込み、同時発表のGemini Live 1との違いと日本語対応の注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gemini-live-duplex-1.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "全二重（フルデュプレックス）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "聞くことと話すことを同時に行える方式です。電話のように双方が重なって話しても会話が成立する状態を指し、順番に話す半二重と対比されます。相づちや割り込みが自然になる代わりに、音声・映像を常時処理する仕組みが必要になります。"}}, {"@type": "Question", "name": "Gemini Live Duplex 1は今すぐ誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月16日の公式発表時点では、Google AI StudioとLive Interactions APIで試せる形が中心です。Geminiアプリの音声会話に入るのは同時発表のGemini Live 1のほうで、順次展開とされています。提供範囲は変わりうるため公式案内を確認してください。"}}, {"@type": "Question", "name": "日本語の会話でも同じように使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Duplex 1は英語に最適化されていると公式に明記されており、日本語での相づちや割り込みの品質は発表時点では未確認です。多言語対応が明記されているのはGemini Live 1（70超の言語）のほうです。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Gemini Live Duplex 1とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Gemini Live Duplex 1とは｜聞きながら話す全二重の音声・映像AIを解説</h1>
+<p class="lead"><strong>要点：</strong>Gemini Live Duplex 1は、2026年12月16日にGoogleが発表した音声・映像の対話モデルです。従来の音声AIが「人間が話し終わる→AIが答える」という順番待ち（半二重）だったのに対し、こちらは聞く・見る・話すを同時に行う全二重（フルデュプレックス）が売りです。あわせて、音声エージェントを大規模に動かすための「Gemini Live 1」も同時発表されました。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月17日時点）</h2>
+<p>Google公式ブログ（2026年12月16日公開）によれば、両モデルは従来のGemini 4 Liveの基盤を強化したもので、映像や画面をリアルタイムに理解しながら会話できます。Gemini Live Duplex 1は英語に最適化され、2,000を超える音声に対応するとされ、Google AI StudioとLive Interactions APIで試せる形で公開されました。Gemini Live 1は70を超える言語に対応し、Geminiアプリの音声会話機能にも組み込まれて順次展開中とされています。利用できる範囲や条件は変わりうるため、使う場合は公式案内で最新情報を確認してください。</p>
+<p class="sources">出典・確認日：Google公式ブログ「Gemini Live 1 and Gemini Live Duplex 1」（2026年12月16日公開）https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/ を2026年12月17日に確認。性能数値は提供元の公表値・引用値が中心で、実環境での検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「順番待ち」をやめた会話とは</h2>
+<p>これまでの音声アシスタントは、人間が話し終えるまで待ち、答え始めたら途中で「うんうん」と相づちを打つだけで止まってしまう、という不自然さがありました。公式発表では、Gemini Live Duplex 1について次の3点が挙げられています。</p>
+<ul>
+<li><strong>考えながら話せる</strong>：言い淀んだり途中で止まったり、短い相づちを挟んだりしても会話が途切れず、方向転換の指示もすぐ通るとされています。</li>
+<li><strong>聞いている合図を返す</strong>：相手の話の途中で短い相づちや反応を返し、間を見て自然に割り込む「積極的な聞き手」の振る舞いを目指しています。</li>
+<li><strong>AI側からも割り込む</strong>：間違いに気づいたときや議論の反論など、AIが途中で口を挟む双方向の割り込みも可能と説明されています。</li>
+</ul>
+<p>技術的には、入ってくる音声・映像とAI自身の発話を1本の連続した流れとして扱うため、話している間もカメラや画面を見続けられる、というのが公式の説明です。これは<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>が「静止画や文字起こしを経由する」段階から「映像・音声を直接、同時に扱う」段階へ進む流れと同じ方向です。画面操作の文脈では<a href="/guide/skydive.html" data-recirc="next">Skydiveとは</a>、音声指示のコツは<a href="/guide/prompt.html" data-recirc="next">プロンプトの書き方</a>もあわせてどうぞ。</p>
+</section>
+
+<section>
+<h2>読みどころ2：同時発表のGemini Live 1との違い</h2>
+<table>
+<tr><th>見る点</th><th>Gemini Live Duplex 1</th><th>Gemini Live 1</th></tr>
+<tr><td>役割</td><td>人間と並んで考える「会話の相手」</td><td>電話対応などの音声エージェントを大規模に動かす基盤</td></tr>
+<tr><td>言語</td><td>英語に最適化（音声は2,000超）</td><td>70超の言語・2,000超の音声</td></tr>
+<tr><td>使える場所</td><td>Google AI Studio／Live Interactions API</td><td>同左に加え、Geminiアプリの音声会話へ順次展開</td></tr>
+<tr><td>公表された数値の例</td><td>割り込みや相づちを測るFull-Duplex-Bench v1.5で平均88.4%（公式発表の引用値）</td><td>音声タスク完了を測るTau-Bench 3.0 Voiceで88.0%（従来79.2%から向上、公式発表の引用値）</td></tr>
+</table>
+<p>つまり「会話の自然さの最前線」と「業務で大量に回す安定運用」を、1つのモデルで両取りせず分けて発表した形です。どちらも、AIが生成した音声であることを検出できる電子透かし（SynthID）が音声に埋め込まれるとされています。数値は測定条件つきの公表値なので、実環境の通話品質や日本語での使い勝手は、第三者の検証と実際の利用条件が揃ってから判断するのが安全です。</p>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<ul>
+<li><strong>日本語でどこまで使えるか</strong>：Duplex 1は英語最適化と明記されています。日本語の相づちや割り込みの自然さは未確認として扱いましょう。</li>
+<li><strong>映像・音声の扱い</strong>：常時カメラや画面を見続ける形は便利な反面、映り込む情報の範囲と保存・利用条件の確認が欠かせません。仕事で使う場合は社内ルールと規約を先に確かめてください。</li>
+<li><strong>誤認への備え</strong>：映像を見ながらの回答でも、見間違い（視覚の<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）は起こりえます。数字や固有名詞は文字情報で裏を取る習慣が有効です。</li>
+<li><strong>費用の読み方</strong>：長い会話では入力トークンのキャッシュ割引（公式発表では95%割引）が用意されたとされますが、実際の料金は利用形態で変わるため公式の価格表で確認してください。</li>
+</ul>
+<p>同じ週の新モデル発表は<a href="/guide/gemini-titanium.html" data-recirc="next">Gemini Titaniumとは</a>と<a href="/guide/lyria-4.html" data-recirc="next">Lyria 4とは</a>に、音声エージェントを含む仕事活用の全体像は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. 全二重（フルデュプレックス）とは何ですか？</h3>
+<p>聞くことと話すことを同時に行える方式です。電話のように双方が重なって話しても会話が成立する状態を指し、順番に話す半二重と対比されます。相づちや割り込みが自然になる代わりに、音声・映像を常時処理する仕組みが必要になります。</p>
+<h3>Q. Gemini Live Duplex 1は今すぐ誰でも使えますか？</h3>
+<p>2026年12月16日の公式発表時点では、Google AI StudioとLive Interactions APIで試せる形が中心です。Geminiアプリの音声会話に入るのは同時発表のGemini Live 1のほうで、順次展開とされています。提供範囲は変わりうるため公式案内を確認してください。</p>
+<h3>Q. 日本語の会話でも同じように使えますか？</h3>
+<p>Duplex 1は英語に最適化されていると公式に明記されており、日本語での相づちや割り込みの品質は発表時点では未確認です。多言語対応が明記されているのはGemini Live 1（70超の言語）のほうです。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li><li><strong>プロンプト・AI活用</strong><br><a href="/wordbook/?set=prompt">📚 プロンプト・AI活用の単語カード</a>／<a href="/drill/prompt.html" data-recirc="next">⭕ プロンプト・AI活用の一問一答ドリル</a>／<a href="/wordbook/kaisetsu/prompt-01.html" data-recirc="next">プロンプト・AI活用の用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/prompt-02.html" data-recirc="next">プロンプト・AI活用の用語解説（2）</a>／<a href="/wordbook/kaisetsu/prompt-03.html" data-recirc="next">プロンプト・AI活用の用語解説（3）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-023">音声認識</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-024">音声合成</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月17日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
