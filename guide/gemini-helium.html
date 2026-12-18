@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Heliumとは｜並列サブエージェントと大量処理向け高速モデルを解説</title>
+<meta name="description" content="Gemini Heliumとは何かを、2026年12月18日のGoogle公式発表をもとに解説。並列サブエージェントと大量処理向けの位置づけ、入力100万トークン1.50ドル・出力7.50ドルの価格、100万トークンのコンテキストと日本語性能の注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261213a">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gemini-helium.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Gemini Heliumとは｜並列サブエージェントと大量処理向け高速モデルを解説">
+<meta property="og:description" content="Gemini Heliumとは何かを、2026年12月18日のGoogle公式発表をもとに解説。並列サブエージェントと大量処理向けの位置づけ、入力100万トークン1.50ドル・出力7.50ドルの価格、100万トークンのコンテキストと日本語性能の注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gemini-helium.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini Heliumは誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、Gemini APIやGoogle AI Studio、Geminiアプリなどへ2026年12月18日から順次展開されるとされています。利用できる範囲や条件はプランや地域で異なる場合があるため、公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "サブエージェントとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "全体の計画を担う親エージェントから、調査やファイル確認、実装といった範囲の決まった作業を任されて並列に動く、子側のエージェントのことです。速く安いモデルを子に置くことで、大量の小さな作業を同時に回しやすくする狙いがあります。"}}, {"@type": "Question", "name": "価格が安いモデルは性能も低いのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "一概には言えません。今回の発表のように、単価を抑えながら出力トークンを減らして総額を下げる設計もあります。ただし数値は提供元の測定が中心のため、自社の用途で小さく試して品質と総額の両方を確認する順番が安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Gemini Heliumとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Gemini Heliumとは｜並列サブエージェントと大量処理向け、Googleの高速モデルを解説</h1>
+<p class="lead"><strong>要点：</strong>Gemini Heliumは、Googleが2026年12月18日に発表した新モデルで、大量の処理（高ボリュームワークロード）、並列に動くサブエージェント、複雑な日常タスクに向けて、速度と効率を前面に出した位置づけです。公式発表では、従来のGemini Hydrogenと比べて低遅延・低コストで、価格は入力100万<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>あたり1.50ドル、出力100万トークンあたり7.50ドル、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>は100万トークンとされています。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月19日時点）</h2>
+<p>Googleの公式ブログ（2026年12月18日公開）によれば、Gemini Heliumは同日から、Gemini API、Google AI Studio、Google Antigravity、企業向けGemini、Geminiアプリへ順次展開され、Google AI Pro／Ultra加入者向けにはGoogle検索のAIモードでも提供されます。狙いは、大きなモデルでは遅すぎたり高くついたりする、頻度の高いワークフローやツール呼び出しを、速く安く回すことです。コーディングでは範囲を絞った修正やバグ修正、コードベースの調査といった「サブエージェント向きの作業」を担い、計画や難しい判断はより大きなモデルが担う、という分業が想定されています。</p>
+<p class="sources">出典・確認日：Google公式ブログ「Gemini Helium: fast AI for high-volume workloads」（2026年12月18日公開）https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ を2026年12月19日に確認。性能数値は公式発表・同社の内部テストが中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「速くて安い」をどう測っているか</h2>
+<table>
+<tr><th>見る点</th><th>公式発表の内容（2026年12月18日時点）</th><th>読み方</th></tr>
+<tr><td>価格</td><td>入力100万トークン1.50ドル／出力100万トークン7.50ドル</td><td>単価だけでなく、1タスクで使う出力トークン数まで含めて総額を見る</td></tr>
+<tr><td>コンテキスト</td><td>100万トークン</td><td>長い文書やコードを一度に渡せる規模。ただし長く渡すほど入力コストも増える</td></tr>
+<tr><td>効率の主張</td><td>既定の思考設定でHydrogenの最高スコアに並びつつ、出力トークンは40％超少ないと説明</td><td>「同じ単価でも請求が下がる」可能性は、出力の短さが実業務でも再現するかで決まる</td></tr>
+<tr><td>コーディングの主張</td><td>社内の実況テストで推定コスト20〜30％減（中程度の思考設定）、xhighではコーディングの往復が最大2倍速いと説明</td><td>内部テストの条件は自社のコード・指示の出し方と異なるため、小さな検証で確かめる</td></tr>
+<tr><td>外部指標の主張</td><td>Artificial Analysis Intelligence Index v5.1で55（xhigh）、Hydrogenの50から上昇と説明</td><td>指標は比較の目安。自社の用途（日本語文書、社内ルール等）での品質とは別に確認する</td></tr>
+</table>
+<p>ポイントは、モデルの競争軸が「一番賢いか」だけでなく「大量の小さな仕事を、どれだけ速く安く、勝手なことをせずに回せるか」へ広がっていることです。公式発表でも、依頼していない操作を半分以下に減らした、根拠のない主張がほぼ半減した、といった「規律」の面が強調されています。エージェントに仕事を任せる場面では、賢さと同じくらい、余計なことをしないことが重要になります。任せる範囲の線引きは<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>にまとめています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：サブエージェント分業という使い方</h2>
+<ul>
+<li><strong>大きなモデルが計画、小さなモデルが実行</strong>：調査・ファイル確認・実装といった範囲の決まった作業を並列のサブエージェントに任せ、全体の計画と難しい判断は大きなモデルが担う形が想定されています。エージェント全般の仕組みは<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>を参照してください。</li>
+<li><strong>思考レベルで速度とコストを調整</strong>：開発者向けAPIでは、遅延に敏感な振り分けや大量処理向けに「minimal（最小）」の思考レベルが再導入されると説明されています。簡単な分類・抽出は軽く、難しい判断は重く、という使い分けが前提です。</li>
+<li><strong>日常利用にも同じモデル</strong>：Geminiアプリでは複数手順の用事を進める個人向けエージェントの既定モデルになるとされています。先回り型エージェントの読み方は<a href="/guide/gemini-agent.html" data-recirc="next">Gemini agentとは</a>に整理しています。</li>
+<li><strong>安全策も発表の一部</strong>：サイバーや生物分野など悪用リスクへの対策強化が説明されています。能力が上がるモデルほど、提供側の安全策と利用側の権限設計の両方が問われます。</li>
+</ul>
+</section>
+
+<section>
+<h2>発表を読むチェックポイント</h2>
+<ul>
+<li><strong>日本語性能は未確認</strong>：公式発表の範囲では日本語業務文書での実測は示されていません。日本語で使う場合は、自社の文書での小さな検証から始めてください。仕事への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>にまとめています。</li>
+<li><strong>総額はトークン量で決まる</strong>：単価が同じでも、出力が短くなれば請求は下がり、逆に並列で大量に回せば総量は増えます。1タスクあたりの入力・出力トークンを測ってから本格利用を判断するのが安全です。</li>
+<li><strong>提供範囲は順次展開</strong>：発表当日から順次展開とされており、自分のアカウントや地域で使えるかは公式案内で確認してください。</li>
+<li><strong>比較の主張は割り引いて読む</strong>：「上回る」「最大2倍」といった数値は提供元の測定条件によるものが中心です。第三者の再現評価や実業務での検証が揃うまでは、方向感として受け止めましょう。</li>
+</ul>
+<p>同じ週の新モデル発表は<a href="/guide/noetra-llm.html" data-recirc="next">Noetra LLMとは</a>と<a href="/guide/mistral-5.html" data-recirc="next">Mistral 5とは</a>に、モデルの基礎用語は<a href="/terms/llm.html" data-recirc="next">LLMとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Gemini Heliumは誰でも使えますか？</h3>
+<p>公式発表では、Gemini APIやGoogle AI Studio、Geminiアプリなどへ2026年12月18日から順次展開されるとされています。利用できる範囲や条件はプランや地域で異なる場合があるため、公式案内で最新情報を確認してください。</p>
+<h3>Q. サブエージェントとは何ですか？</h3>
+<p>全体の計画を担う親エージェントから、調査やファイル確認、実装といった範囲の決まった作業を任されて並列に動く、子側のエージェントのことです。速く安いモデルを子に置くことで、大量の小さな作業を同時に回しやすくする狙いがあります。</p>
+<h3>Q. 価格が安いモデルは性能も低いのでしょうか？</h3>
+<p>一概には言えません。今回の発表のように、単価を抑えながら出力トークンを減らして総額を下げる設計もあります。ただし数値は提供元の測定が中心のため、自社の用途で小さく試して品質と総額の両方を確認する順番が安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月19日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
