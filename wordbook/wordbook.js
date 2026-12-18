@@ -74,6 +74,18 @@ function renderStatus(){
   $("known-count").textContent = known;
   $("star-count").textContent = P.state.starred.length;
 }
+
+/* 表を問い文形式にする（2026-12-19 Ikeda指示・全サイト）。表示側のみ組み立て、
+   カードデータ・保存データ・カードIDには触れない。 */
+function questionText(term){
+  var f = String(term || '').trim();
+  if (!f) return f;
+  if (/[？?]$/.test(f)) return f;
+  if (/(とは|は|か)$/.test(f)) return f + '？';
+  if (/(分類|種類|区分|違い|比較|対応|関係|特徴|性質|仕組み|理由|方法|手順|役割|働き|条件|例|順序|流れ|変化|影響|内容|要点|注意点|考え方)$/.test(f)) return f + 'は？';
+  if (/[のと・：｜（]/.test(f) && f.length > 14) return f + 'は？';
+  return f + 'の定義は？';
+}
 function render(){
   renderStatus();
   var card = current();
@@ -93,7 +105,7 @@ function render(){
   }
   empty.style.display = "none";
   stage.style.display = "block";
-  var front = reverse() ? card.back : card.term;
+  var front = reverse() ? (card.back + "　この説明にあたる言葉は？") : questionText(card.term);
   var back  = reverse() ? card.term : card.back;
   $("card-setname").textContent = setName(card.set) + (P.state.marks[card.uid] === "known" ? "　✅覚えた" : P.state.marks[card.uid] === "learning" ? "　🔁まだ" : "");
   $("card-front").textContent = front;
