@@ -191,3 +191,11 @@ details.more-list>summary{cursor:pointer;font-weight:700;color:var(--accent-deep
 .hb-burger{width:40px;height:40px}
 .hb-panel{top:48px}
 }
+
+/* affiliate-box (2026-12-19): 明背景には濃文字を明示（ダークモード対策） */
+.affiliate-box{background:#fdf6e9;color:#333;border:1px solid #e8d9b8;border-radius:12px;padding:16px 18px;margin:24px 0}
+.affiliate-box h2{color:#333;margin:4px 0 8px}
+.affiliate-box p{color:#444}
+.affiliate-box ul{margin:8px 0 0;padding-left:1.3em}
+.affiliate-box a{color:#3d6212;font-weight:700}
+.pr-badge{display:inline-block;background:#8a6a3b;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}

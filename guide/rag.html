@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAG活用ガイド｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</title>
 <meta name="description" content="RAG（検索拡張生成）とは何かを、文書分割・埋め込み・ベクトル検索・根拠付き生成の仕組みで解説。社内文書検索などの使いどころ、ファインチューニングとの違い、権限管理や誤情報の注意点もまとめました。">
-<link rel="stylesheet" href="/style.css?v=20261213a">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
 <meta name="theme-color" content="#558b2f">
 <link rel="canonical" href="https://ai.pug-o.jp/guide/rag.html">
 <meta property="og:type" content="website">
@@ -49,7 +49,7 @@
 <section class="hero">
 <p class="kicker">RAG とは・検索拡張生成</p>
 <h1>RAG活用ガイド｜検索拡張生成の仕組み・使いどころ・ファインチューニングとの違い</h1>
-<p class="lead"><strong>要点：</strong><a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>は、質問に関連する文書を先に検索し、その内容を根拠としてLLMに回答させる方式です。社内文書やマニュアルなど「自社の情報」を答えさせたい場面の定番で、モデル自体を再学習させる方法とは役割が異なります。</p><div data-youten-navi="20261219" style="display:flex;align-items:flex-end;justify-content:flex-end;gap:10px;margin:14px 0 4px"><p style="position:relative;background:#fff8ec;color:#33302a;border:1.5px solid #d8c9a8;border-radius:14px;padding:8px 14px;font-size:.95rem;line-height:1.5;margin:0;max-width:78%">まず要点だけ見れば大丈夫。詳しくは下でね。 <a href="/learn/" style="white-space:nowrap;font-weight:700">学びの入口へ →</a></p><picture style="flex:none"><source media="(prefers-color-scheme: dark)" srcset="/images/paguo-line-dark.png"><img src="/images/paguo-line.png" alt="寝そべるぱぐおの線画" width="80" height="39" style="width:80px;height:auto;display:block" loading="lazy"></picture></div>
+<p class="lead"><strong>要点：</strong><a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>は、質問に関連する文書を先に検索し、その内容を根拠としてLLMに回答させる方式です。社内文書やマニュアルなど「自社の情報」を答えさせたい場面の定番で、モデル自体を再学習させる方法とは役割が異なります。</p>
 </section>
 
 <section>
@@ -113,6 +113,7 @@
 <p>ベンダーや開発担当との打ち合わせでは、この観点で質問すると仕組みの理解度と運用の現実性が見えてきます。作業の実行まで任せる話は<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>へどうぞ。</p>
 </section>
 
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
 <section>
 <h2>よくある質問</h2>
 <h3>Q. RAGを入れれば誤情報はなくなりますか？</h3>

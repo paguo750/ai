@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI用語の個別解説｜LLM・Transformer・ハルシネーションなどを深掘り</title>
 <meta name="description" content="検索でよく調べられるAI用語を1用語1ページで深掘りする個別解説。LLM、Transformer、ハルシネーション、RAG、ファインチューニング、埋め込み、トークンなどを仕組み・使いどころ・注意点で解説します。">
-<link rel="stylesheet" href="/style.css?v=20261213a">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
 <meta name="theme-color" content="#558b2f">
 <link rel="canonical" href="https://ai.pug-o.jp/terms/">
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
 <section class="hero">
 <p class="kicker">AI用語 わかりやすく</p>
 <h1>AI用語の個別解説｜LLM・Transformer・ハルシネーションなどを深掘り</h1>
-<p class="lead">検索でよく調べられるAI用語を、1用語1ページで深掘りする個別解説です。仕組み・仕事での使いどころ・注意点・混同しやすい用語との違いを整理し、単語カードと一問一答ドリルへつなげています。特定の製品や料金の話ではなく、どのサービスでも共通する考え方をまとめています。</p><div data-youten-navi="20261219" style="display:flex;align-items:flex-end;justify-content:flex-end;gap:10px;margin:14px 0 4px"><p style="position:relative;background:#fff8ec;color:#33302a;border:1.5px solid #d8c9a8;border-radius:14px;padding:8px 14px;font-size:.95rem;line-height:1.5;margin:0;max-width:78%">気になる言葉からどうぞ。 <a href="/learn/" style="white-space:nowrap;font-weight:700">学びの入口へ →</a></p><picture style="flex:none"><source media="(prefers-color-scheme: dark)" srcset="/images/paguo-line-dark.png"><img src="/images/paguo-line.png" alt="寝そべるぱぐおの線画" width="80" height="39" style="width:80px;height:auto;display:block" loading="lazy"></picture></div>
+<p class="lead">検索でよく調べられるAI用語を、1用語1ページで深掘りする個別解説です。仕組み・仕事での使いどころ・注意点・混同しやすい用語との違いを整理し、単語カードと一問一答ドリルへつなげています。特定の製品や料金の話ではなく、どのサービスでも共通する考え方をまとめています。</p>
 </section>
 <section>
 <h2>用語一覧</h2>
@@ -78,6 +78,7 @@
 <!-- /pug-adsense-slot-infeed -->
 <div class="card"><h3><a href="/terms/cnn.html">畳み込みニューラルネットワーク（CNN）とは</a></h3><p>畳み込みニューラルネットワーク（CNN）は、画像の局所的な模様を小さなフィルタで捉える深層学習のモデルです。畳み込みとプーリングの役割、使いどころ、Vision Transformerとの違いを解説します。</p></div><div class="card"><h3><a href="/terms/rnn.html">RNN（再帰型ニューラルネットワーク）とは</a></h3><p>RNN（再帰型ニューラルネットワーク）は、文章や音声などの並びを順番に処理し、前の文脈を内部状態に保つモデルです。勾配消失の問題、LSTMやTransformerとの違いを解説します。</p></div><div class="card"><h3><a href="/terms/vanishing-gradient.html">勾配消失問題とは</a></h3><p>勾配消失問題は、層が深いニューラルネットワークで誤差の勾配が小さくなり、初期の層がほとんど学習しなくなる現象です。原因と、ReLU・残差接続・バッチ正規化などの対策を解説します。</p></div><div class="card"><h3><a href="/terms/batch-normalization.html">バッチ正規化とは</a></h3><p>バッチ正規化は、ニューラルネットワークの各層への入力の分布を整えて学習を安定させる手法です。仕組み、学習時と推論時の違い、ドロップアウトなど他の工夫との関係を解説します。</p></div><div class="card"><h3><a href="/terms/dropout.html">ドロップアウトとは</a></h3><p>ドロップアウトは、学習時にニューラルネットワークの一部のユニットをランダムに無効化する正則化の手法です。過学習を抑える仕組み、推論時の扱い、早期終了との違いを解説します。</p></div><div class="card"><h3><a href="/terms/cross-validation.html">交差検証とは</a></h3><p>交差検証は、データを複数の組に分け、学習用と評価用を入れ替えながら評価を繰り返す方法です。ホールドアウト法との違い、リーケージへの注意、使いどころを解説します。</p></div><div class="card"><h3><a href="/terms/confusion-matrix.html">混同行列とは</a></h3><p>混同行列は、分類モデルの予測と実際の正解の組み合わせを表形式で整理したものです。真陽性・偽陽性などの読み方、正解率だけでは分からない偏りの見つけ方を解説します。</p></div><div class="card"><h3><a href="/terms/roc-auc.html">ROC曲線・AUCとは</a></h3><p>ROC曲線は、分類モデルの判定閾値を変えたときの真陽性率と偽陽性率の関係を描いた曲線で、AUCはその下の面積です。読み方、混同行列や適合率・再現率との関係を解説します。</p></div><div class="card"><h3><a href="/terms/decision-tree.html">決定木とは</a></h3><p>決定木は、条件分岐を木構造で重ねて分類や回帰を行う機械学習モデルです。分岐の決め方、過学習しやすさ、ランダムフォレストなどアンサンブル学習との関係を解説します。</p></div><div class="card"><h3><a href="/terms/random-forest.html">ランダムフォレストとは</a></h3><p>ランダムフォレストは、ランダムに作った多数の決定木の多数決や平均で予測するアンサンブル学習の手法です。バギングとの関係、強みと弱み、勾配ブースティングとの違いを解説します。</p></div></div></details>
 </section>
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>AI入門書で、基礎から順に</h2><p>機械学習やニューラルネットワークなどの基礎用語は、入門書で全体像を掴んでから個別の解説に戻ると定着しやすくなります。楽天市場で「AI 入門書」を探して、数式の量や対象読者が自分に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FAI%252520%2525E5%252585%2525A5%2525E9%252596%252580%2525E6%25259B%2525B8%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FAI%252520%2525E5%252585%2525A5%2525E9%252596%252580%2525E6%25259B%2525B8%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「AI 入門書」を探す</a></li></ul></section>
 <section>
 <h2>読み方のコツ</h2>
 <p>用語は単体で覚えるより、関連用語との違いで押さえると定着します。各ページ末尾の関連用語と単語カードを行き来し、最後に<a href="/drill/">一問一答ドリル</a>で○×判定できるか試してください。使い方そのものは<a href="/guide/">活用ガイド</a>、全体像は<a href="/ai/">生成AI・AI用語ハブ</a>へどうぞ。</p>
@@ -88,14 +89,6 @@
 
 
 </div>
-<!-- hub-weak-links-20261219:start -->
-<section class="hub-weak-links" style="margin:2em 0;padding-top:1em;border-top:1px solid currentColor">
-<h2 style="font-size:1.15em">モデル解説への入口</h2>
-<ul>
-<li><a href="/guide/gemini-helium.html">Gemini Heliumとは</a></li>
-</ul>
-</section>
-<!-- hub-weak-links-20261219:end -->
 <!-- pug-adsense-slot -->
 <div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
 <div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
