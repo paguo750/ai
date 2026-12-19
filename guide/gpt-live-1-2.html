@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-Live-1.2とは｜聞く・話す・見る全二重ビデオ音声AIを解説</title>
+<meta name="description" content="GPT-Live-1.2とは何かを、2026年12月18日のOpenAI公式発表をもとに解説。聞く・話す・見るを同時に行う全二重ビデオ、ライブ映像と画面共有の提供範囲（Plus等・iOS/Android）、Free/Go向けQuipと見間違いの注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gpt-live-1-2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="GPT-Live-1.2とは｜聞く・話す・見る全二重ビデオ音声AIを解説">
+<meta property="og:description" content="GPT-Live-1.2とは何かを、2026年12月18日のOpenAI公式発表をもとに解説。聞く・話す・見るを同時に行う全二重ビデオ、ライブ映像と画面共有の提供範囲（Plus等・iOS/Android）、Free/Go向けQuipと見間違いの注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gpt-live-1-2.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-Live-1.2は誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、Plus／Pro／Business／EnterpriseのChatGPTで既定の音声モデルとなり、ライブ映像と画面共有はiOS・Androidで使えるとされています。Free／Goプランには軽量版のGPT-Live-1.2 Quipが入ります。利用できる範囲はプランや地域で異なる場合があるため、公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "全二重ビデオとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "聞く・話す・見るを同時に行う方式です。従来の「話し終わってから答える」順番待ちや「写真を撮って送ってから答える」往復と違い、映像を見続けながら会話できるため、手順の途中で先回りして声をかけてもらう使い方が可能になります。"}}, {"@type": "Question", "name": "カメラは常時オンになるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、カメラは利用者がライブ映像をオンにしたときだけ有効になると説明されています。画面共有も利用者が選んで開始する形です。ただし映り込む情報の範囲と保存・利用条件は、使う前に規約で確認してください。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ GPT-Live-1.2とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>GPT-Live-1.2とは｜聞く・話す・見るを同時に行う全二重ビデオ音声AIを解説</h1>
+<p class="lead"><strong>要点：</strong>GPT-Live-1.2は、OpenAIが2026年12月18日に発表した音声モデルで、これまでの「聞きながら話す」全二重（フルデュプレックス）音声に、カメラ映像やスマホ画面をリアルタイムに見続ける「全二重ビデオ」を加えたのが最大の変化です。ChatGPTのPlus／Pro／Business／Enterpriseでは既定の音声モデルとなり、iOS・Androidでライブ映像と画面共有が使えるとされています。無料・Goプランには軽量版のGPT-Live-1.2 Quipが入ります。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月19日時点）</h2>
+<p>OpenAIの公式発表（2026年12月18日公開）によれば、GPT-Live-1.2は会話中に音声と映像フレームを連続して処理し、いつ話すか、複雑な推論を裏側の最先端モデルへいつ委ねるかを自分で判断します。想定される使い方は、家具の組み立てをカメラで見せながら手順の案内を受ける、旅行先の看板やメニューを映して翻訳してもらう、スマホ画面を共有して初めて使うアプリや設定画面の操作を相談する、といった「見ながら話す」場面です。カメラは利用者がライブ映像をオンにしたときだけ有効になると説明されています。</p>
+<p>あわせて、ChatGPTには15の新しい声が追加され合計41の声・11言語に、API側にも10の声が追加され合計40になるとされています。開発者向けにはAPIでも全二重ビデオが使え、返答の速さを調整する speech_eagerness パラメータが新設されました。視覚に障害のある人の日常支援（Be My Eyesでの試行）も公式発表で紹介されています。</p>
+<p class="sources">出典・確認日：OpenAI公式発表「Introducing GPT-Live-1.2 with full-duplex video」（2026年12月18日公開）https://openai.com/index/introducing-gpt-live-1-2/ を2026年12月19日に確認。性能数値は公式発表・同社の評価が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「順番待ちしない会話」に映像が加わると何が変わるか</h2>
+<table>
+<tr><th>見る点</th><th>公式発表の内容（2026年12月18日時点）</th><th>読み方</th></tr>
+<tr><td>全二重ビデオ</td><td>聞く・話す・見るを同時に行い、映像を見て先回りして反応できる</td><td>写真を撮って送る往復が消える代わり、映り込む情報の範囲を自分で管理する必要がある</td></tr>
+<tr><td>裏側への委任</td><td>複雑な推論は最先端モデルへ委ね、結果を会話に戻す</td><td>会話の速さと考える深さを分業する設計。待ち時間の出方で体感が決まる</td></tr>
+<tr><td>提供範囲</td><td>Plus／Pro／Business／Enterpriseの既定音声モデル。ライブ映像・画面共有はiOS／Android。Free／GoはQuip</td><td>「発表された」と「自分のプランで使える」は別。プランと端末で先に確認する</td></tr>
+<tr><td>評価の主張</td><td>自社評価で映像ベンチマーク5つのうち4つで他モデル以上、音声ベンチマーク5つのうち4つで最高と説明</td><td>測定条件は提供元によるもの。日本語の会話や実環境の騒音下での品質は別に確かめる</td></tr>
+<tr><td>公式に認められた限界</td><td>速い動きの見落とし、小さな文字の読み間違い、飛ばした手順を完了したと誤る場合がある</td><td>手順案内では「終わったことにする」誤りが事故につながるため、要所は自分の目で確認する</td></tr>
+</table>
+<p>同じ週の2026年12月16日には、Googleも聞きながら話し見ながら答える<a href="/guide/gemini-live-duplex-1.html" data-recirc="next">Gemini Live Duplex 1とは</a>を発表しており、「音声AIが映像を常時見ながら会話する」形が各社の共通方向になっています。映像・音声を直接扱う流れの基礎は<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>、画面を見て操作する文脈は<a href="/guide/skydive.html" data-recirc="next">Skydiveとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：使う前に確認したい3つのこと</h2>
+<ul>
+<li><strong>映す範囲と保存条件</strong>：カメラや画面共有では、住所・書類・他人の顔などが映り込むことがあります。仕事で使う場合は社内ルールと利用規約を先に確認し、機密情報が映る画面では使わない線引きが欠かせません。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>にまとめています。</li>
+<li><strong>日本語での品質は未確認</strong>：公式発表で追加された声の言語に日本語は含まれておらず、日本語の相づち・割り込み・騒音下の聞き取りがどこまで自然かは発表時点では分かりません。まず日常の軽い用途で試す順番が安全です。</li>
+<li><strong>誤認への備え</strong>：映像を見ながらの回答でも見間違い（視覚の<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）は起こりえます。金額・日時・固有名詞は文字情報で裏を取り、手順の完了判断は自分で行いましょう。音声で指示を出すコツは<a href="/guide/prompt.html" data-recirc="next">プロンプトの書き方</a>も参考になります。</li>
+</ul>
+<p>同じ週の新モデル発表は<a href="/guide/gemini-helium.html" data-recirc="next">Gemini Heliumとは</a>と<a href="/guide/noetra-llm.html" data-recirc="next">Noetra LLMとは</a>に、モデルの基礎用語は<a href="/terms/llm.html" data-recirc="next">LLMとは</a>に整理しています。</p>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. GPT-Live-1.2は誰でも使えますか？</h3>
+<p>公式発表では、Plus／Pro／Business／EnterpriseのChatGPTで既定の音声モデルとなり、ライブ映像と画面共有はiOS・Androidで使えるとされています。Free／Goプランには軽量版のGPT-Live-1.2 Quipが入ります。利用できる範囲はプランや地域で異なる場合があるため、公式案内で最新情報を確認してください。</p>
+<h3>Q. 全二重ビデオとは何ですか？</h3>
+<p>聞く・話す・見るを同時に行う方式です。従来の「話し終わってから答える」順番待ちや「写真を撮って送ってから答える」往復と違い、映像を見続けながら会話できるため、手順の途中で先回りして声をかけてもらう使い方が可能になります。</p>
+<h3>Q. カメラは常時オンになるのですか？</h3>
+<p>公式発表では、カメラは利用者がライブ映像をオンにしたときだけ有効になると説明されています。画面共有も利用者が選んで開始する形です。ただし映り込む情報の範囲と保存・利用条件は、使う前に規約で確認してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-023">音声認識</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-024">音声合成</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月19日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
