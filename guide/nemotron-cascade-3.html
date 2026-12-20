@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemotron-Labs Cascade-3とは｜活性3BのMoEコーディングAIを解説</title>
+<meta name="description" content="Nemotron-Labs Cascade-3とは何かを、2026年12月18日のNVIDIA公式発表とモデルカードをもとに解説。総約300億・活性約30億パラメータのMoE、約100万の練習環境、Terminal Bench 85.3等の公式評価の読み方、必要GPUとOpenMDW 1.1ライセンスの注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/nemotron-cascade-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Nemotron-Labs Cascade-3とは｜活性3BのMoEコーディングAIを解説">
+<meta property="og:description" content="Nemotron-Labs Cascade-3とは何かを、2026年12月18日のNVIDIA公式発表とモデルカードをもとに解説。総約300億・活性約30億パラメータのMoE、約100万の練習環境、Terminal Bench 85.3等の公式評価の読み方、必要GPUとOpenMDW 1.1ライセンスの注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/nemotron-cascade-3.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Nemotron-Labs Cascade-3は無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "重みはHugging Faceで公開されており、ダウンロードして自社環境で動かす形が公式に示されています。ただし利用はOpenMDW License Agreement 1.1の条件に従います。API経由の提供や料金は、2026年12月21日時点で公式ページ・モデルカードでは確認できていません。最新情報は公式案内で確認してください。"}}, {"@type": "Question", "name": "「30B-A3B」のA3Bとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "総パラメータ約30B（300億）のうち、1トークンの処理で実際に働く（活性化する）のが約3B（30億）という意味です。MoE方式では入力ごとに選ばれたエキスパートだけが計算するため、総規模の大きさと1回あたりの計算量を切り離せます。ただし重み全体をメモリに保持する必要は残ります。"}}, {"@type": "Question", "name": "一般的なチャットや文章作成にも向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表の位置づけはコーディングエージェント特化で、評価表でも作業系指標と知識系指標に偏りが見られます。汎用の相談・文章作成が主目的なら、用途に合った別モデルと読み比べるのが安全です。本ページでは優劣の断定はしません。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Nemotron-Labs Cascade-3とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Nemotron-Labs Cascade-3とは｜活性約30億パラメータのMoEでコーディングエージェントを担うNVIDIAのオープンウェイトAIを解説</h1>
+<p class="lead"><strong>要点：</strong>Nemotron-Labs Cascade-3は、NVIDIAが2026年12月18日に公開した、コーディングエージェント向けの<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>です。総パラメータ約300億（30B）のうち、1<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>ごとに働くのは約30億（3B）だけというMoE（Mixture of Experts、専門家の混合）方式で、ソフトウェア開発・ターミナル操作・フロントエンド・サイバーセキュリティ・3D制作にわたる約100万の練習環境と課題で鍛えたと説明されています。重みはHugging Faceで公開され、ライセンスはOpenMDW License Agreement 1.1です。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月21日時点）</h2>
+<p>NVIDIA Researchの公式ページ「Nemotron-Labs Cascade-3」と、Hugging Faceの公式モデルカード「nvidia/Nemotron-Labs-Cascade-3-30B-A3B」によれば、本モデルは前作Cascade-2と同じ基盤モデル（NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16）から後段学習（ポストトレーニング）で仕上げたもので、土台の大きさではなく「練習の量と質」で性能を伸ばす設計です。学習手法はCascade RL（領域ごとに順に<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>を重ねる方式）と、多領域のオンポリシー蒸留（MOPD。領域ごとの専門教師モデルの振る舞いを1つのモデルへ移す手法）と説明されています。データ整理と学習の詳細を記す技術レポートは「近日公開」とされ、2026年12月21日時点では未公開です。</p>
+<table>
+<tr><th>項目</th><th>公式発表・モデルカードの内容</th><th>読み方</th></tr>
+<tr><td>規模</td><td>総31,577,937,344パラメータ（約30B）、活性化は約3B。52層（Mamba 23層＋MoE 23層＋アテンション6層）、128のエキスパートから1トークンごとに6つ＋共有1つを選択</td><td>「活性3B」は計算量の目安で、メモリが3B分で済む意味ではありません。重み全体を保持する容量が別に要ります</td></tr>
+<tr><td>文脈長</td><td>モデル設定上の上限1,048,576トークン</td><td>設定上限であり、100万トークン全体で同じ精度が出る保証ではありません。長い文脈は自分の課題で確かめる前提です</td></tr>
+<tr><td>練習環境</td><td>ソフトウェア開発、ターミナル操作、フロントエンド、サイバーセキュリティ、3D制作で約100万の環境と課題</td><td>汎用チャットではなく「道具を使って作業を進める」使い方に寄せた特化型と読むのが自然です</td></tr>
+<tr><td>対応ハーネス</td><td>mini-swe-agent、Claude Code、OpenCode、OpenHandsに対応と記載。vLLM（0.25.1以降）でGPU1基に載せる公式手順あり</td><td>既存のエージェント実行環境に接続する形。接続先の権限管理は利用者側の設計が前提です</td></tr>
+<tr><td>ライセンス・提供形態</td><td>重み公開、OpenMDW License Agreement 1.1。公式の評価ハードウェアはH100／H200（1〜8基）とGB200</td><td>Apache 2.0やMITとは別のライセンス文です。商用利用の可否は条項そのもので確認してください</td></tr>
+</table>
+<p class="sources">出典・確認日：NVIDIA Research公式ページ「Nemotron-Labs Cascade-3」https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/ およびHugging Face公式モデルカード「nvidia/Nemotron-Labs-Cascade-3-30B-A3B」https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B を2026年12月21日に確認。性能数値は公式発表・同社の評価表が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：公式評価表は「得意の偏り」を見る</h2>
+<p>モデルカードの比較表（NVIDIA公表値、2026年12月18日時点）では、ターミナル操作のTerminal Bench 2.1が85.3、コード修正のSWE Verifiedが75.7、リポジトリ生成のNL2Repoが55.6、サイバー防御系のCyberGymが74.5と、エージェント作業系の指標が並びます。一方で、知識・推論系のHLE（ツールなし）は15.4と同表の他モデルより低く、汎用の物知り役ではなく作業特化であることが数値の偏りからも読み取れます。評価条件はモデルごとに異なり（Cascade-3のSWE評価はmini-swe-agent 2.1.0、ターミナル評価はmini-swe-agent 2.4.6とClaude Code 2.1.332、いずれもtemperature 1.0・top_p 0.95）、同条件の横並び比較ではない点に注意してください。</p>
+<p>同じ週の発表と比べると、<a href="/guide/muse-glimmer-1-5.html" data-recirc="next">Muse Glimmer 1.5とは</a>が「消費者向けGPU1基・手元の1台で動かす汎用寄りモデル」、<a href="/guide/perplexity-for-engineering.html" data-recirc="next">Perplexity for Engineeringとは</a>が「複数モデルを束ねる運用基盤」だったのに対し、今回は「自社環境に置いて作業を任せる特化モデル」が主役です。エージェント一般の任せ方は<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：自社環境で動かす前に確認すること</h2>
+<ul>
+<li><strong>必要ハードウェア</strong>：公式手順はvLLMでGPU1基に載せる形ですが、評価ハードウェアとして挙がるのはH100／H200／GB200といったデータセンター向けGPUです。BF16の重みは約63GB規模になるため、一般的なパソコンや小型GPUでそのまま動く前提にはしないでください。量子化版の有無は公式案内で確認が必要です。</li>
+<li><strong>ライセンス条項</strong>：OpenMDW 1.1は聞き慣れたApache 2.0／MITとは別の文書です。再配布や商用利用の条件は、モデルカードから辿れるライセンス本文で確認してから判断してください。</li>
+<li><strong>権限と承認</strong>：ターミナル操作やファイル編集を担うモデルは、接続した環境で実際にコマンドを実行します。見てよい範囲・書き込んでよい範囲・承認が必要な操作の線引きは、モデル選定より先に決めるのが安全です（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）。</li>
+<li><strong>成果物の検証</strong>：特化型でも、もっともらしい誤りが混ざる点は変わりません（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。生成したコードはテストとレビューを通してから取り込む前提で運用してください。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>も参照してください。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Nemotron-Labs Cascade-3は無料で使えますか？</h3>
+<p>重みはHugging Faceで公開されており、ダウンロードして自社環境で動かす形が公式に示されています。ただし利用はOpenMDW License Agreement 1.1の条件に従います。API経由の提供や料金は、2026年12月21日時点で公式ページ・モデルカードでは確認できていません。最新情報は公式案内で確認してください。</p>
+<h3>Q. 「30B-A3B」のA3Bとは何ですか？</h3>
+<p>総パラメータ約30B（300億）のうち、1トークンの処理で実際に働く（活性化する）のが約3B（30億）という意味です。MoE方式では入力ごとに選ばれたエキスパートだけが計算するため、総規模の大きさと1回あたりの計算量を切り離せます。ただし重み全体をメモリに保持する必要は残ります。</p>
+<h3>Q. 一般的なチャットや文章作成にも向いていますか？</h3>
+<p>公式発表の位置づけはコーディングエージェント特化で、評価表でも作業系指標と知識系指標に偏りが見られます。汎用の相談・文章作成が主目的なら、用途に合った別モデルと読み比べるのが安全です。本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月21日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
