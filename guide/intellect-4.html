@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTELLECT-4とは｜総284B・活性13Bの再帰型エージェントAIを解説</title>
+<meta name="description" content="INTELLECT-4とは何かを、2026年12月18日のPrime Intellect公式発表をもとに解説。総284B・活性13BのMoEと100万トークン、DeepSeek-V4-Flash基盤からの後段学習、Prime Agentとの共同設計、学習基盤ごとの公開と公式評価の読み方を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/intellect-4.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="INTELLECT-4とは｜総284B・活性13Bの再帰型エージェントAIを解説">
+<meta property="og:description" content="INTELLECT-4とは何かを、2026年12月18日のPrime Intellect公式発表をもとに解説。総284B・活性13BのMoEと100万トークン、DeepSeek-V4-Flash基盤からの後段学習、Prime Agentとの共同設計、学習基盤ごとの公開と公式評価の読み方を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/intellect-4.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "INTELLECT-4は無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "重みはHugging Faceで公開され、学習基盤もオープンソース公開されています。あわせてPrime InferenceとOpenRouterでの提供も公式に案内されています。料金や無料枠の条件、ライセンス条項の詳細は変わる可能性があるため、利用前に公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "「再帰型言語モデル（RLM）」とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表の説明では、1回の応答で答え切るのではなく、実行環境の中でコードを書き、ツールを呼び、サブタスクを分担させ、文脈を圧縮しながら長時間の作業を続ける使い方に合わせて学習されたモデル、という意味です。モデル単体ではなく実行環境Prime Agentとの組み合わせで設計されています。"}}, {"@type": "Question", "name": "性能は他モデルより上ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式評価表では長時間作業・知識業務系で高い値が示されていますが、評価は自社の実行環境込みで、比較対象とは条件がそろっていません。独立した検証が揃うまでは優劣の断定をせず、自分の課題で試して判断するのが安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ INTELLECT-4とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>INTELLECT-4とは｜総284B・活性13BのMoEを再帰型エージェント用に鍛えたオープンウェイトAIを解説</h1>
+<p class="lead"><strong>要点：</strong>INTELLECT-4は、Prime Intellectが2026年12月18日に公開した<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>です。総パラメータ284B（2840億）のうち1<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>ごとに働くのは13BだけというMoE（Mixture of Experts、専門家の混合）方式で、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>は100万トークン。長時間のエージェント作業を担う「再帰型言語モデル（RLM）」として、専用の実行環境Prime Agentと共同設計・共同学習された点が柱です。重みだけでなく学習基盤（prime-rl、verifiers、Prime Agent）も公開されました。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月21日時点）</h2>
+<p>Prime Intellect公式ブログ「INTELLECT-4」によれば、同社はDeepSeek-V4-Flashの基盤モデルを土台に、データ生成、教師あり微調整（SFT）、非同期の<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>、評価まで後段学習の全工程を自社の学習基盤Model Factoryで行いました。実行環境Prime Agentの中では、永続するカーネルでPythonを書き、コードからツールを呼び、サブタスクをサブエージェントへ渡し、文脈が上限に近づくと自ら要約・圧縮して作業を続ける形と説明されています。</p>
+<table>
+<tr><th>項目</th><th>公式発表の内容</th><th>読み方</th></tr>
+<tr><td>規模・文脈</td><td>総284B・活性13BのMoE、100万トークンのコンテキストウィンドウ</td><td>「活性13B」は1トークンあたりの計算量の目安で、重み全体を保持するメモリは別に要ります。自社実行は複数GPU級の前提で読んでください</td></tr>
+<tr><td>作り方</td><td>DeepSeek-V4-Flash基盤モデルから後段学習を全て自社実施。強化学習は456基のB200 GPUで9.5日間・1,130ステップ・500万回超のロールアウト</td><td>土台を一から作るのではなく「仕上げ方」で差を付ける発表です。派生モデルの数値を土台モデルの性能と同一視しないでください</td></tr>
+<tr><td>データ</td><td>自社のData Factoryで教師あり微調整用520万系列と、強化学習用約21,400課題（ソフトウェア開発・ターミナル・企業知識業務・科学）を生成</td><td>課題の作り方そのものが性能の一部です。自分の業務課題に近いかは別途検証が要ります</td></tr>
+<tr><td>提供形態</td><td>重みはHugging Faceで公開。学習基盤prime-rl、verifiers、Prime Agentもオープンソース公開。Prime InferenceとOpenRouterでも提供</td><td>モデル単体でなく「学習と実行の道具一式」の公開が今回の特徴です。ライセンス条項と提供条件は公式案内で確認してください</td></tr>
+</table>
+<p class="sources">出典・確認日：Prime Intellect公式ブログ「INTELLECT-4」https://www.primeintellect.ai/blog/intellect-4 を2026年12月21日に確認。性能数値は公式発表・同社の評価表が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：公式評価表は「実行環境込み」の数値</h2>
+<p>公式の比較表（Prime Intellect公表値）では、長時間作業・知識業務系のAPEX-Agents 1.1が64.3、AutomationBenchが74.5、コード修正系のDeepSWE 1.1が58.0、ターミナル操作のTerminal-Bench 2.1が81.0とされています。ただし同社は評価方法を明記しており、INTELLECT-4は共同設計した再帰型ハーネスの中で測り、比較対象のモデルはClaude Code等の本番用ハーネスで測っています。各指標では「公表値と自社評価の高い方」を採用するとも書かれています。つまりこの表は「モデル単体の地力」ではなく「モデル＋実行環境の組み合わせ」の結果であり、条件をそろえた横並び比較ではない点に注意してください。</p>
+<p>同じ週の発表と比べると、<a href="/guide/nemotron-cascade-3.html" data-recirc="next">Nemotron-Labs Cascade-3とは</a>が「総約30B・活性約3Bの特化モデルを既存ハーネスへ接続する形」、<a href="/guide/perplexity-for-engineering.html" data-recirc="next">Perplexity for Engineeringとは</a>が「複数モデルを束ねる運用基盤」だったのに対し、今回は「モデルと実行環境を一緒に鍛えて一式公開する形」が主役です。土台側の発表は<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：長時間エージェントを任せる前に確認すること</h2>
+<ul>
+<li><strong>止め方と承認の位置</strong>：公式発表では1回のロールアウトが最大48時間に及ぶとされています。長く自律的に動くほど、途中で止める手段、承認が必要な操作の線引き、途中成果の引き継ぎ方を先に決めることが重要です（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）。</li>
+<li><strong>サブエージェントへの権限伝播</strong>：仕事を分担させる形では、子エージェントへ渡る権限と情報の範囲が親より広がらない設計が必要です。任せ方の基本は<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>を参照してください。</li>
+<li><strong>文脈の自己圧縮と記録</strong>：上限を超えて作業を続けるための要約・圧縮は、重要な条件が落ちる入口にもなります。何を圧縮し何を残したかを後から追える記録（監査ログ）の有無を確認してください。</li>
+<li><strong>成果物の検証</strong>：長時間の作業ほど、途中の小さな誤りが積み上がります。生成したコードや文書はテストとレビューを通してから取り込む前提で運用してください（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. INTELLECT-4は無料で使えますか？</h3>
+<p>重みはHugging Faceで公開され、学習基盤もオープンソース公開されています。あわせてPrime InferenceとOpenRouterでの提供も公式に案内されています。料金や無料枠の条件、ライセンス条項の詳細は変わる可能性があるため、利用前に公式案内で最新情報を確認してください。</p>
+<h3>Q. 「再帰型言語モデル（RLM）」とは何ですか？</h3>
+<p>公式発表の説明では、1回の応答で答え切るのではなく、実行環境の中でコードを書き、ツールを呼び、サブタスクを分担させ、文脈を圧縮しながら長時間の作業を続ける使い方に合わせて学習されたモデル、という意味です。モデル単体ではなく実行環境Prime Agentとの組み合わせで設計されています。</p>
+<h3>Q. 性能は他モデルより上ですか？</h3>
+<p>公式評価表では長時間作業・知識業務系で高い値が示されていますが、評価は自社の実行環境込みで、比較対象とは条件がそろっていません。独立した検証が揃うまでは優劣の断定をせず、自分の課題で試して判断するのが安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月21日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
