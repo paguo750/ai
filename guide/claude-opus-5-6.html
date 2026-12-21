@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 5.6・Sonnet 5.6とは｜価格据え置きと無料既定化を解説</title>
+<meta name="description" content="Claude Opus 5.6・Sonnet 5.6とは何かを、2026年12月21日のAnthropic公式発表をもとに解説。API価格据え置き（Opus 4/20ドル、Sonnet 2/10ドル）、Sonnet 5.6の無料プラン既定化、年末年始の利用上限2倍、分類器による旧モデルへの振り替えと公式評価の読み方を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/claude-opus-5-6.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Claude Opus 5.6・Sonnet 5.6とは｜価格据え置きと無料既定化を解説">
+<meta property="og:description" content="Claude Opus 5.6・Sonnet 5.6とは何かを、2026年12月21日のAnthropic公式発表をもとに解説。API価格据え置き（Opus 4/20ドル、Sonnet 2/10ドル）、Sonnet 5.6の無料プラン既定化、年末年始の利用上限2倍、分類器による旧モデルへの振り替えと公式評価の読み方を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/claude-opus-5-6.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Opus 5.6とSonnet 5.6は無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表によれば、Sonnet 5.6は無料プランの既定モデルになりました。Opus 5.6はアプリの全有料プランで提供されます。API利用は従量課金で、Opus 5.6が入力100万トークンあたり4ドル・出力20ドル、Sonnet 5.6が入力2ドル・出力10ドルです。プラン内容や上限は変わる可能性があるため、利用前に公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "依頼が旧モデルへ振り替えられるのはどんな場合ですか？", "acceptedAnswer": {"@type": "Answer", "text": "生物学、サイバーセキュリティ、暗号と関連する高度な数学など高リスク領域の依頼が分類器に該当した場合です。Opus 5.6ではLLM事前学習研究も対象で、該当依頼はOpus 5.5へ回され通知が出ます。公式は当初は保守的な判定で誤判定もあり得るとし、徐々に絞り込む方針を示しています。"}}, {"@type": "Question", "name": "性能は他モデルより上ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式評価表では総合指標などで高い値が示されていますが、最高の努力量設定や自社実行を含む条件つきの数値です。独立した検証が揃うまでは優劣の断定をせず、自分の課題で試して判断するのが安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Claude Opus 5.6・Sonnet 5.6とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Claude Opus 5.6・Sonnet 5.6とは｜価格据え置き・無料プラン既定化・分類器による振り替えを解説</h1>
+<p class="lead"><strong>要点：</strong>Claude Opus 5.6とClaude Sonnet 5.6は、Anthropicが2026年12月21日に発表した新モデル2種です。コーディング・分析・デザイン向けで、API価格は前世代（5.5）と同額に据え置かれました。Sonnet 5.6は無料プランの既定モデルになり、Opus 5.6は有料プランで提供されます。あわせて、生物学・サイバーセキュリティ・暗号・LLM事前学習研究といった高リスク領域では、分類器（自動判定の仕組み）が依頼を旧モデルへ振り替える強い安全策が入りました。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月22日時点）</h2>
+<p>Anthropic公式発表「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」によれば、Opus 5.6はOpus 5.5から大きく改善し、資料を深く読み、自分の作業を確かめる姿勢が強まったと説明されています。特に視覚と空間把握の改善が挙げられ、シミュレーションや可視化の作成、フロントエンド開発の支援、密なグラフ・文書の読み取り、3Dモデルの生成、ソフトウェアを書くことによる画像・動画の作成が例示されています。Sonnet 5.6は大量処理の日常業務で安定し、日常会話の応答も読みやすくなったとされています。両モデルは先回り型エージェント「Claude Duet」へ順次展開され、指示から3Dモデルを作って調整・書き出しできる新しい成果物形式「Claude 3D Builds」も同時に案内されました。</p>
+<table>
+<tr><th>項目</th><th>公式発表の内容</th><th>読み方</th></tr>
+<tr><td>価格（API）</td><td>Opus 5.6は入力100万<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>あたり4ドル・出力20ドル、Sonnet 5.6は入力2ドル・出力10ドル。いずれも5.5世代と同額</td><td>単価が同じでも、1作業あたりの消費量は変わり得ます。公式もSonnet 5.6は既定設定でClaude Code利用時に約10%高くつくと注記しています</td></tr>
+<tr><td>提供範囲</td><td>全プラットフォームで提供開始。Amazon Web Services、Google Cloud、Microsoft Foundryでも利用可能。アプリでは両モデルとも全有料プラン、無料ユーザーはSonnet 5.6が既定</td><td>「発表＝全員が同じ条件で使える」ではありません。プランと提供経路ごとに確認が必要です</td></tr>
+<tr><td>開発者向け識別子</td><td>Claude Platformでは claude-opus-5-6 と claude-sonnet-5-6。思考（thinking）は常時有効で、無効化するリクエストはエラーになる</td><td>思考を切って使っていた既存の組み込みは、そのまま移行できない場合があります。努力量（effort）の設定で調整する形です</td></tr>
+<tr><td>年末年始の利用上限</td><td>対象の有料プランで2026年12月21日から2027年1月3日16時（太平洋時間）まで利用上限を最大2倍。対象は同年12月21日10時（太平洋時間）より前に作成されたアカウント等</td><td>期限つき・対象限定の施策です。日本時間への換算と対象条件は公式案内で確認してください</td></tr>
+<tr><td>高速モード</td><td>Opus 5.6のFast modeは最大2.5倍速で入力8ドル・出力40ドル（100万トークンあたり）。Google Cloudで先行し、Claude Platform本体は近日対応予定</td><td>速さと単価の交換条件です。提供経路によって使えるかどうかが分かれます</td></tr>
+</table>
+<p class="sources">出典・確認日：Anthropic公式発表「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 を2026年12月22日に確認。性能数値は公式発表・同社の評価表が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：公式評価表は「条件つきの数値」として読む</h2>
+<p>公式の比較表（Anthropic公表値）では、総合指標のAA Intelligence Index v5.1がOpus 5.6で65、Sonnet 5.6で59、エージェント型コーディングのFrontierCode 2.0 MainがOpus 5.6で57.6%、Sonnet 5.6で52.1%、ターミナル操作のTerminal-Bench 4.1が73.0%と67.9%とされています。ただし公式は「特記がない限り各モデルの最高の努力量設定でのスコア」と明記しており、一部は自社実行や安全策を外した条件の評価です。既定設定や自分の課題での結果と同一視せず、方向感をつかむ材料として読むのが安全です。</p>
+<p>同じ週の発表と比べると、<a href="/guide/intellect-4.html" data-recirc="next">INTELLECT-4とは</a>や<a href="/guide/nemotron-cascade-3.html" data-recirc="next">Nemotron-Labs Cascade-3とは</a>が「重みを公開して自社環境で動かす形」だったのに対し、今回は「提供元のサービス・APIとして使う形で、価格据え置きと安全策の強化が柱」です。エージェント一般の任せ方は<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：分類器による振り替えで何が起きるか</h2>
+<p>今回の発表で実務に効くのは、性能よりも安全策の設計です。公式発表によれば、両モデルには生物学、サイバーセキュリティ、暗号（および関連する高度な数学）といった高リスク領域の分類器が入り、該当する依頼の多くは旧モデル（Opus 5.5／Sonnet 5.5など）へ振り替えられ、利用者には通知が出ます。Opus 5.6にはさらに、LLMの事前学習研究（学習データ、トークナイザ、アーキテクチャ、最適化手法、スケーリング）専用の分類器が入り、該当依頼はOpus 5.5へ回されます。一方で、通常のコーディング、従来型の機械学習研究、ファインチューニング、事前学習と無関係なAI安全性研究は対象外と説明されています。</p>
+<ul>
+<li><strong>誤判定（偽陽性）の可能性</strong>：公式自身が「当初は保守的で、正当な作業が妨げられる場合がある」と認め、時間とともに絞り込む方針を示しています。研究・専門業務で使う場合は、振り替え通知の有無を作業記録に残す運用が無難です（<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>）。</li>
+<li><strong>モデルが途中で替わる前提</strong>：振り替えが起きると、会話の途中から応答するモデルが変わります。成果物の再現性や品質確認では「どのモデルが答えたか」を含めて記録してください（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>）。</li>
+<li><strong>権限管理は別途必要</strong>：分類器は高リスク領域の振り分けであり、ファイル操作や外部送信といった実行権限の管理とは別物です。エージェント型の使い方では承認・最小権限・監査ログの設計が引き続き前提になります（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）。</li>
+<li><strong>誤情報への備えは変わらない</strong>：モデルが新しくなっても、もっともらしい誤りが混ざる点は共通です（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。数字・固有名詞・出典は一次情報で確認してください。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>も参照してください。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Claude Opus 5.6とSonnet 5.6は無料で使えますか？</h3>
+<p>公式発表によれば、Sonnet 5.6は無料プランの既定モデルになりました。Opus 5.6はアプリの全有料プランで提供されます。API利用は従量課金で、Opus 5.6が入力100万トークンあたり4ドル・出力20ドル、Sonnet 5.6が入力2ドル・出力10ドルです。プラン内容や上限は変わる可能性があるため、利用前に公式案内で最新情報を確認してください。</p>
+<h3>Q. 依頼が旧モデルへ振り替えられるのはどんな場合ですか？</h3>
+<p>生物学、サイバーセキュリティ、暗号と関連する高度な数学など高リスク領域の依頼が分類器に該当した場合です。Opus 5.6ではLLM事前学習研究も対象で、該当依頼はOpus 5.5へ回され通知が出ます。公式は当初は保守的な判定で誤判定もあり得るとし、徐々に絞り込む方針を示しています。</p>
+<h3>Q. 性能は他モデルより上ですか？</h3>
+<p>公式評価表では総合指標などで高い値が示されていますが、最高の努力量設定や自社実行を含む条件つきの数値です。独立した検証が揃うまでは優劣の断定をせず、自分の課題で試して判断するのが安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ハブ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ハブ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月22日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
