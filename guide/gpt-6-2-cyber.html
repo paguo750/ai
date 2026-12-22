@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.2 Cyberとは｜脆弱性の発見・修正・自己検証を担う特化AIを解説</title>
+<meta name="description" content="GPT-6.2 Cyberとは何かを、2026年12月21日のOpenAI公式発表をもとに解説。脆弱性の発見から修正パッチ・自己検証まで担う設計、ExploitBench Plus 82.7%など公式評価の読み方、Daybreak Redの審査済み組織に限る提供範囲と安全策を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/gpt-6-2-cyber.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="GPT-6.2 Cyberとは｜脆弱性の発見・修正・自己検証を担う特化AIを解説">
+<meta property="og:description" content="GPT-6.2 Cyberとは何かを、2026年12月21日のOpenAI公式発表をもとに解説。脆弱性の発見から修正パッチ・自己検証まで担う設計、ExploitBench Plus 82.7%など公式評価の読み方、Daybreak Redの審査済み組織に限る提供範囲と安全策を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/gpt-6-2-cyber.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-6.2 Cyberは無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表の時点では、GPT-6.2 CyberはDaybreak Redの選ばれた顧客向けで、一般向けの提供や価格は示されていません。Daybreakへの申請自体は公式に案内されていますが、申請が利用を保証するものではありません。検討する場合は公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "GPT-6.2 CyberとGPT-6.3 Astraはどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "GPT-6.3 Astraは広く提供される汎用モデルで、ゼロデイ脆弱性の修正なども担えますが、一部の攻撃的セキュリティ作業には制限が残ります。GPT-6.2 Cyberは、許可された攻撃的テスト（自社システムへの侵入試行など）を支援するために設計された特化モデルで、提供は審査済み組織に限られます。"}}, {"@type": "Question", "name": "性能は他モデルより上ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式評価では高い値が示されていますが、比較は発表元の条件設定によるもので、独立した検証はこれからです。優劣の断定をせず、防御作業の速度が上がる方向感をつかむ材料として読むのが安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ GPT-6.2 Cyberとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>GPT-6.2 Cyberとは｜脆弱性の発見・修正・自己検証を担う審査制セキュリティAIの読み方</h1>
+<p class="lead"><strong>要点：</strong>GPT-6.2 Cyberは、OpenAIが2026年12月21日に発表したサイバーセキュリティ特化モデルです。ソフトウェアの脆弱性（攻撃に使える弱点）を見つけ、修正パッチを書き、その修正を自分で攻撃して確かめるまでを担うと説明されています。一般向けに公開されたモデルではなく、審査済み組織向けのプログラム「Daybreak Red」の選ばれた顧客だけに提供されます。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月23日時点）</h2>
+<p>OpenAI公式発表「Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak」によれば、GPT-6.2 Cyberは同社で最も強い「エクスプロイト（脆弱性を突く攻撃手法）の発見、関連する不具合の修正、修正の堅牢さを自分で試す」モデルと位置づけられています。あわせて、汎用モデル側の提供も広がりました。Daybreak Redの全顧客には、セキュリティ作業での拒否を減らしたGPT-6.3 Astraが渡され、より広い層向けのDaybreak BlueではGPT-6 AstraとGPT-6.1 Solを拒否少なめで試せる招待が拡大されています。価格は公式発表に示されていません。</p>
+<table>
+<tr><th>項目</th><th>公式発表の内容</th><th>読み方</th></tr>
+<tr><td>提供範囲</td><td>Daybreak Redの選ばれた顧客のみ。Amazon Bedrock経由の提供も含む。Daybreak Blueはより広い個人・企業への招待制で、対象はGPT-6 AstraとGPT-6.1 Sol</td><td>「発表＝誰でも使える」ではありません。攻撃にも使える能力のため、提供先の審査そのものが安全策です</td></tr>
+<tr><td>公式評価（ExploitBench Plus）</td><td>既知の脆弱性からChromeのレンダラーで任意コード実行に至った割合が82.7%。同社比較でGemini Titanium 63.5%、Mythos 5.2 36.5%、出力<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>はGeminiモデル比で5分の1未満</td><td>比較条件は発表元の設定です。順位付けではなく、防御側の作業速度が上がる方向感として読むのが安全です</td></tr>
+<tr><td>バイナリ解析</td><td>ソースコードがなくても、コンパイル済みソフトウェアやファームウェアの脆弱性を見つけ、バイナリへ直接パッチを当て、実機や自作エミュレータで検証した事例を公表</td><td>「出荷する現物そのものを点検する」形です。第三者部品や古い機器の保守でも効く一方、検証環境の用意が前提になります</td></tr>
+<tr><td>安全策</td><td>アカウントセキュリティの強化、不正利用の監視、承認済み利用者でも高リスク活動を止める制御を明記。詳細はシステムカードで公開</td><td>能力の公開と統制の公開がセットになっています。利用側も権限管理と記録が前提です（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）</td></tr>
+</table>
+<p class="sources">出典・確認日：OpenAI公式発表「Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak」https://openai.com/index/introducing-gpt-6-2-cyber/ を2026年12月23日に確認。性能数値は公式発表・同社の評価条件が中心で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「守る側の速度」が争点になっている</h2>
+<p>今回の発表の核は、攻撃手法そのものよりも「修正までの速さ」です。公式発表は、防御側が脆弱性報告の洪水に直面している現状を挙げ、攻撃者が実際に使い得る影響の大きい攻撃連鎖を先に見つけて消すことを目的に掲げています。見つける、直す、直し方を自分で破ってみる、という一連の流れを1つのモデルが担う形は、<a href="/guide/gemini-titanium.html" data-recirc="next">Gemini Titaniumとは</a>で整理した「審査済み組織だけのサイバー防御AI」と同じ方向で、提供を絞る設計が各社共通の答えになりつつあります。同じ日に発表された<a href="/guide/gpt-ada.html" data-recirc="next">GPT-Adaとは</a>も選ばれた組織だけの先行公開であり、「最前線の能力はまず審査を通った相手へ」という提供形態が定着しつつあることが分かります。</p>
+<ul>
+<li><strong>一般の組織にとって</strong>：当面の実務は変わりません。使っているソフトウェアの更新を遅らせない、脆弱性情報の確認先を決めておく、といった基本が、AIで速くなった攻撃側への対抗としてより重要になります。</li>
+<li><strong>開発・保守の現場にとって</strong>：ソースコードのない現物（組み込み機器・古いシステム）まで点検対象が広がる点が新しい部分です。ただし、見つけた問題の修正判断と公開調整は人間と組織の責任のままで、<a href="/wordbook/kaisetsu/security-03.html#c-security-062">ペネトレーションテスト</a>と同様に「許可された範囲でのみ試す」原則が前提です。</li>
+<li><strong>数字の読み方</strong>：82.7%のような値は、課題設定と測定条件をそろえた公式評価です。実環境の防御力そのものとは同一視せず、<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>の考え方で条件ごと読んでください。</li>
+</ul>
+</section>
+
+<section>
+<h2>読みどころ2：拒否を減らすことと統制を強めることはセット</h2>
+<p>セキュリティ作業では、正当な防御の依頼と攻撃の依頼が文章の上では似てしまいます。通常のモデルが安全側に倒れて拒否すると、防御側の仕事が進みません。今回の設計は、審査を通った利用者に限って拒否を減らし、その代わりにアカウント保護・監視・高リスク活動の遮断を強める、という交換条件です。これは<a href="/guide/claude-opus-5-6.html" data-recirc="next">Claude Opus 5.6・Sonnet 5.6とは</a>の「高リスク領域は分類器で旧モデルへ振り替える」設計と対になる考え方で、どちらも「誰に・何を・どこまで任せるか」を運用で決める話です。エージェント一般の任せ方は<a href="/guide/agent.html" data-recirc="next">AIエージェントとは</a>、承認と記録の設計は<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>に整理しています。モデルが新しくなっても、もっともらしい誤りが混ざる点は共通です（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。数字・固有名詞・出典は一次情報で確認してください。</p>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. GPT-6.2 Cyberは無料で使えますか？</h3>
+<p>公式発表の時点では、GPT-6.2 CyberはDaybreak Redの選ばれた顧客向けで、一般向けの提供や価格は示されていません。Daybreakへの申請自体は公式に案内されていますが、申請が利用を保証するものではありません。検討する場合は公式案内で最新情報を確認してください。</p>
+<h3>Q. GPT-6.2 CyberとGPT-6.3 Astraはどう違いますか？</h3>
+<p>GPT-6.3 Astraは広く提供される汎用モデルで、ゼロデイ脆弱性の修正なども担えますが、一部の攻撃的セキュリティ作業には制限が残ります。GPT-6.2 Cyberは、許可された攻撃的テスト（自社システムへの侵入試行など）を支援するために設計された特化モデルで、提供は審査済み組織に限られます。</p>
+<h3>Q. 性能は他モデルより上ですか？</h3>
+<p>公式評価では高い値が示されていますが、比較は発表元の条件設定によるもので、独立した検証はこれからです。優劣の断定をせず、防御作業の速度が上がる方向感をつかむ材料として読むのが安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/security-03.html#c-security-062">ペネトレーションテスト</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月23日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
