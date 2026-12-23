@@ -13,6 +13,7 @@
 <meta property="og:title" content="DeepSeek V4.1-Flashとは｜100万トークンの文脈と重み公開を解説">
 <meta property="og:description" content="DeepSeek V4.1-Flashとは何かを、2026年12月14日の発表報道をもとに解説。100万トークンのコンテキストウィンドウと最大384K出力、モデル重みの公開、画面を見て操作するComputer Use対応を、出典と確認日つきで整理しました。">
 <meta property="og:url" content="https://ai.pug-o.jp/guide/deepseek-v4-1-flash.html">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -91,6 +92,12 @@
 <h2>2026年12月21日追記：土台モデルが他社のエージェント開発に使われる例</h2>
 <p>重み公開の広がり方を示す例として、Prime Intellectが2026年12月18日に公開した<a href="/guide/intellect-4.html" data-recirc="next">INTELLECT-4</a>は、DeepSeek-V4-Flashの基盤モデル（ベースモデル）を土台に、データ生成・教師あり微調整・非同期の強化学習・評価までを自社の基盤で行ったと公式に説明されています。つまり「重み公開」は、使う側がそのまま動かすだけでなく、別の組織が後段学習で用途特化のモデルへ仕上げる出発点にもなります。</p>
 <p>この読み分けで注意したいのは、派生モデル側の評価数値を土台モデルそのものの性能と同一視しないことです。INTELLECT-4の公式評価は、専用に共同設計されたエージェント実行環境（ハーネス）の中で測られており、比較対象は別の実行環境で測られています。土台・後段学習・実行環境の3点セットで初めて数値が決まるため、モデル名だけで横並びに比べないのが安全です（2026年12月21日確認）。</p>
+</section>
+
+<section>
+<h2>2026年12月23日追記：「Flash」型の競合が増え、比べ方が変わる</h2>
+<p>2026年12月22日には、Moonshot AIが初のFlashモデル<a href="/guide/kimi-k3-2-flash.html" data-recirc="next">Kimi K3.2 Flash</a>を発表しました。公式発表では、100万トークンの文脈と画像・動画の直接入力を持ち、API価格は入力100万トークンあたり0.30ドル・出力1.20ドルと公表されています。ただしAPI提供と重み公開は「数週間先」とされ、発表時点では同社のアプリ群での提供が先行する形です。DeepSeek V4.1-Flashが発表と同時に重み公開まで進めた形とは、順番が逆になっています。</p>
+<p>この2つを並べると、「Flash」という名前が示すのは最上位の賢さではなく、日常の大量処理を速く安く回す役割だという共通点が見えます。Moonshot自身、難しい課題では上位のK3.1 Proが上だと明記しています。比べるときは単価だけではなく、出力の長さ（長く書くモデルは出力料金がかさみます）、文脈の上限、重み公開の有無とライセンス、入力データの扱いまで含めて確認するのが安全です。公式数値は発表元の測定条件によるため、優劣の断定はしません（2026年12月23日確認）。</p>
 </section>
 
 <section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
