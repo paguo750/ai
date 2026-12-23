@@ -20,7 +20,7 @@
 - [G検定の単語対策](https://ai.pug-o.jp/gkentei/): シラバス範囲の単語カードとドリルへの入口
 - [AIぱぐお育成](https://ai.pug-o.jp/game/): 勉強のコインで段階が上がる息抜き育成
 - [用語個別解説](https://ai.pug-o.jp/terms/): LLM・Transformer・ハルシネーションなどを1用語ずつ深掘り
-- [運営者情報](https://ai.pug-o.jp/about/): サイト概要
+- [サイト情報](https://ai.pug-o.jp/about/): サイト概要
 - [LLMとは｜大規模言語モデルの仕組みと使いどころ](https://ai.pug-o.jp/terms/llm.html): LLM（大規模言語モデル）とは何かを、次単語予測という基本原理から解説。得意な仕事、ハルシネーションなどの注意点、生成AIやチャットボットとの違いまで整理します。
 - [Transformerとは｜LLMを支えるアテンションの仕組み](https://ai.pug-o.jp/terms/transformer.html): Transformerは現在のLLMや画像認識の基盤となるモデル構造です。自己アテンションの考え方、RNNとの違い、仕事で知っておくべき意味をやさしく解説します。
 - [ハルシネーションとは｜生成AIがもっともらしく間違える現象](https://ai.pug-o.jp/terms/hallucination.html): ハルシネーション（幻覚）は生成AIが事実でない内容を自信ありげに出力する現象です。起こる理由、業務での対策、単なる誤りとの違いを整理します。
