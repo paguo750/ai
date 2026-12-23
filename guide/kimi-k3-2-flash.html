@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi K3.2 Flashとは｜100万トークン・画像と動画入力の高速モデルを解説</title>
+<meta name="description" content="Kimi K3.2 Flashとは何かを、2026年12月22日のMoonshot AI公式発表をもとに解説。初のFlashモデルとして速さと費用を優先する位置づけ、100万トークンと画像・動画の直接入力、公表API価格（入力0.30ドル／出力1.20ドル）、APIと重み公開は数週間先という提供範囲を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/kimi-k3-2-flash.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Kimi K3.2 Flashとは｜100万トークン・画像と動画入力の高速モデルを解説">
+<meta property="og:description" content="Kimi K3.2 Flashとは何かを、2026年12月22日のMoonshot AI公式発表をもとに解説。初のFlashモデルとして速さと費用を優先する位置づけ、100万トークンと画像・動画の直接入力、公表API価格（入力0.30ドル／出力1.20ドル）、APIと重み公開は数週間先という提供範囲を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/kimi-k3-2-flash.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Kimi K3.2 Flashとは｜100万トークン・画像と動画入力の高速モデルを解説","datePublished":"2026-12-23","dateModified":"2026-12-23","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/kimi-k3-2-flash.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kimi K3.2 Flashは無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、Kimi Work、Kimi Code、Kimi.com、Kimiアプリで順次提供が始まったとされていますが、無料で使える範囲や利用上限はプランにより異なります。API価格は入力100万トークンあたり0.30ドル・出力1.20ドルと公表されていますが、API提供自体は数週間先とされています。利用を検討する場合は公式案内で最新情報を確認してください。"}}, {"@type": "Question", "name": "Kimi K3.2 FlashとK3.1 Proはどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "K3.2 Flashは速さと費用を優先した小型の日常向けモデルで、K3.1 Proは難しい課題向けの上位モデルです。Moonshot自身、 難しい課題ではK3.1 Proが上だと明記しており、上位モデルが計画と確認を担いFlashが並行作業を担う組み合わせも提案されています。"}}, {"@type": "Question", "name": "性能は他モデルより上ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では各ベンチマークの結果が公表されていますが、測定条件は発表元の設定によるもので、API提供前のため独立した検証はこれからです。優劣の断定をせず、高速・低コスト側の選択肢が増えたという方向感で読むのが安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Kimi K3.2 Flashとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Kimi K3.2 Flashとは｜100万トークン・画像と動画入力の高速モデルを解説</h1>
+<p class="lead"><strong>要点：</strong>Kimi K3.2 Flashは、Moonshot AIが2026年12月22日に発表した、同社初の「Flash」モデルです。日常の仕事向けに速さと費用の安さを優先した小型モデルで、100万<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>の<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>と、画像・動画を直接入力できる点が公式発表の柱です。発表時点ではKimiのアプリ群での提供が先行し、API提供とモデル重みの公開は「数週間先」とされています。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が発表されたのか（2026年12月23日時点）</h2>
+<p>Moonshot AI公式発表「Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work」によれば、K3.2 Flashは「Kimi K3の公開以降、日常使い向けのもっと速く手頃なモデルを求める声に応えた」初の小型モデルです。コーディング・推論・エージェント作業で強い性能を示すと説明される一方、難しい課題では上位モデルのK3.1 Proが上であり、最前線モデルとの差も残ると同社自身が明記しています。つまり上位モデルの置き換えではなく、役割分担のための追加です。</p>
+<table>
+<tr><th>項目</th><th>公式発表の内容</th><th>読み方</th></tr>
+<tr><td>提供範囲</td><td>Kimi Work、Kimi Code、Kimi.com、Kimiアプリで同日から順次提供（全利用者へ行き渡るまで最大12時間）。APIと重み公開は数週間先</td><td>「発表＝APIで使える」ではありません。開発用途の判断はAPI開始と条件公表を待つのが安全です</td></tr>
+<tr><td>文脈と入力</td><td>100万トークンの文脈、画像と動画の直接入力に対応</td><td>長い文書や動画を分割せず渡せる規模です。ただし長く入れるほど費用と見落としも増えます（<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>の読み方も参照）</td></tr>
+<tr><td>公表API価格</td><td>入力100万トークンあたり0.30ドル、出力1.20ドル、キャッシュ済み入力0.006ドル</td><td>API開始前の公表値です。実際の請求条件は開始時点の料金ページで再確認してください。出力が長くなりやすいモデルでは、単価だけでなく出力の長さも費用を左右します</td></tr>
+<tr><td>公式評価</td><td>コーディング・エージェント・知識・推論の各ベンチマーク結果を公表。測定は推論努力量を最大にした条件で、コーディングは特定の実行環境（ハーネス）で測定</td><td>比較は発表元の条件設定によるものです。順位付けではなく方向感として読み、<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>の考え方で条件ごと確認してください</td></tr>
+<tr><td>既知の限界</td><td>説明が長くなりがち、最大の推論設定では考えすぎる、作業範囲外のファイルへ踏み込む場合がある、と同社が明記</td><td>限界を先に公表する形です。長さや形式の指定、作業範囲の明示、承認と記録の設計で補う前提で読んでください（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）</td></tr>
+</table>
+<p class="sources">出典・確認日：Moonshot AI公式発表「Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work」https://www.kimi.com/en/blog/kimi-k3-2-flash を2026年12月23日に確認。性能数値と価格は公式発表の公表値で、API提供前のため独立した検証はこれからです。本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「Flash」は賢さの順位ではなく役割の名前</h2>
+<p>今回の発表で押さえたいのは、モデル名の「Flash」が示す意味です。同じ週に発表された<a href="/guide/gemini-helium.html" data-recirc="next">Gemini Heliumとは</a>や、先行する<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>でも、高速・効率重視のモデルは「大量処理と並列作業を受け持つ側」として位置づけられています。K3.2 Flashの公式発表でも、文書処理・情報抽出・分類のような大量の定型作業、応答の速さが要る用途、そして上位モデルが計画と確認を担い、Flashが探索・実装・テストを並行して進める「子エージェント」としての使い方が挙げられています。</p>
+<ul>
+<li><strong>日常の利用者にとって</strong>：アプリ側で選べるモデルが増える形です。速さと費用を優先する場面と、難しい課題で上位モデルを使う場面を分けるのが公式の想定です。</li>
+<li><strong>開発者にとって</strong>：判断材料はAPI開始後に出そろいます。単価、同時接続の上限、入力データの扱い、重み公開時のライセンスを確認してからが本番です（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>）。</li>
+<li><strong>日本語の品質</strong>：公式発表に日本語性能の数値は示されていません。日本語の業務で使う場合は、自分の課題で小さく試してから判断するのが安全です。</li>
+</ul>
+</section>
+
+<section>
+<h2>読みどころ2：提供の順番が各社で逆転し始めている</h2>
+<p>今週の発表を並べると、提供形態の違いが際立ちます。<a href="/guide/gpt-ada.html" data-recirc="next">GPT-Adaとは</a>と<a href="/guide/gpt-6-2-cyber.html" data-recirc="next">GPT-6.2 Cyberとは</a>は選ばれた組織だけの限定提供、<a href="/guide/claude-opus-5-6.html" data-recirc="next">Claude Opus 5.6・Sonnet 5.6とは</a>は価格据え置きで広く提供する形、K3.2 Flashはアプリ先行でAPIと重み公開が後追いの形です。「発表された」という一言の中身は毎回違うため、誰が・いつから・どの条件で使えるのかを分けて読む習慣が、速報に振り回されないための基本になります。モデルが新しくなっても、もっともらしい誤りが混ざる点は共通です（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。数字・固有名詞・出典は一次情報で確認してください。</p>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Kimi K3.2 Flashは無料で使えますか？</h3>
+<p>公式発表では、Kimi Work、Kimi Code、Kimi.com、Kimiアプリで順次提供が始まったとされていますが、無料で使える範囲や利用上限はプランにより異なります。API価格は入力100万トークンあたり0.30ドル・出力1.20ドルと公表されていますが、API提供自体は数週間先とされています。利用を検討する場合は公式案内で最新情報を確認してください。</p>
+<h3>Q. Kimi K3.2 FlashとK3.1 Proはどう違いますか？</h3>
+<p>K3.2 Flashは速さと費用を優先した小型の日常向けモデルで、K3.1 Proは難しい課題向けの上位モデルです。Moonshot自身、 難しい課題ではK3.1 Proが上だと明記しており、上位モデルが計画と確認を担いFlashが並行作業を担う組み合わせも提案されています。</p>
+<h3>Q. 性能は他モデルより上ですか？</h3>
+<p>公式発表では各ベンチマークの結果が公表されていますが、測定条件は発表元の設定によるもので、API提供前のため独立した検証はこれからです。優劣の断定をせず、高速・低コスト側の選択肢が増えたという方向感で読むのが安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-028">AIエージェント（生成AI）</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月23日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
