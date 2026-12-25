@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>LLM-jp-Liveとは｜同時双方向の日本語音声対話モデルとApache 2.0公開を解説</title>
+<meta name="description" content="LLM-jp-Liveとは何かを、2026年12月25日の国立情報学研究所の公式発表をもとに解説。LLM-jp-4 8B Instructを起点とした同時双方向の日本語音声対話、約5万時間の合成対話データ、Apache 2.0での一般公開と公式評価の読み方を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/llm-jp-live.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="LLM-jp-Liveとは｜同時双方向の日本語音声対話モデルとApache 2.0公開を解説">
+<meta property="og:description" content="LLM-jp-Liveとは何かを、2026年12月25日の国立情報学研究所の公式発表をもとに解説。LLM-jp-4 8B Instructを起点とした同時双方向の日本語音声対話、約5万時間の合成対話データ、Apache 2.0での一般公開と公式評価の読み方を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/llm-jp-live.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"LLM-jp-Liveとは｜同時双方向の日本語音声対話モデルとApache 2.0公開を解説","datePublished":"2026-12-25","dateModified":"2026-12-25","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/llm-jp-live.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"LLM-jp-Liveとは","item":"https://ai.pug-o.jp/guide/llm-jp-live.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LLM-jp-Liveは誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "モデル自体は2026年12月25日にApache 2.0ライセンスで一般公開され、デモ音声も公開されています。ただし完成したアプリとして配布される形ではないため、実際に使うには自らの環境への組み込みが必要です。利用条件は公開先の原文で確認してください。"}}, {"@type": "Question", "name": "同時双方向音声対話とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "相手の音声を聞きながら応答を生成する方式です。「話し終わってから答える」順番待ち型と違い、相づちや割り込み、沈黙への対応など、会話の間合いまで扱えるのが特徴です。"}}, {"@type": "Question", "name": "商用利用はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、商用利用可能なApache 2.0ライセンスでの公開とされています。実際に組み込む際は、ライセンス原文とモデルの付随条件、音声データの扱いを確認してください。"}}, {"@type": "Question", "name": "性能は他モデルより上ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式発表では、人間による主観評価や日本語ベンチマークで既存モデルを上回る結果が示されていますが、これは発表元の評価であり、独立した検証はこれからです。優劣の断定をせず、日本語の間合いを扱う公開モデルが基盤として出てきた、という方向感で読むのが安全です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ LLM-jp-Liveとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル・一般公開速報</p>
+<h1>LLM-jp-Liveとは｜同時双方向の日本語音声対話モデルとApache 2.0公開を解説</h1>
+<p class="lead"><strong>要点：</strong>LLM-jp-Liveは、国立情報学研究所（NII）の大規模言語モデル研究開発センターが2026年12月25日に一般公開した、同時双方向の日本語音声対話モデルです。日本語に強いLLM-jp-4 8B Instructを起点とし、相手の音声を聞きながら応答を生成して、相づちや割り込みなど会話の間合いを扱えます。ライセンスは商用利用可能なApache 2.0で、モデルとデモ音声が公開されています。本ページは特定サービスの推奨ではなく、公式発表の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が公開されたのか（2026年12月25日時点）</h2>
+<p>公式発表によれば、LLM-jp-LiveはLLM勉強会（LLM-jp）の対話WGの成果で、従来の音声対話モデルにあった「自然に話せても、知識に基づく応答や複雑な内容の理解が弱い」という課題への回答として位置づけられています。学習には大規模日本語音声データ、実対話データ、約5万時間の合成音声対話データが使われ、音声理解、複数ターンの対話、音声生成、同時双方向音声対話の順に段階的に学習したと説明されています。</p>
+<table>
+<tr><th>項目</th><th>公式発表の内容</th><th>読み方</th></tr>
+<tr><td>公開</td><td>2026年12月25日に一般公開。モデルはHugging Face、デモ音声も公開</td><td>完成したアプリの提供ではなく、組み込んで使うためのモデルの公開です</td></tr>
+<tr><td>基盤</td><td>LLM-jp-4 8B Instructを起点に、音声エンコーダと音声生成モジュールを組み合わせ、元の重みを固定してLoRA等の追加部分を学習</td><td>日本語の言語処理能力を土台に残す設計です（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>）</td></tr>
+<tr><td>会話の間合い</td><td>音声活動予測（VAP）を活用した学習データ構築と強化学習で、割り込みや沈黙への対応を改善</td><td>「何を答えるか」だけでなく「いつ話すか」が音声対話の品質を決めます</td></tr>
+<tr><td>ライセンス</td><td>Apache 2.0（商用利用可能）</td><td>年末の重み公開で多かった独自ライセンスとは条件が異なります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>）。利用時は原文と付随条件の確認が必要です</td></tr>
+<tr><td>評価</td><td>人間による主観評価で既存の日本語同時双方向モデルより好まれる傾向。日本語ベンチマークを音声入力形式で実施し、知識・文章理解の課題で既存モデルを上回ったと公表</td><td>評価は発表元の実施によるものです。実環境での検証と合わせて読んでください</td></tr>
+</table>
+<p class="sources">出典・確認日：国立情報学研究所ニュースリリース「同時双方向音声対話モデル『LLM-jp-Live』の公開」（2026年12月25日）https://www.nii.ac.jp/news/release/2026/1225-2.html を2026年12月25日に確認。性能に関する記述は公式発表の内容で、独立した検証はこれからのため、本ページでは優劣の断定はしません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「順番待ちしない会話」を日本語で、しかも開いて出す意味</h2>
+<p>音声AIの会話は長く「話し終わってから答える」順番待ち型が中心でした。相手の発話を聞きながら応答を準備し、相づちや割り込みまで扱う同時双方向型は、接客・相談対応のように相手の反応に合わせる場面で効いてきます。同じ方向の発表は今月も続いており、Googleの<a href="/guide/gemini-live-duplex-1.html" data-recirc="next">Gemini Live Duplex 1とは</a>、OpenAIの<a href="/guide/gpt-live-1-2.html" data-recirc="next">GPT-Live-1.2とは</a>はいずれも聞く・話すを同時に行う設計です。</p>
+<p>LLM-jp-Liveの違いは提供形態にあります。上記の2つは完成したサービスの中で使う形ですが、こちらはモデル自体がApache 2.0で公開され、大学・研究機関・企業が自らの環境に組み込んで研究開発やサービス構築に使える形です。公式発表でも、音声対話AIの透明性・再現性の向上と、日本語音声対話の社会実装に向けた基盤整備が目的として挙げられています。音声・画像などを直接扱う流れの基礎は<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：評価の読み方と、使う側が確認すること</h2>
+<p>公式発表では、8B規模でありながら、より大きな多言語モデルのプレビュー版と人間の対話総合評価で有意差が認められなかったことも示されています。ただし、これは発表元が用意した比較条件での結果であり、騒音のある店内、方言、長時間の会話、専門用語の多い相談といった実環境の条件では結果が変わり得ます。今後の展開として、学習データの拡充や方言を含む対話データの活用も挙げられているため、現時点は「日本語の間合いを扱う公開モデルが出た」こと自体を材料として読むのが安全です。</p>
+<ul>
+<li><strong>組み込む側</strong>：ライセンス原文の確認に加え、推論に必要な計算環境、応答の遅延、音声データの保存・学習利用の扱いを先に決めてください。個人情報を含む音声を扱う場合は特に慎重な設計が要ります。</li>
+<li><strong>サービスとして使う側</strong>：このモデルを組み込んだサービスが出てきた場合は、モデル名よりも、運営主体・利用規約・音声データの扱いを確認してください。</li>
+<li><strong>一般の利用者にとって</strong>：今すぐ触れる新機能というより、問い合わせ対応・学習支援・キャラクタ対話などに取り込まれる形で届く想定です。もっともらしい誤りが混ざる点は音声でも共通です（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。金額・日時・手続きの案内は文字情報で裏を取る習慣が有効です。</li>
+</ul>
+<p>国産モデルの提供条件の読み方は<a href="/guide/noetra-llm.html" data-recirc="next">Noetra LLMとは</a>、重み公開の規模とライセンスの見方は<a href="/guide/glm-5-4.html" data-recirc="next">GLM-5.4とは</a>と<a href="/guide/hy4-1-flash.html" data-recirc="next">Hy4.1 flashとは</a>に整理しています。</p>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. LLM-jp-Liveは誰でも使えますか？</h3>
+<p>モデル自体は2026年12月25日にApache 2.0ライセンスで一般公開され、デモ音声も公開されています。ただし完成したアプリとして配布される形ではないため、実際に使うには自らの環境への組み込みが必要です。利用条件は公開先の原文で確認してください。</p>
+<h3>Q. 同時双方向音声対話とは何ですか？</h3>
+<p>相手の音声を聞きながら応答を生成する方式です。「話し終わってから答える」順番待ち型と違い、相づちや割り込み、沈黙への対応など、会話の間合いまで扱えるのが特徴です。</p>
+<h3>Q. 商用利用はできますか？</h3>
+<p>公式発表では、商用利用可能なApache 2.0ライセンスでの公開とされています。実際に組み込む際は、ライセンス原文とモデルの付随条件、音声データの扱いを確認してください。</p>
+<h3>Q. 性能は他モデルより上ですか？</h3>
+<p>公式発表では、人間による主観評価や日本語ベンチマークで既存モデルを上回る結果が示されていますが、これは発表元の評価であり、独立した検証はこれからです。優劣の断定をせず、日本語の間合いを扱う公開モデルが基盤として出てきた、という方向感で読むのが安全です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-023">音声認識</a>／<a href="/wordbook/kaisetsu/ai-kiso-01.html#c-ai-kiso-024">音声合成</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月25日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
