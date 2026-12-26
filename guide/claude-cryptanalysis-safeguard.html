@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Claudeの暗号解析セーフガードとは｜数学研究の振り替えを解説</title>
+<meta name="description" content="Claudeの暗号解析セーフガードとは何かを、2026年12月21日のAnthropic公式発表と12月24日の報道をもとに解説。暗号・数論・計算複雑性理論・量子アルゴリズム研究の大半が旧モデルへ振り替えられる仕組み、通常の数学との線引き、研究利用で記録すべき点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/claude-cryptanalysis-safeguard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Claudeの暗号解析セーフガードとは｜数学研究の振り替えを解説">
+<meta property="og:description" content="Claudeの暗号解析セーフガードとは何かを、2026年12月21日のAnthropic公式発表と12月24日の報道をもとに解説。暗号・数論・計算複雑性理論・量子アルゴリズム研究の大半が旧モデルへ振り替えられる仕組み、通常の数学との線引き、研究利用で記録すべき点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/claude-cryptanalysis-safeguard.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Claudeの暗号解析セーフガードとは｜数学研究が旧モデルへ振り替えられる仕組みを解説","datePublished":"2026-12-26","dateModified":"2026-12-26","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/claude-cryptanalysis-safeguard.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"Claudeの暗号解析セーフガードとは","item":"https://ai.pug-o.jp/guide/claude-cryptanalysis-safeguard.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claudeの暗号解析セーフガードとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月21日発表のClaude Opus 5.6・Sonnet 5.6に入った安全策で、暗号・数論・計算複雑性理論・量子アルゴリズムなどの研究依頼を分類器で判定し、旧モデルへ振り替える仕組みです。"}}, {"@type": "Question", "name": "普通の数学の質問も振り替えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式説明では、数学の授業課題・応用数学・日常的な暗号エンジニアリングは通常どおり使えるはずだとされています。ただし判定は保守的で、暗号と関係が薄い研究が対象に入る場合もあると認められています。"}}, {"@type": "Question", "name": "振り替えを解除してもらう方法はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "本ページ確認時点では、数学研究向けに安全策を外す申請プログラムは示されていません。旧モデルで続けるか、誤判定としてフィードバックを送るかが当面の選択肢です。最新情報は公式案内で確認してください。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Claudeの暗号解析セーフガードとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 安全策速報</p>
+<h1>Claudeの暗号解析セーフガードとは｜数学研究が旧モデルへ振り替えられる仕組みを解説</h1>
+<p class="lead"><strong>要点：</strong>Claudeの暗号解析セーフガードは、Anthropicが2026年12月21日に発表したClaude Opus 5.6とClaude Sonnet 5.6に入れた安全策です。暗号・数論・計算複雑性理論・量子アルゴリズムに関する研究の大半と、代数幾何学・組合せ論など隣接分野の一部研究は、分類器（自動判定の仕組み）に該当すると旧モデル（Opus 5.5／Sonnet 5.5）へ振り替えられます。発表後、数学の研究に使いにくいという指摘が2026年12月24日に報じられました。本ページは特定サービスの推奨ではなく、公式発表と報道の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>何が起きているのか（2026年12月26日時点）</h2>
+<p>Anthropic公式発表「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」によれば、両モデルには生物学・サイバーセキュリティ・LLM事前学習研究・暗号といった高リスク領域の強い安全策が入り、該当する依頼の多くは旧モデルへ振り替えられます。暗号については、インターネット上のデータを守る暗号を弱めたり破ったりする助けになり得る数学があるため、現時点では「暗号の弱点発見を加速しかねない使い方を止める」判断だと説明されています。Anthropicは安全策が保守的で、一部の正当な作業を妨げる可能性があることも認め、厳しすぎるところから始めて誤判定を減らしながら範囲を狭めていく方針を示しています。</p>
+<table>
+<tr><th>項目</th><th>公式発表・報道の内容</th><th>読み方</th></tr>
+<tr><td>振り替えの対象</td><td>暗号・数論・計算複雑性理論・量子アルゴリズムの研究の大半。代数幾何学・組合せ論など隣接分野の一部研究も対象</td><td>「暗号を破る依頼」だけではなく、暗号と関係が薄く見える純粋数学の研究まで広く入る設計です</td></tr>
+<tr><td>振り替え先</td><td>Opus 5.6の該当依頼はOpus 5.5へ、Sonnet 5.6の該当依頼はSonnet 5.5へ。利用者には通知が出る</td><td>拒否で終わるのではなく、旧モデルが答える形です。会話の途中から答えるモデルが替わる前提で記録してください</td></tr>
+<tr><td>通常どおり使えるはずの範囲</td><td>数学の授業課題、応用数学、日常的な暗号エンジニアリングは普段どおり使えるはずだと説明されている</td><td>学習・業務の通常利用と、最前線の研究利用で線が引かれています。境界は判定次第で動きます</td></tr>
+<tr><td>研究者側の指摘</td><td>2026年12月24日の報道では、新モデルに暗号解析セーフガードが入ったことで数学者が研究に使えない場面があると指摘された</td><td>安全策の副作用が、発表直後から具体的な論点になっています。頻度の公式な実測値は本ページ確認時点では示されていません</td></tr>
+<tr><td>今後の方針</td><td>誤判定を減らし、暗号の発見を開示する枠組みが整えば分類器の範囲を狭める見込みだと説明されている。時期は示されていない</td><td>「いつ緩むか」は未定です。研究計画は現行の振り替えを前提に組むのが安全です</td></tr>
+</table>
+<p class="sources">出典・確認日：Anthropic公式発表「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 と、2026年12月24日に報じられた数学者側の指摘を、2026年12月26日に確認。判定の頻度や個別事例の割合は公式実測が示されていないため、本ページでは断定しません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：なぜ「数学そのもの」が対象になるのか</h2>
+<p>暗号の安全性は、数論や代数幾何学といった数学の問題が「解けないこと」に支えられています。どの数学の成果が将来の暗号解読につながるかは事前に予測しにくいため、Anthropicは暗号解読の依頼だけを止めるのではなく、関連し得る数学研究の広い範囲を旧モデルへ回す設計を選びました。社内でも最新モデルの同様の利用に厳しい制限を置き、防御目的の小さな専門チームだけが例外だと説明されています。</p>
+<p>この設計は、<a href="/guide/gpt-6-2-cyber.html" data-recirc="next">GPT-6.2 Cyberとは</a>や<a href="/guide/gemini-titanium.html" data-recirc="next">Gemini Titaniumとは</a>の「審査済み組織だけに提供先を絞る」形とも、<a href="/guide/claude-opus-5-6.html" data-recirc="next">Claude Opus 5.6・Sonnet 5.6とは</a>で整理した「広く提供し、高リスク領域は分類器で振り替える」形とも地続きです。能力が上がるほど、提供の形と安全策の設計そのものがニュースになる、という年末の流れの一例です（<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>）。</p>
+</section>
+
+<section>
+<h2>読みどころ2：使う側が確認・記録すること</h2>
+<ul>
+<li><strong>研究利用</strong>：振り替え通知が出たら、どのモデルがどの結果を出したかを作業記録に残してください。論文や報告書でモデル名を書く場合、会話の途中でモデルが替わっている可能性があります（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>）。</li>
+<li><strong>学習・業務利用</strong>：授業課題や応用数学、日常的な暗号エンジニアリングは通常どおり使えるはずだと説明されています。ただし判定は入力だけでなく、添付ファイルや検索結果などモデルが読む内容全体に及ぶ場合があるため、誤判定が起きたら通知と文脈を控えておくと切り分けがしやすくなります。</li>
+<li><strong>解除の窓口</strong>：本ページ確認時点では、数学研究向けにこの安全策を外す申請プログラムは示されていません。旧モデルで続けるか、誤判定としてフィードバックを送るかが当面の選択肢です。モデルを替えても利用ポリシー自体は変わらない点にも注意してください。</li>
+<li><strong>誤情報への備えは共通</strong>：旧モデルへ振り替えられても、新モデルでも、もっともらしい誤りが混ざる点は変わりません（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）。証明や計算は一次情報と検算で確かめてください。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>、権限管理は<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>に整理しています。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Claudeの暗号解析セーフガードとは何ですか？</h3>
+<p>2026年12月21日発表のClaude Opus 5.6・Sonnet 5.6に入った安全策で、暗号・数論・計算複雑性理論・量子アルゴリズムなどの研究依頼を分類器で判定し、旧モデルへ振り替える仕組みです。</p>
+<h3>Q. 普通の数学の質問も振り替えられますか？</h3>
+<p>公式説明では、数学の授業課題・応用数学・日常的な暗号エンジニアリングは通常どおり使えるはずだとされています。ただし判定は保守的で、暗号と関係が薄い研究が対象に入る場合もあると認められています。</p>
+<h3>Q. 振り替えを解除してもらう方法はありますか？</h3>
+<p>本ページ確認時点では、数学研究向けに安全策を外す申請プログラムは示されていません。旧モデルで続けるか、誤判定としてフィードバックを送るかが当面の選択肢です。最新情報は公式案内で確認してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>／<a href="/wordbook/kaisetsu/genai-02.html#c-genai-050">ガードレール</a>／<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月26日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
