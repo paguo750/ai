@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Ling-3.3-flashとは｜MIT公開の560BマルチモーダルMoEを解説</title>
+<meta name="description" content="Ling-3.3-flashとは何かを、2026年12月25日のAnt Group（inclusionAI）公式発表とモデルカードをもとに解説。総560B・活性25B、テキスト・画像・動画入力と100万トークン、MITライセンス、約567GBの重みと必要GPU、第三者評価41点の読み方を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/ling-3-3-flash.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Ling-3.3-flashとは｜MIT公開の560BマルチモーダルMoEを解説">
+<meta property="og:description" content="Ling-3.3-flashとは何かを、2026年12月25日のAnt Group（inclusionAI）公式発表とモデルカードをもとに解説。総560B・活性25B、テキスト・画像・動画入力と100万トークン、MITライセンス、約567GBの重みと必要GPU、第三者評価41点の読み方を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/ling-3-3-flash.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Ling-3.3-flashとは｜MITライセンスで公開された560BマルチモーダルMoEモデルを解説","datePublished":"2026-12-27","dateModified":"2026-12-27","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/ling-3-3-flash.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"Ling-3.3-flashとは","item":"https://ai.pug-o.jp/guide/ling-3-3-flash.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ling-3.3-flashとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Ant GroupのinclusionAIが2026年12月25日に発表した、総約560B・活性約25BのマルチモーダルMoEモデルです。テキスト・画像・動画入力と最大100万トークンに対応し、重みはMITライセンスで公開されました。"}}, {"@type": "Question", "name": "商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "重みはMITライセンスで公開されており、売上上限などの追加条件はないと報じられています。著作権表示の保持などMITライセンス自体の条件は守る必要があるため、利用前にモデルカードのライセンス表記を確認してください。"}}, {"@type": "Question", "name": "自分のパソコンで動かせますか？", "acceptedAnswer": {"@type": "Answer", "text": "重みが約567GBあり、公式の提供レシピはH200／B200×8基やGB300×4基級の構成が前提と報じられています。一般的なパソコンでそのまま動かす規模ではなく、API提供や量子化版の有無を確認するのが現実的です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Ling-3.3-flashとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル速報</p>
+<h1>Ling-3.3-flashとは｜MITライセンスで公開された560BマルチモーダルMoEモデルを解説</h1>
+<p class="lead"><strong>要点：</strong>Ling-3.3-flashは、Ant GroupのAI研究チームinclusionAIが2026年12月25日に発表したオープンウェイトモデルです（重みの公開は12月24日から）。総パラメータ約560B（5,600億）・1トークンあたりの活性約25BのMoE（専門家混合）構成で、テキスト・画像・動画の入力と最大100万トークンのコンテキストに対応し、重みは商用利用しやすいMITライセンスで公開されました。ただし重みは約567GBあり、自前で動かすにはデータセンター級のGPU構成が前提です。本ページは特定サービスの推奨ではなく、公式モデルカード・公式発表と第三者評価の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>Ling-3.3-flashの要点（2026年12月27日時点）</h2>
+<table>
+<tr><th>項目</th><th>公式発表・モデルカードの内容</th><th>読み方</th></tr>
+<tr><td>規模と構成</td><td>総約560B・活性約25BのMoE。72層のうち63層が線形注意（KDA）、9層が圧縮疎注意（CSA）という混合構成で、専門家512基から8基＋共有1基を使うと説明されている</td><td>「活性25B」でも重み全体は560B分を保持するため、必要メモリは活性の小ささからは想像できない大きさになります</td></tr>
+<tr><td>入力と長さ</td><td>テキスト・画像・動画を直接入力できるネイティブマルチモーダルで、コンテキストは最大100万トークン</td><td>長文や動画をまとめて渡せる一方、100万トークンを実際に使うほど推論コストと待ち時間は増えます（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>）</td></tr>
+<tr><td>ライセンス</td><td>MITライセンスで重みを公開。売上上限などの追加条件はないと報じられている</td><td>独自ライセンスで商用条件が分かれる年末の他モデルと違い、条件面の読み解きは単純です。著作権表示の保持などMITの条件自体は確認してください</td></tr>
+<tr><td>評価値</td><td>第三者評価Artificial AnalysisのIntelligence Index（v5.1.1）で41点、前世代Ling-3.2-flashの30点から上昇し、150B超のオープンウェイトモデル19種の中で2位とされる</td><td>規模を変えずに評価が伸びた点が発表の核です。ただし評価条件や課題の改変有無で数値は動くため、単一の点数で優劣を断定しないでください</td></tr>
+<tr><td>重みと必要環境</td><td>FP8形式で約567GB。公式の提供レシピはH200／B200×8基、またはGB300×4基級の構成が前提と報じられている</td><td>「無料で公開」と「無料で動かせる」は別です。個人のパソコンで動かす規模ではなく、API提供の有無が実用上の分かれ目になります</td></tr>
+<tr><td>API価格</td><td>公式発表では入力2.2元／100万トークン、出力8.8元／100万トークン等が示されたと報じられる一方、一般公開APIの提供開始は本ページ確認時点で独立に確認できていない</td><td>価格表の数字と「今すぐ契約して使えるか」は分けて確認してください。未確認の提供状況を前提に業務計画を組まないのが安全です</td></tr>
+</table>
+<p class="sources">出典・確認日：inclusionAI公式モデルカード（Hugging Face掲載）、Ant Group公式発表（Business Wire経由、2026年12月25日）、Artificial Analysisの評価掲載を、2026年12月27日に確認。評価値・価格・必要構成は公表値であり、条件により変わります。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「同じ規模で賢く」――Flashの意味と出力の多さ</h2>
+<p>Ling-3.3-flashは前世代Ling-3.2-flashと同じ総560B・活性25Bの規模のまま、事後学習と推論エンジン側の最適化で評価と速度を伸ばしたと説明されています。推測デコーディング用の小型ドラフトモデル（Ling-3.3-flash-dspark）も同時に公開され、長文脈でのコード生成スループットが前世代比で最大2.75倍になったという公式の測定値が示されています。測定条件（GPU構成・入力長）つきの公表値なので、自分の環境で同じ倍率が出るとは限りません（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-059">推論最適化</a>）。</p>
+<p>一方で、Artificial Analysisの計測では課題あたりの出力トークンが約19.5万と、同規模モデルの中央値（約13.4万）より多いとされています。考えてから答える分だけ出力が長くなり、速度やAPI料金の実感は「1トークンあたりの単価」だけでは決まりません。年末に相次いだ<a href="/guide/glm-5-4.html" data-recirc="next">GLM-5.4とは</a>（約754B・独自ライセンス）や<a href="/guide/hy4-1-flash.html" data-recirc="next">Hy4.1 flashとは</a>（総220B・独自ライセンス）と比べると、Ling-3.3-flashの特徴は「MITで条件が単純な代わりに、重みと必要GPUは大きい」という組み合わせです（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>、<a href="/wordbook/kaisetsu/genai-03.html#c-genai-065">マルチモーダルLLM</a>）。</p>
+</section>
+
+<section>
+<h2>読みどころ2：使う側が確認すること</h2>
+<ul>
+<li><strong>自前運用を考える場合</strong>：約567GBの重みとGPU構成、対応する推論エンジンのバージョン（安定版で動くか、開発版が必要か）を先に確認してください。量子化版が出れば必要メモリは下がりますが、精度とのバランスは別途検証が要ります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a>）。</li>
+<li><strong>API利用を考える場合</strong>：公表価格と実際の提供開始・契約条件・データの扱い（学習利用の有無、保存期間）を、提供元の案内で確認してから業務データを通してください。</li>
+<li><strong>評価値の読み方</strong>：ベンチマークの点数は課題と条件で動きます。自社の代表タスクで小さく試し、出力の長さ・待ち時間・誤りの傾向まで含めて比べるのが確実です（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-077">出力の検証</a>）。業務への入れ方の基本は<a href="/guide/work.html" data-recirc="next">生成AIの仕事活用ガイド</a>、権限管理は<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>に整理しています。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Ling-3.3-flashとは何ですか？</h3>
+<p>Ant GroupのinclusionAIが2026年12月25日に発表した、総約560B・活性約25BのマルチモーダルMoEモデルです。テキスト・画像・動画入力と最大100万トークンに対応し、重みはMITライセンスで公開されました。</p>
+<h3>Q. 商用利用できますか？</h3>
+<p>重みはMITライセンスで公開されており、売上上限などの追加条件はないと報じられています。著作権表示の保持などMITライセンス自体の条件は守る必要があるため、利用前にモデルカードのライセンス表記を確認してください。</p>
+<h3>Q. 自分のパソコンで動かせますか？</h3>
+<p>重みが約567GBあり、公式の提供レシピはH200／B200×8基やGB300×4基級の構成が前提と報じられています。一般的なパソコンでそのまま動かす規模ではなく、API提供や量子化版の有無を確認するのが現実的です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/genai-03.html#c-genai-065">マルチモーダルLLM</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月27日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
