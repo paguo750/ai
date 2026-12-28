@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>sci-llm-jp-4-8b-thinkingとは｜学術特化の国産8B思考型モデルを解説</title>
+<meta name="description" content="sci-llm-jp-4-8b-thinkingとは何かを、2026年12月27日の国立情報学研究所のモデルカードに基づく報道をもとに解説。学術文献の継続事前学習と検証可能報酬の強化学習、公式SciBench平均65.8、Apache 2.0公開と研究用・安全性未評価の注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/sci-llm-jp-4.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="sci-llm-jp-4-8b-thinkingとは｜学術特化の国産8B思考型モデルを解説">
+<meta property="og:description" content="sci-llm-jp-4-8b-thinkingとは何かを、2026年12月27日の国立情報学研究所のモデルカードに基づく報道をもとに解説。学術文献の継続事前学習と検証可能報酬の強化学習、公式SciBench平均65.8、Apache 2.0公開と研究用・安全性未評価の注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/sci-llm-jp-4.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"sci-llm-jp-4-8b-thinkingとは｜学術・科学に特化した国産8B思考型モデルを解説","datePublished":"2026-12-28","dateModified":"2026-12-28","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/sci-llm-jp-4.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"sci-llm-jp-4-8b-thinkingとは","item":"https://ai.pug-o.jp/guide/sci-llm-jp-4.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "sci-llm-jp-4-8b-thinkingとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "国立情報学研究所のLLM-jpプロジェクトが2026年12月27日に公開した、日本語と英語の学術・科学分野に特化した約86億パラメータの思考型モデルです。学術文献の継続事前学習と、検証可能な報酬による強化学習で作られました。"}}, {"@type": "Question", "name": "LLM-jp-4.2と何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "LLM-jp-4.2は汎用の思考型モデルで、事後学習の改良が柱でした。sci-llm-jp-4は学術特化で、土台モデルに学術文献中心の継続事前学習を施した点が出発点から異なります。用途で使い分ける関係です。"}}, {"@type": "Question", "name": "商用利用はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "ライセンスはApache 2.0で、商用利用を含めて自由に利用・改変・再配布できるとされています。ただし提供元は研究開発目的のモデルと位置づけ、医療診断など高リスク用途への使用はできないと明記しています。条件の原文を必ず確認してください。"}}, {"@type": "Question", "name": "論文の引用を任せてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "外部検索を組み合わせずに記憶だけで答えると、実在しない文献を引用する可能性があるとモデルカードで注意喚起されています。引用は必ず原文で確認し、検索と組み合わせる形を検討してください。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ sci-llm-jp-4-8b-thinkingとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル公開速報</p>
+<h1>sci-llm-jp-4-8b-thinkingとは｜学術・科学に特化した国産8B思考型モデルを解説</h1>
+<p class="lead"><strong>要点：</strong>sci-llm-jp-4-8b-thinkingは、国立情報学研究所（NII）のLLM-jpプロジェクトが2026年12月27日に公開した、日本語と英語の学術・科学分野に特化した約86億パラメータの思考型モデルです。土台のllm-jp-4-8b-baseに学術文献中心の継続事前学習（約1,500億トークンと報じられます）を施し、思考プロセスとツール利用の教師あり微調整、検証可能な報酬による強化学習を重ねて作られました。公式の学術系評価SciBench v1.1では平均65.8と、前世代のllm-jp-4.1-8b-thinking（54.5）を上回ったとモデルカードに基づき報じられています。ライセンスはApache 2.0で商用利用も可能ですが、提供元自身が研究開発目的のモデルと位置づけ、安全性ベンチマークは未実施と明記しています。本ページは特定サービスの推奨ではなく、公表内容の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>sci-llm-jp-4-8b-thinkingの要点（2026年12月28日時点）</h2>
+<table>
+<tr><th>項目</th><th>モデルカードに基づく公表内容</th><th>読み方</th></tr>
+<tr><td>位置づけ</td><td>日本語・英語の学術・科学ドメイン特化の推論モデル。約86億パラメータ、文脈長は最大65,536トークン、対応言語は日本語と英語</td><td>汎用チャットではなく、科学・数学・医学・研究用コーディングの推論を狙った設計です（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-006">コンテキストウィンドウ</a>）</td></tr>
+<tr><td>作り方</td><td>llm-jp-4-8b-baseに学術文献・要約中心の継続事前学習（約1,500億トークン）を実施し、長い思考トレースとツール利用・ターミナル操作の教師あり微調整、検証可能な報酬による強化学習を2段階ずつ適用</td><td>「専門書を大量に読ませてから、答え合わせできる問題で鍛える」順序です。汎用版<a href="/guide/llm-jp-4-2.html" data-recirc="next">LLM-jp-4.2とは</a>が事後学習の改良だったのに対し、こちらは土台への学術知識の追加が柱です（<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>、<a href="/wordbook/kaisetsu/ml-03.html#c-ml-059">ファインチューニング</a>）</td></tr>
+<tr><td>公式評価</td><td>学術系12タスクのSciBench v1.1（ゼロショット）平均65.8。llm-jp-4.1-8b-thinkingは54.5、Qwen3-8Bは60.6。英語の大学院レベル科学問題GPQA Diamondは68.5。日本語論文ベースのAdaXEvalと科学コーディングSciCode-Verifiedでは比較対象のQwen3.5-9Bを上回ったとされる</td><td>評価は提供元自身の実施による公表値で、独立した検証はこれからです。全体ではQwen3.5-9Bが多くのタスクで上回るとモデルカード自身が認めている点も含めて読んでください</td></tr>
+<tr><td>ライセンス・配布</td><td>Apache 2.0でHugging Faceに公開され、同意手続きなしで取得可能。safetensors形式で、量子化版（GGUF等）の公式配布は確認時点で見当たらないと報じられる</td><td>商用利用を含め自由に使える条件ですが、研究用という位置づけと安全性未評価は別に残ります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>、<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-064">オープンソースライセンス</a>）</td></tr>
+<tr><td>注意点</td><td>研究開発目的で、医療診断・治療や法的・財務的な意思決定など高リスク用途には使えないと明記。外部検索なしでは実在しない文献を引用する可能性、安全性の選好最適化・評価は未実施、思考が上限まで繰り返されるループ現象も報告されている</td><td>医学問題のベンチマークで点が高いことと、医療判断に使ってよいことは別です。引用は必ず原文で確認してください（<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>、<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-041">ファクトチェック</a>）</td></tr>
+<tr><td>日本語の癖</td><td>日本語で質問しても内部の思考は英語で進み、最終回答だけ日本語になる傾向がある。学習データの日本語の多くが機械翻訳由来のため、翻訳調の文章になる場合があるとされる</td><td>年末年始に論文の下読みや研究メモの整理で試す場合も、文体の手直しと出典確認は人の側の仕事として残ります</td></tr>
+</table>
+<p class="sources">出典・確認日：国立情報学研究所 LLM-jpプロジェクトのモデルカード（llm-jp/sci-llm-jp-4-8b-thinking、2026年12月27日公開）に基づく報道を、2026年12月28日に確認。性能数値は提供元の公表値であり、独立した検証は本ページ確認時点で見当たりませんでした。利用条件はモデルの公開ページの原文で確認してください。</p>
+</section>
+
+<section>
+<h2>読みどころ1：年末に国産モデルが「汎用」と「学術特化」で並んだ</h2>
+<p>国立情報学研究所は12月25日に汎用のLLM-jp-4.2と音声対話のLLM-jp-Liveを公開し、その2日後に学術特化のsci-llm-jp-4を重ねました。同じ約86億パラメータという規模で、汎用の思考型・音声対話・学術特化と用途別に分けて公開する形です。大きな1モデルですべてを担うのではなく、用途に合わせて土台への追加学習を変える、という読み方ができます。提供元は今後33B級の大型モデルも計画していると報じられており、小型の特化版はその前段の検証という位置づけでも読めます。</p>
+<p>学術特化の作り方で注目したいのは、継続事前学習に学術文献そのものを使った点です。一般向けの文章で学習したモデルに専門用語を後から教えるのではなく、論文と要約を土台に読み込ませてから推論を鍛えています。日本語の学術論文を基にした評価（AdaXEval）で強みが出たとされるのは、その設計と整合します。検索と組み合わせて根拠を引く形は<a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>、土台の仕組みは<a href="/wordbook/kaisetsu/dl-02.html#c-dl-031">Transformer</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>読みどころ2：使う側が確認すること</h2>
+<ul>
+<li><strong>研究・学習で試す側</strong>：Apache 2.0で取得の障壁は低いのですが、引用文献は実在確認が必須です。外部検索と組み合わせるか、回答の出典を原文で照合する手順を先に決めてください。ツール呼び出しの学習が入っているため、外部ツールを許す範囲と承認の置き方も確認が必要です（<a href="/guide/agent-permission.html" data-recirc="next">AIエージェントの権限管理とは</a>）。</li>
+<li><strong>業務に組み込む側</strong>：研究用・安全性未評価という明記がある以上、顧客向けや高リスク判断への投入は避け、社内の下調べなど人の確認が入る用途から始めるのが安全です。量子化版の公式配布が見当たらないため、動かす計算環境の見積もりも先に必要です。</li>
+<li><strong>一般の利用者にとって</strong>：今すぐ触れる新機能というより、国産の公開モデルが用途別に枝分かれし始めた材料として読むのが安全です。汎用版は<a href="/guide/llm-jp-4-2.html" data-recirc="next">LLM-jp-4.2とは</a>、音声対話版は<a href="/guide/llm-jp-live.html" data-recirc="next">LLM-jp-Liveとは</a>にまとめています。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. sci-llm-jp-4-8b-thinkingとは何ですか？</h3>
+<p>国立情報学研究所のLLM-jpプロジェクトが2026年12月27日に公開した、日本語と英語の学術・科学分野に特化した約86億パラメータの思考型モデルです。学術文献の継続事前学習と、検証可能な報酬による強化学習で作られました。</p>
+<h3>Q. LLM-jp-4.2と何が違いますか？</h3>
+<p>LLM-jp-4.2は汎用の思考型モデルで、事後学習の改良が柱でした。sci-llm-jp-4は学術特化で、土台モデルに学術文献中心の継続事前学習を施した点が出発点から異なります。用途で使い分ける関係です。</p>
+<h3>Q. 商用利用はできますか？</h3>
+<p>ライセンスはApache 2.0で、商用利用を含めて自由に利用・改変・再配布できるとされています。ただし提供元は研究開発目的のモデルと位置づけ、医療診断など高リスク用途への使用はできないと明記しています。条件の原文を必ず確認してください。</p>
+<h3>Q. 論文の引用を任せてよいですか？</h3>
+<p>外部検索を組み合わせずに記憶だけで答えると、実在しない文献を引用する可能性があるとモデルカードで注意喚起されています。引用は必ず原文で確認し、検索と組み合わせる形を検討してください。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>／<a href="/wordbook/kaisetsu/ml-01.html#c-ml-003">強化学習</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>／<a href="/wordbook/kaisetsu/prompt-02.html#c-prompt-041">ファクトチェック</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月28日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
