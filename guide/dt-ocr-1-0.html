@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>DT-OCR-1.0とは｜本文・表・数式を読む0.8B文書OCRモデルと公式評価97.83を解説</title>
+<meta name="description" content="DT-OCR-1.0とは何かを、2026年12月28日のAnt Digital Technologies公式リポジトリに基づく報道をもとに解説。0.8Bの文書OCRモデルによる本文・表・数式の読み取りとMarkdown変換、公式評価OmniDocBench v1.6で97.83という数値の条件、Apache 2.0公開と日本語文書での検証の注意点を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/dt-ocr-1-0.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="DT-OCR-1.0とは｜本文・表・数式を読む0.8B文書OCRモデルと公式評価97.83を解説">
+<meta property="og:description" content="DT-OCR-1.0とは何かを、2026年12月28日のAnt Digital Technologies公式リポジトリに基づく報道をもとに解説。0.8Bの文書OCRモデルによる本文・表・数式の読み取りとMarkdown変換、公式評価OmniDocBench v1.6で97.83という数値の条件、Apache 2.0公開と日本語文書での検証の注意点を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/dt-ocr-1-0.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"DT-OCR-1.0とは｜本文・表・数式を読む0.8B文書OCRモデルと公式評価97.83を解説","datePublished":"2026-12-30","dateModified":"2026-12-30","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/dt-ocr-1-0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"DT-OCR-1.0とは","item":"https://ai.pug-o.jp/guide/dt-ocr-1-0.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DT-OCR-1.0とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Ant Digital Technologiesが2026年12月28日に重みとコードを公開した、0.8Bの文書解析モデルです。本文の読み取り、数式のLaTeX化、表の構造再現を行い、レイアウト検出と組み合わせてPDFや画像をMarkdownへ変換します。"}}, {"@type": "Question", "name": "商用利用はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "重み・コードともApache 2.0ライセンスで公開されており、条件の範囲で商用利用・改変・再配布が認められます。扱う文書の権利や個人情報の取り扱いは、ライセンスとは別に確認してください。"}}, {"@type": "Question", "name": "公式評価97.83は信頼できますか？", "acceptedAnswer": {"@type": "Answer", "text": "OmniDocBench v1.6（1,651ページ）での提供元自身の測定値で、比較表では1位と公表されています。再現手順と公式評価器が公開されているため検証は可能ですが、技術報告は未公開で、第三者の追試はこれからです。自社文書での実測と合わせて読んでください。"}}, {"@type": "Question", "name": "日本語の文書は読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式資料で明示されているのは中国語・英語の混在レイアウトへの対応で、日本語文書での精度は示されていません。使う前に、自社の日本語文書で誤読の出方を確かめることをおすすめします。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ DT-OCR-1.0とは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル公開速報</p>
+<h1>DT-OCR-1.0とは｜本文・表・数式を読む0.8B文書OCRモデルと公式評価97.83を解説</h1>
+<p class="lead"><strong>要点：</strong>DT-OCR-1.0は、Ant Digital Technologiesが2026年12月28日に重みとコードをApache 2.0ライセンスで公開した、約8億パラメータ（0.8B）の文書解析モデルです。Qwen3.5を土台に追加学習し、印刷本文の読み取り、数式のLaTeX化、複雑な表の構造再現を担います。ページ全体の解析ではレイアウト検出モデルPP-DocLayoutV4と組み合わせ、読み順に並べたMarkdown（表はHTML、数式はLaTeX）を出力します。公式リポジトリの評価では、文書理解ベンチマークOmniDocBench v1.6（1,651ページ）で総合97.83と公表されています。ただしこの数値は提供元自身の測定で、技術報告は「近日公開」とされ、第三者の再現はこれからです。日本語文書への対応は公式資料で明示されていないため、日本語の帳票・論文で使う前に自社の文書で確かめる必要があります。本ページは特定サービスの推奨ではなく、公表内容の読み方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>DT-OCR-1.0の要点（2026年12月30日時点）</h2>
+<table>
+<tr><th>項目</th><th>公式リポジトリ等に基づく公表内容</th><th>読み方</th></tr>
+<tr><td>位置づけ</td><td>2026年12月21日にCLI・Python SDK・HTTP APIつきで発表され、12月28日に重み（Hugging FaceのinclusionAI/DT-OCR-1.0）とコードが公開された文書解析モデル</td><td>チャットAIではなく、PDFや画像を機械が読めるテキストへ変える前処理の部品です。社内文書検索（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>）の入口に置く種類のモデルです</td></tr>
+<tr><td>仕組み</td><td>認識モデル本体は0.8Bで、切り抜いた本文・表・数式の領域を直接読む。ページ全体ではPP-DocLayoutV4が領域と読み順を検出し、DT-OCR-1.0が各領域を読み、Markdownと座標つき構造化JSONへ組み立てる2段構成</td><td>評価数値は2段構成全体の値です。レイアウト検出が領域を取り違えれば読み順も崩れるため、再現には両モデルが必要です（<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-019">チャンキング</a>）</td></tr>
+<tr><td>公式評価</td><td>OmniDocBench v1.6総合97.83（数式98.90、表構造97.11／98.75）で比較表1位。Real5-OmniDocBenchは94.07で18モデル中2位。2評価の平均95.95、A800 GPU1基・同時実行160で毎秒4.09ページと公表</td><td>いずれも提供元が自ら測った値で、他モデルの一部は既存の公開値の引用です。公式の再現手順と評価器が公開されているため、検証可能な形ではありますが、独立した追試は本ページ確認時点で見当たりません</td></tr>
+<tr><td>動作環境</td><td>Linux x86_64、Python 3.10、CUDA 12.8対応ドライバのNVIDIA GPU1基が前提。重みは約1.7GiB（bf16）と報じられる</td><td>昨日取り上げた<a href="/guide/magi-2.html" data-recirc="next">MAGI-2</a>（重み約965GB・GPU8基級）と対照的に、1基のGPUで試せる規模です。それでもGPU前提である点は変わりません</td></tr>
+<tr><td>ライセンス</td><td>重み・コードともApache 2.0。商用利用・改変・再配布が条件の範囲で認められる</td><td>MAGI-2の非商用限定とは逆で、業務システムへ組み込む前提の公開です。ただし組み込む文書の権利や個人情報の扱いは別途確認が要ります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>、<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-064">オープンソースライセンス</a>、<a href="/wordbook/kaisetsu/ethics-01.html#c-ethics-002">個人情報保護法</a>）</td></tr>
+<tr><td>限界</td><td>モデルカードに基づく報道では、文字の脱落・数字の分割・数式の誤読・読み順の誤りが起こり得ること、複数ページの表をまたいでつなぐ処理や図表への質問応答は含まれないことが明記されている</td><td>金額・日付・数式のような間違えると困る値は、原文と突き合わせる運用が前提です。スキャン文書ほど確認が要ります（<a href="/wordbook/kaisetsu/dl-01.html#c-dl-025">OCR（光学文字認識）</a>）</td></tr>
+</table>
+<p class="sources">出典・確認日：Ant Digital Technologiesの公式リポジトリ（ant-research/DT-OCR）のREADME・モデルカードに基づく報道を、2026年12月30日に確認。性能数値は公式公表値であり、技術報告は「近日公開」とされています。学習データの構成は本ページ確認時点で公表されていません。</p>
+</section>
+
+<section>
+<h2>読みどころ1：年末の公開ラッシュで「小さくて商用可」が際立つ</h2>
+<p>2026年12月末は、<a href="/guide/dm1-flash.html" data-recirc="next">DM1-Flash</a>（5B・Apache 2.0）や<a href="/guide/sci-llm-jp-4.html" data-recirc="next">sci-llm-jp-4-8b-thinking</a>（8B・Apache 2.0）のように、規模を絞って商用利用可能な条件で公開するモデルと、MAGI-2（482B・非商用限定）のような巨大モデルの公開が並行しています。DT-OCR-1.0は0.8Bとさらに小さく、文書という地味だが業務に直結する用途に特化しました。派手な生成モデルと違い、OCRは「読めたかどうか」を原文と照合して測れるため、評価数値の検証がしやすい分野でもあります。</p>
+<p>もう1つの論点は日本語です。公式資料が挙げる対応は中国語・英語の混在レイアウトで、日本語文書での精度は示されていません。日本語の請求書・契約書・論文PDFで使う場合は、縦書き・ルビ・全角数字など自社の実文書で試し、誤読率を測ってから判断してください。</p>
+</section>
+
+<section>
+<h2>読みどころ2：使う側が確認すること</h2>
+<ul>
+<li><strong>開発者にとって</strong>：重みと再現手順が公開されているため、OmniDocBenchの公式評価器で自ら測り直せます。自社文書での評価では、本文だけでなく表のセル対応と数式の正確さ、読み順を分けて測るのが安全です。</li>
+<li><strong>業務で文書を扱う側にとって</strong>：Apache 2.0で自社環境に置けるため、文書を外部サービスへ送らずに処理する構成が組めます。一方で、機密文書の画像をどの経路で渡すか、出力の確認を誰が担うかは運用設計の側の仕事です。</li>
+<li><strong>一般の利用者にとって</strong>：家庭のパソコンでそのまま使う製品の発表ではなく、文書をAIが読める形へ変える技術が検証可能な形で公開された材料として読むのが安全です。年末年始の新モデル全体像は<a href="/guide/" data-recirc="next">生成AI活用ガイド</a>の今日の話題から追えます。</li>
+</ul>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. DT-OCR-1.0とは何ですか？</h3>
+<p>Ant Digital Technologiesが2026年12月28日に重みとコードを公開した、0.8Bの文書解析モデルです。本文の読み取り、数式のLaTeX化、表の構造再現を行い、レイアウト検出と組み合わせてPDFや画像をMarkdownへ変換します。</p>
+<h3>Q. 商用利用はできますか？</h3>
+<p>重み・コードともApache 2.0ライセンスで公開されており、条件の範囲で商用利用・改変・再配布が認められます。扱う文書の権利や個人情報の取り扱いは、ライセンスとは別に確認してください。</p>
+<h3>Q. 公式評価97.83は信頼できますか？</h3>
+<p>OmniDocBench v1.6（1,651ページ）での提供元自身の測定値で、比較表では1位と公表されています。再現手順と公式評価器が公開されているため検証は可能ですが、技術報告は未公開で、第三者の追試はこれからです。自社文書での実測と合わせて読んでください。</p>
+<h3>Q. 日本語の文書は読めますか？</h3>
+<p>公式資料で明示されているのは中国語・英語の混在レイアウトへの対応で、日本語文書での精度は示されていません。使う前に、自社の日本語文書で誤読の出方を確かめることをおすすめします。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/dl-01.html#c-dl-025">OCR（光学文字認識）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-017">RAG（検索拡張生成）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-019">チャンキング</a>／<a href="/wordbook/kaisetsu/ai-kiso-02.html#c-ai-kiso-027">マルチモーダルAI</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-061">オープンウェイトモデル</a>／<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-064">オープンソースライセンス</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2026年12月30日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
