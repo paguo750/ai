@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>Lyria 4とは｜鼻歌から曲を作り部分だけ直せる音楽生成AIを解説</title>
 <meta name="description" content="Lyria 4とは何かを、2026年12月15日のGoogle公式発表をもとに解説。曲の設計図を先に作る仕組み、鼻歌・録音を起点にした生成、部分編集と歌詞翻訳、SynthIDの透かしと著作権まわりの注意点を出典と確認日つきで整理しました。">
 <link rel="stylesheet" href="/style.css?v=20261219aff">
@@ -26,6 +27,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Lyria 4は誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月15日の公式発表時点では、Google Flow MusicやGemini API、Google AI Studioへの順次展開と、Geminiアプリでの対象加入者向け早期プレビューが案内されています。使える範囲は時期・地域・契約形態で変わるため、公式案内で確認してください。"}}, {"@type": "Question", "name": "鼻歌から曲を作るとはどういうことですか？", "acceptedAnswer": {"@type": "Answer", "text": "鼻歌や録音したリフを「軸」として渡し、モデルがそのメロディーやリズムに合わせて他の楽器やボーカルを重ね、構成のある曲に仕上げる形です。気に入らない部分は設計図の該当箇所を指定して直せるとされています。"}}, {"@type": "Question", "name": "作った曲を商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "利用範囲はサービスや契約形態、利用規約で決まります。公式発表では透かし（SynthID）の埋め込みが明記されています。商用利用の前には規約と権利関係を必ず確認してください。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://ai.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "活用ガイド", "item": "https://ai.pug-o.jp/guide/"}, {"@type": "ListItem", "position": 3, "name": "Lyria 4とは"}]}</script>
 </head>
 <body class="">
 <header class="hb hb--ai">
@@ -95,6 +97,12 @@
 <tr><td>データの扱い</td><td>入力した音声が学習に使われるか、保存期間と削除方法</td></tr>
 </table>
 <p>新モデルの発表直後は提供元の説明が先行し、第三者の検証は後から揃います。「速報で方向をつかみ、導入判断は検証と規約確認が揃ってから」という順番が安全です。同じ週の新モデル発表は<a href="/guide/deepseek-v4-1-flash.html" data-recirc="next">DeepSeek V4.1-Flashとは</a>、個人向けエージェントの動きは<a href="/guide/gemini-agent.html" data-recirc="next">Gemini agentとは</a>に整理しています。</p>
+</section>
+
+<section>
+<h2>追記（2026年12月29日）：音と画面を一体で作るMAGI-2の重み公開</h2>
+<p>Lyria 4の発表から2週間後の2026年12月28日、Sand.aiは音声・映像生成モデル「MAGI-2」の重みを公開しました。Lyria 4が音楽そのものを作り直すのに対し、MAGI-2は映像・音声・テキストのトークンを共通の時間軸に並べ、540p／720pの画面と44.1kHzステレオ音声を一度の生成で出す設計と報じられています。音だけ・画面だけを別々に作って後から合わせるのではなく、口の動きと声、効果音と動きのタイミングまで含めて1つのモデルが担う方向です。</p>
+<p>もう1つの違いは利用条件です。MAGI-2の重みは約965GBで推奨構成は約240GBメモリのGPU8基と大きく、ライセンスは非商用利用のみ無料で、営利組織の内部評価を含む商用利用には別途書面契約が必要とされています。「重みが公開された＝自由に商用利用できる」ではない点は、音楽生成でも映像生成でも共通する確認事項です。詳細は<a href="/guide/magi-2.html" data-recirc="next">MAGI-2とは</a>に整理しました。</p>
 </section>
 
 <section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
