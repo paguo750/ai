@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>Gemini Live Duplex 1とは｜聞きながら話す全二重の音声・映像AIを解説</title>
 <meta name="description" content="Gemini Live Duplex 1とは何かを、2026年12月16日のGoogle公式発表をもとに解説。聞く・見る・話すを同時に行う全二重の仕組み、相づちと割り込み、同時発表のGemini Live 1との違いと日本語対応の注意点を出典と確認日つきで整理しました。">
 <link rel="stylesheet" href="/style.css?v=20261219aff">
@@ -26,6 +27,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "全二重（フルデュプレックス）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "聞くことと話すことを同時に行える方式です。電話のように双方が重なって話しても会話が成立する状態を指し、順番に話す半二重と対比されます。相づちや割り込みが自然になる代わりに、音声・映像を常時処理する仕組みが必要になります。"}}, {"@type": "Question", "name": "Gemini Live Duplex 1は今すぐ誰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月16日の公式発表時点では、Google AI StudioとLive Interactions APIで試せる形が中心です。Geminiアプリの音声会話に入るのは同時発表のGemini Live 1のほうで、順次展開とされています。提供範囲は変わりうるため公式案内を確認してください。"}}, {"@type": "Question", "name": "日本語の会話でも同じように使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Duplex 1は英語に最適化されていると公式に明記されており、日本語での相づちや割り込みの品質は発表時点では未確認です。多言語対応が明記されているのはGemini Live 1（70超の言語）のほうです。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://ai.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "活用ガイド", "item": "https://ai.pug-o.jp/guide/"}, {"@type": "ListItem", "position": 3, "name": "Gemini Live Duplex 1とは"}]}</script>
 </head>
 <body class="">
 <header class="hb hb--ai">
@@ -98,8 +100,14 @@
 <p>読み比べるときは、ベンチマークの勝敗（各社とも自社の測定条件による公表値です）よりも、①自分の言語・プラン・端末で今使えるか、②カメラや画面に映る情報の扱い、③速い動きの見落としや小さな文字の読み間違いといった公式に認められた限界、の3点を先に確認するのが安全です。OpenAI側の発表内容は<a href="/guide/gpt-live-1-2.html" data-recirc="next">GPT-Live-1.2とは</a>に、出典と確認日つきで整理しました（2026年12月19日確認）。</p>
 </section>
 
-<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
 <section>
+<section>
+<h2>2026年12月30日追記：重み公開型の全二重モデルも登場</h2>
+<p>全二重の音声・映像モデルは、提供元のAPIやアプリで使う形だけでなく、重みをダウンロードして自社環境で動かす形も出てきました。2026年12月29日、OpenBMB（清華大学THUNLP／ModelBest）は、聞く・見る・話す・ツール呼び出しを同時に行う「MiniCPM-o 5.5」の重みとコードをApache 2.0ライセンスで公開しました。12月23日にAPIとして先行発表されていたモデルの公開範囲が広がった形で、商用利用も条件の範囲で認められます。</p>
+<p>読み比べるときの軸は、性能の勝敗（各社とも自社の測定条件による公表値です）よりも、①提供形態（API／アプリ／重み公開）と運用責任の所在、②カメラ・マイクの常時入力を自社環境に閉じられるかどうか、③日本語での相づち・割り込みの品質が確認できているか、の3点です。Gemini Live Duplex 1は英語最適化と明記され、MiniCPM-o 5.5も日本語品質は公式資料で明示されていません。公開内容の詳細は<a href="/guide/minicpm-o-5-5.html" data-recirc="next">MiniCPM-o 5.5とは</a>に、出典と確認日つきで整理しました（2026年12月30日確認）。</p>
+</section>
+
+<section class="affiliate-box"><p><span class="pr-badge">PR（広告）</span></p><h2>生成AIの本で、使い方を体系的に</h2><p>プロンプトやRAG、AIエージェントの話は、生成AIの仕組みと活用事例をまとめた書籍で通して読むと、用語同士のつながりが見えやすくなります。楽天市場で「生成AI 本」を探して、自分の仕事や学習に合う一冊を選んでみてください。価格や在庫は販売ページでご確認ください。</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
 <h2>よくある質問</h2>
 <h3>Q. 全二重（フルデュプレックス）とは何ですか？</h3>
 <p>聞くことと話すことを同時に行える方式です。電話のように双方が重なって話しても会話が成立する状態を指し、順番に話す半二重と対比されます。相づちや割り込みが自然になる代わりに、音声・映像を常時処理する仕組みが必要になります。</p>
@@ -149,7 +157,7 @@
 <div class="footer-inner">
 <p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
 <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
-<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
 <nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
 </div>
 </footer>
