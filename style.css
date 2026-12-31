@@ -200,33 +200,17 @@ details.more-list>summary{cursor:pointer;font-weight:700;color:var(--accent-deep
 .affiliate-box a{color:#3d6212;font-weight:700}
 .pr-badge{display:inline-block;background:#8a6a3b;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}
 
-/* more-fold-close-20261220: 「もっと見る」は開いたら末尾へ移って「閉じる」になる（Ikeda指示2026-12-20、全サイト標準）。
-   summary を flex の order で一覧の末尾へ送り、文言を「閉じる」に差し替える。閉じれば元の位置・文言に戻る。
-   情報はHTML内に全部残る（SEO・内部リンク不変）。色は既存 summary の指定を継ぐ（ダークモード含む）。 */
-details.list-more[open],
-details.more-list[open],
-details.tag-more[open],
-details.subj-fold[open],
-details.more[open],
-details.hub-more[open],
-details.news-day-fold[open],
-details.plans-area[open],
-details:not([class])[open]{display:flex;flex-direction:column}
-details.list-more[open]>summary,
-details.more-list[open]>summary,
-details.tag-more[open]>summary,
-details.subj-fold[open]>summary,
-details.more[open]>summary,
-details.hub-more[open]>summary,
-details.news-day-fold[open]>summary,
-details.plans-area[open]>summary,
-details:not([class])[open]>summary{order:9999;align-self:flex-start;margin-top:8px;margin-bottom:0;font-size:0}
-details.list-more[open]>summary::after,
-details.more-list[open]>summary::after,
-details.tag-more[open]>summary::after,
-details.subj-fold[open]>summary::after,
-details.more[open]>summary::after,
-details.hub-more[open]>summary::after,
-details.news-day-fold[open]>summary::after,
-details.plans-area[open]>summary::after,
-details:not([class])[open]>summary::after{content:"閉じる";font-size:.9rem}
+/* affiliate standard format 2026-12-31 (Ikeda): image+product intro + その他の関連する商品はこちら */
+.affiliate-box .aff-head,.aff-box .aff-head{margin:0 0 6px;color:#333}
+.affiliate-box .aff-pick,.aff-box .aff-pick{display:flex;align-items:center;gap:12px;color:#333}
+.affiliate-box .aff-pick table,.aff-box .aff-pick table{margin:0;background:#fff;color:#333}
+.affiliate-box .aff-reason,.aff-box .aff-reason{margin:4px 0 0;color:#444}
+.affiliate-box .aff-more,.aff-box .aff-more{margin:8px 0 0;font-weight:700;color:#333}
+@media (max-width:640px){
+.affiliate-box,.aff-box{padding:10px 12px;margin:16px 0}
+.affiliate-box .aff-head,.aff-box .aff-head{font-size:13px}
+.affiliate-box .aff-pick,.aff-box .aff-pick{font-size:13px;line-height:1.5;gap:10px}
+.affiliate-box .aff-reason,.aff-box .aff-reason{font-size:12px;line-height:1.5}
+.affiliate-box .aff-more,.aff-box .aff-more{font-size:13px;line-height:1.55}
+.affiliate-box p,.affiliate-box li,.aff-box p{font-size:13px;line-height:1.55}
+}
