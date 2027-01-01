@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Neo-Flash-Base・Neo-Lite-Baseとは｜ループ型426Bと65兆トークン学習、Arcee AIが重みを公開した基盤モデル2種の読み方</title>
+<meta name="description" content="Neo-Flash-Base・Neo-Lite-Baseとは何かを、2027年1月1日のArcee AIの公式発表とモデルカードに基づく報道をもとに解説。総426Bで中間24層を3回実行するループ型と活性7.04B、総206Bを65兆トークンで学習したNeo-Lite-Base、512Kトークン対応、約852GBの重み、事後学習前の基盤モデルである点、OpenMDW 1.1ライセンス、自己評価を出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/neo-flash-base.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="Neo-Flash-Base・Neo-Lite-Baseとは｜ループ型426Bと65兆トークン学習、Arcee AIが重みを公開した基盤モデル2種の読み方">
+<meta property="og:description" content="Neo-Flash-Base・Neo-Lite-Baseとは何かを、2027年1月1日のArcee AIの公式発表とモデルカードに基づく報道をもとに解説。総426Bで中間24層を3回実行するループ型と活性7.04B、総206Bを65兆トークンで学習したNeo-Lite-Base、512Kトークン対応、約852GBの重み、事後学習前の基盤モデルである点、OpenMDW 1.1ライセンス、自己評価を出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/neo-flash-base.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Neo-Flash-Base・Neo-Lite-Baseとは｜ループ型426Bと65兆トークン学習、Arcee AIが重みを公開した基盤モデル2種の読み方","datePublished":"2027-01-02","dateModified":"2027-01-02","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/neo-flash-base.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"Neo-Flash-Base・Neo-Lite-Baseとは","item":"https://ai.pug-o.jp/guide/neo-flash-base.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Neo-Flash-BaseとNeo-Lite-Baseとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Arcee AIが2027年1月1日に重みを公開した第2世代のオープンウェイト基盤モデル2種です。Neo-Flash-Baseは総426Bパラメータのループ型、Neo-Lite-Baseは総206Bパラメータで65兆トークン学習したと公表されています。"}}, {"@type": "Question", "name": "Neo-Flash-Baseはそのままチャットに使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。事後学習前の基盤モデル（Base）で、対話や指示追従には追加の学習が必要です。事後学習済みのNeoモデルは近く公開予定とされていますが、時期は示されていません。"}}, {"@type": "Question", "name": "ループ型Transformerとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "一部の層を同じ重みのまま繰り返し実行する設計です。Neo-Flash-Baseでは中間の24層を3回実行し、保存する重みを増やさずに1トークンあたりの計算を厚くしています。"}}, {"@type": "Question", "name": "Neo-Flash-Baseのライセンスは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "OpenMDW 1.1ライセンスで公開されていると報じられています。商用利用・改変・再配布は条件付きで認められるとされますが、利用前に原文の確認が必要です。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ Neo-Flash-Base・Neo-Lite-Baseとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル発表速報</p>
+<h1>Neo-Flash-Base・Neo-Lite-Baseとは｜ループ型426Bと65兆トークン学習、Arcee AIが重みを公開した基盤モデル2種の読み方</h1>
+<p class="lead"><strong>要点：</strong>Neo-Flash-BaseとNeo-Lite-Baseは、米国のArcee AIが2027年1月1日に発表した第2世代のオープンウェイト基盤モデル2種です。Neo-Flash-Baseは総426Bパラメータで、中間の24層を同じ重みのまま3回実行する「ループ型Transformer」を採用し、1回の通過で働く活性パラメータは7.04B、ループ分を数えた重み活性化は1トークンあたり13.19Bと公表されています。Neo-Lite-Baseは社内向けに先に学習した総206B・活性4.07Bのモデルで、学習トークン数は65兆とされ、Arceeは「公開されている範囲でオープンウェイトモデル最大の学習トークン量」と説明しています。どちらも文脈長は512Kトークン（524,288トークン）、重みはHugging FaceでOpenMDW 1.1ライセンスのもと公開されています。ただし名前に「Base」とあるとおり、どちらも指示追従の事後学習がされていない基盤モデルで、そのままでは対話用アシスタントとしては使えません。1月2日の今日は、年末に重みが公開された<a href="/guide/river-1-base.html" data-recirc="next">River-1-Base</a>に続く「重みは検証できるが、製品として使うには事後学習版を待つか自前で仕上げる」公開として読むのが正確です。本ページは特定サービスの推奨ではなく、公表内容と条件の分け方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>Neo-Flash-Base・Neo-Lite-Baseの要点（2027年1月2日時点）</h2>
+<table>
+<tr><th>項目</th><th>公式発表・モデルカードに基づく公表内容</th><th>読み方</th></tr>
+<tr><td>発表と提供形態</td><td>2027年1月1日にArcee AIが公式ブログで発表し、両モデルの重みをHugging Faceで公開。Trinity系列に続く第2世代の最初の2モデルと位置づけられている</td><td>招待制ではなく重みそのものが公開されているため、パラメータ数やファイル構成は配布物から確かめられます（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-001">生成AI</a>）</td></tr>
+<tr><td>Neo-Flash-Baseの構造</td><td>総426Bパラメータ、48層のうち中間の24層を3回実行するループ型で、実効的には96層分を通過する。活性パラメータは1回の通過で7.04B、ループを数えた重み活性化は13.19B／トークン</td><td>重みを増やさず計算回数を増やす設計です。「426B」という総数だけでなく、活性パラメータとループ回数を合わせて読む必要があります（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>）</td></tr>
+<tr><td>Neo-Lite-Baseの構造</td><td>総206Bパラメータ、活性4.07B／トークン、40層。ループは使わず、もともと社内向けに学習した旧モデルと説明されている</td><td>新しい方のFlashと比べるための「前世代の到達点」として公開された側面があります。新旧の優劣ではなく、学習方法の変化を示す材料として読むのが実態に合います</td></tr>
+<tr><td>学習の規模</td><td>Neo-Lite-Baseは65兆トークン、Neo-Flash-Baseは18兆トークンを約19日間、NVIDIA GB300を2,016基使って学習したと公表。Flashは学習の後半7.5兆トークンでループを有効化したとされる</td><td>「65兆トークン」はArceeの主張で、第三者が学習過程そのものを検証できるものではありません。学習量の多さと最終性能は別問題として分けて読む必要があります</td></tr>
+<tr><td>文脈長と重みの大きさ</td><td>どちらも512Kトークン（524,288トークン）対応。BF16の重みはNeo-Flash-Baseが約852GB、Neo-Lite-Baseが約413GBと報じられ、専門家並列向けの事前分割版（約340GB／約215GB）も用意されている</td><td>ダウンロードできることと手元で動かせることは別です。自前運用には複数GPU級の設備か、量子化版の登場が前提になります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a>）</td></tr>
+<tr><td>基盤モデルである点</td><td>どちらも指示追従の調整がされておらず、文章の続きを書くことと追加学習のための基盤モデルと説明されている。事後学習済みのNeoモデルは近く公開予定とされるが、時期は示されていない</td><td>チャット製品の代替として今日から使えるものではありません。日本語性能も公表の中心ではなく、日本語業務への即時投入を判断する材料はまだそろっていません（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-021">ファインチューニング（LLM）</a>、<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）</td></tr>
+<tr><td>性能の公表値</td><td>Arceeの自己評価で、Neo-Flash-Baseは自社の事前学習評価のコード部門で前世代Trinity Largeを5.16ポイント上回り、学習計算量は約24％少なかったと公表されている</td><td>比較対象も評価手順も自社によるもので、第三者による再現は本ページ確認時点で見当たりません。数値は自己評価として読むのが安全です（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-083">ベンチマーク（AI）</a>）</td></tr>
+<tr><td>ライセンスと実行条件</td><td>両モデルともOpenMDW 1.1ライセンスで、商用利用・改変・再配布が条件付きで認められると報じられている。Neo-Flash-Baseはカスタムコードを使うため、読み込み時にコードの確認が要る構成とされる</td><td>「オープンウェイト」でも条件はライセンスごとに違います。商用利用や派生モデルの公開を考える場合は、原文と同梱コードの確認が必須です（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-056">知識蒸留</a>）</td></tr>
+</table>
+<p class="sources">出典・確認日：Arcee AIの2027年1月1日の公式発表と両モデルのモデルカードの内容を伝える報道複数を、2027年1月2日に確認。性能数値と学習量は開発元の公表値・自己評価で、第三者評価は本ページ確認時点で見当たりません。ライセンスの最終判断は原文でご確認ください。</p>
+</section>
+
+<section>
+<h2>読みどころ1：ループ型は「重みを増やさず、考える回数を増やす」設計</h2>
+<p>Neo-Flash-Baseの特徴は、中間の層を同じ重みのまま繰り返し実行する点です。通常のモデルは層を増やすほど重み（保存容量とメモリ）が増えますが、ループ型は保存する重みを抑えたまま、1トークンあたりの計算を厚くできます。年末に発表されたGrok 5やGLM-5.4でもループ型が使われたと報じられており、2027年のモデル設計では「総パラメータ数」だけでは規模を比べられなくなっています。</p>
+<p>比べるときは、総パラメータ・活性パラメータ・ループ回数・学習トークン数の4点を並べるのが安全です。あわせて、重みが公開されていても事後学習前の基盤モデルである点は変わりません。APIで借りるか、重みを持って自前で運用するかは、データの扱い・費用・保守体制で決まる話で、発表の勢いだけで決めるものではありません（<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-066">入力データの学習利用</a>）。</p>
+</section>
+
+<section>
+<!-- pug-adsense-slot-long-mid -->
+<div class="pug-ad-slot" style="margin:32px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:250px;max-height:250px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px;max-height:250px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="2194126794" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:280px;max-height:280px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:336px;max-width:100%;height:280px;max-height:280px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="4066058778" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-long-mid -->
+<h2>読みどころ2：2027年1月に確認したい材料</h2>
+<ul>
+<li><strong>開発者にとって</strong>：事後学習済みのNeoモデルがいつ出るか、推論フレームワークの対応と量子化版の登場が実用化の分かれ目です。現時点では自前で事後学習する前提の素材です。</li>
+<li><strong>性能を比べる人にとって</strong>：第三者機関による再現評価と、日本語を含む多言語評価が出るかどうかが確認材料です。自己評価の比較だけでは採否は決められません。</li>
+<li><strong>商用利用を考える人にとって</strong>：OpenMDW 1.1の条件と、カスタムコードを読み込む構成の安全性確認が先です。年末年始の新モデル全体像は<a href="/guide/" data-recirc="next">生成AI活用ガイド</a>の今日の話題から追えます。</li>
+</ul>
+</section>
+
+<section class="affiliate-box affiliate-compact" data-aff-format="20261231"><p class="aff-head"><span class="pr-badge">PR（広告）</span> <strong>生成AIの本で、使い方を体系的に</strong></p><div class="aff-pick" data-aff-kind="pick" data-aff-product="genai" onclick="window.gtag&&gtag('event','affiliate_click',{aff_kind:'pick',aff_product:'genai'})"><table cellpadding="0" cellspacing="0" border="0" style=" border-style: none; width:300px;"><tbody><tr style="border-style:none;"><td style="vertical-align:top; border-style:none; padding:10px; width:44px;"><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa23062386440_3TB21G_FD3Y96_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17550641%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20998566%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow"><img style="max-width: initial;" border="0" alt="" src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2367/9784866802367_1_2.jpg?_ex=64x64"></a></td><td style="font-size:12px; vertical-align:middle; border-style:none; padding:10px;"><p style="padding:0; margin:0;"><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa23062386440_3TB21G_FD3Y96_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17550641%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20998566%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow">ChatGPT最強の仕事術 [ 池田 朋弘 ]</a></p><p style="color:#666; margin-top:5px; line-height:1.5;"></p></td></tr></tbody></table>
+  <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3TB21G+FD3Y96+2HOM+BWGDT" alt=""></div><p class="aff-more">その他の関連する商品はこちら：</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. Neo-Flash-BaseとNeo-Lite-Baseとは何ですか？</h3>
+<p>Arcee AIが2027年1月1日に重みを公開した第2世代のオープンウェイト基盤モデル2種です。Neo-Flash-Baseは総426Bパラメータのループ型、Neo-Lite-Baseは総206Bパラメータで65兆トークン学習したと公表されています。</p>
+<h3>Q. Neo-Flash-Baseはそのままチャットに使えますか？</h3>
+<p>使えません。事後学習前の基盤モデル（Base）で、対話や指示追従には追加の学習が必要です。事後学習済みのNeoモデルは近く公開予定とされていますが、時期は示されていません。</p>
+<h3>Q. ループ型Transformerとは何ですか？</h3>
+<p>一部の層を同じ重みのまま繰り返し実行する設計です。Neo-Flash-Baseでは中間の24層を3回実行し、保存する重みを増やさずに1トークンあたりの計算を厚くしています。</p>
+<h3>Q. Neo-Flash-Baseのライセンスは何ですか？</h3>
+<p>OpenMDW 1.1ライセンスで公開されていると報じられています。商用利用・改変・再配布は条件付きで認められるとされますが、利用前に原文の確認が必要です。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-001">生成AI</a>／<a href="/wordbook/kaisetsu/genai-04.html#c-genai-083">ベンチマーク（AI）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-021">ファインチューニング（LLM）</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2027年1月2日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="https://pug-o.jp/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
