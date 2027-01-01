@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>River-1-Baseとは｜総2.66兆パラメータの重みが公開されたオープンウェイト基盤モデルと、独自ライセンスの読み方</title>
+<meta name="description" content="River-1-Baseとは何かを、2026年12月31日のRiver AIの発表とモデルカードに基づく報道をもとに解説。総2.66兆・活性52.8Bパラメータと100万トークン、15.42兆トークンの学習と4人・約60日の構築、約5.32TBの重み、事後学習前の基盤モデルである点、Apache 2.0型に命名条件を足した独自ライセンス、自己評価スコアを出典と確認日つきで整理しました。">
+<link rel="stylesheet" href="/style.css?v=20261219aff">
+<meta name="theme-color" content="#558b2f">
+<link rel="canonical" href="https://ai.pug-o.jp/guide/river-1-base.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIぱぐお">
+<meta property="og:title" content="River-1-Baseとは｜総2.66兆パラメータの重みが公開されたオープンウェイト基盤モデルと、独自ライセンスの読み方">
+<meta property="og:description" content="River-1-Baseとは何かを、2026年12月31日のRiver AIの発表とモデルカードに基づく報道をもとに解説。総2.66兆・活性52.8Bパラメータと100万トークン、15.42兆トークンの学習と4人・約60日の構築、約5.32TBの重み、事後学習前の基盤モデルである点、Apache 2.0型に命名条件を足した独自ライセンス、自己評価スコアを出典と確認日つきで整理しました。">
+<meta property="og:url" content="https://ai.pug-o.jp/guide/river-1-base.html">
+<meta property="og:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIぱぐお">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"River-1-Baseとは｜総2.66兆パラメータの重みが公開されたオープンウェイト基盤モデルと、独自ライセンスの読み方","datePublished":"2027-01-01","dateModified":"2027-01-01","image":["https://ai.pug-o.jp/images/ogp.png?v=20261212a"],"author":{"@type":"Organization","name":"AIぱぐお"},"publisher":{"@type":"Organization","name":"AIぱぐお"},"mainEntityOfPage":"https://ai.pug-o.jp/guide/river-1-base.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ai.pug-o.jp/"},{"@type":"ListItem","position":2,"name":"活用ガイド","item":"https://ai.pug-o.jp/guide/"},{"@type":"ListItem","position":3,"name":"River-1-Baseとは","item":"https://ai.pug-o.jp/guide/river-1-base.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "River-1-Baseとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "River AIが2026年12月31日に重みを公開したオープンウェイトの基盤モデルです。総2.66兆パラメータ、活性52.8Bパラメータ／トークン、文脈長100万トークンと公表されています。"}}, {"@type": "Question", "name": "River-1-Baseはそのままチャットに使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。事後学習前の基盤モデル（Base）で、対話や指示追従には追加の学習が必要です。重みも約5.32TBあり、自前運用には相応の設備が前提になります。"}}, {"@type": "Question", "name": "River-1-BaseのライセンスはApache 2.0ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Apache 2.0を土台にした独自ライセンスと報じられています。商用利用・再配布・蒸留は認められると説明されていますが、派生モデルを外部公開する場合は名前に「River」を含める条件などが追加されています。利用前に原文の確認が必要です。"}}, {"@type": "Question", "name": "River-1-Baseの性能はどれくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "開発元の自己評価ではSWE-bench Verified Func 59.91％、MATH 82.18％などと公表されています。ただし評価は自社手順によるもので、第三者による再現は本ページ確認時点で見当たりません。"}}]}</script>
+</head>
+<body class="">
+<header class="hb hb--ai">
+<div class="hb-bar"><a class="hb-brand" href="/">AIぱぐお<small>AI用語とプログラミングの単語帳</small></a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/wordbook/"><span class="hb-p-full">単語カード</span><span class="hb-p-short">単語</span></a><a href="/drill/"><span class="hb-p-full">一問一答ドリル</span><span class="hb-p-short">ドリル</span></a><a href="/guide/"><span class="hb-p-full">活用ガイド</span><span class="hb-p-short">ガイド</span></a><a href="/game/"><span class="hb-p-full">AIぱぐお育成</span><span class="hb-p-short">育成</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/wordbook/">🔍 単語帳から探す</a><a href="/">トップ</a><a href="/wordbook/">単語カード</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/terms/">用語解説</a><a href="/game/">AIぱぐお育成</a><a href="/wordbook/add/">単語帳に追加</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://pug-o.jp/">ぱぐのしっぽ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおと資格</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main>
+<div class="wrap">
+
+<p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/guide/">活用ガイド</a> ＞ River-1-Baseとは</p>
+<section class="hero">
+<p class="kicker">AIニュース 新モデル発表速報</p>
+<h1>River-1-Baseとは｜総2.66兆パラメータの重みが公開されたオープンウェイト基盤モデルと、独自ライセンスの読み方</h1>
+<p class="lead"><strong>要点：</strong>River-1-Baseは、新興のRiver AIが2026年12月31日（日本時間2027年1月1日未明）に発表したオープンウェイトの基盤モデルです。総パラメータ数は2.66兆、1トークンあたりに働く活性パラメータは52.8B、対応する文脈長は100万トークン（1,048,576トークン）と公表され、重みはHugging Faceで公開されています。学習は15.42兆トークン、NVIDIA GB300を2,304基使い、4人のチームが約60日で一から事前学習したと説明されています。ただし「Base」の名のとおり事後学習前の基盤モデルで、そのままでは対話用アシスタントとしては使えず、重みも約5.32TBと巨大です。ライセンスはApache 2.0を土台に、派生モデルへの命名条件などを追加した独自形です。元日の今日は、同日にベータ開始が報じられた<a href="/guide/grok-5-beta.html" data-recirc="next">Grok 5</a>の閉じた公開と対照的な、「重みは誰でも検証できるが、動かすには相応の設備と追加学習が要る」公開として読むのが正確です。本ページは特定サービスの推奨ではなく、公表内容と条件の分け方を一般解説として整理します。</p>
+</section>
+
+<section>
+<h2>River-1-Baseの要点（2027年1月1日時点）</h2>
+<table>
+<tr><th>項目</th><th>公式発表・報道に基づく公表内容</th><th>読み方</th></tr>
+<tr><td>発表と提供形態</td><td>2026年12月31日18時10分（UTC）にRiver AIが発表し、重みをHugging Faceで公開。River AIは元xAI共同創業者のIgor Babuschkin氏が率いる米国の新興企業と報じられている</td><td>招待制ベータではなく、重みそのものが公開されているため、パラメータ数などの公表値は第三者が配布物から確かめられます（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>、<a href="/wordbook/kaisetsu/genai-01.html#c-genai-001">生成AI</a>）</td></tr>
+<tr><td>規模と構造</td><td>総2.66兆パラメータ、活性52.8Bパラメータ／トークン、文脈長100万トークン。ルーティング専門家の疎性は96対1とされ、うち約235BはEngramと呼ばれる参照表（ルックアップテーブル）部分と説明されている</td><td>総数が大きくても、1トークンごとに計算する部分は52.8Bです。「2.66兆」という見出しだけで推論コストや速さを判断せず、活性パラメータと合わせて読む必要があります（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-004">トークン</a>）</td></tr>
+<tr><td>学習の規模</td><td>15.42兆トークンで事前学習し、NVIDIA GB300 2,304基で学習効率（MFU）57.3％と公表。4人のチームが約60日で構築し、学習コストは市場価格の例で約750万ドルと説明された</td><td>「4人・60日」は少人数の物語として読めますが、使った計算資源は大規模です。人数ではなくGPU時間と学習トークン数で規模を比べるのが実態に合います</td></tr>
+<tr><td>重みの大きさ</td><td>配布物は254ファイル、合計約5.32TBと報じられている。参照表部分はホスト側メモリに置く運用がモデルカードで案内されている</td><td>ダウンロードできることと、手元の環境で動かせることは別です。自前運用には大容量ストレージと複数GPU級の設備が前提になります（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a>）</td></tr>
+<tr><td>基盤モデルである点</td><td>事後学習前の「Base」モデルで、対話や指示追従には追加の学習（ファインチューニング等）が必要と説明されている。コードとSTEMに学習を寄せたため、雑学や英語以外の想起は弱いと自ら公表している</td><td>チャット製品の代替として今日から使えるものではありません。日本語性能も公表の中心ではなく、日本語業務への即時投入を判断する材料はまだそろっていません（<a href="/wordbook/kaisetsu/genai-01.html#c-genai-021">ファインチューニング（LLM）</a>、<a href="/wordbook/kaisetsu/ai-kiso-03.html#c-ai-kiso-069">ハルシネーション</a>）</td></tr>
+<tr><td>性能の公表値</td><td>自社評価でSWE-bench Verified Func 59.91％、MATH 82.18％などと公表され、「テストした他のオープンモデルを上回る」と主張。一方でPaloma100では比較対象に劣る結果も公表されている</td><td>比較表と評価手順は自社によるもので、第三者による再現は本ページ確認時点で見当たりません。負けた項目も出ている点は参考になりますが、数値は自己評価として読むのが安全です（<a href="/wordbook/kaisetsu/genai-04.html#c-genai-083">ベンチマーク（AI）</a>）</td></tr>
+<tr><td>ライセンス</td><td>「River Open Model License」はApache 2.0の条文を土台に、派生モデルを外部公開する場合は名前に「River」を含める条件と、利用規約（許容利用方針）を追加した独自ライセンスと報じられている。商用利用・再配布・蒸留は企業規模を問わず認められると説明されている</td><td>「オープンウェイト」でもApache 2.0そのものではありません。派生モデルを公開する計画がある場合は、命名条件を含めライセンス原文の確認が必須です（<a href="/wordbook/kaisetsu/dl-03.html#c-dl-056">知識蒸留</a>）</td></tr>
+</table>
+<p class="sources">出典・確認日：River AIの2026年12月31日の発表とモデルカードの内容を伝える報道複数を、2027年1月1日に確認。性能数値は開発元の自己評価で、第三者評価は本ページ確認時点で見当たりません。ライセンスの最終判断は原文でご確認ください。</p>
+</section>
+
+<section>
+<h2>読みどころ1：「重み公開」は検証可能性の話で、使いやすさの話ではない</h2>
+<p>年末の2つの発表は対照的でした。Grok 5は選ばれた利用者だけのベータで、仕様の一部は文書でしか確認できません。一方River-1-Baseは重みが公開されているため、総パラメータ数や配布物の大きさといった公表値は、誰でも配布物から裏づけを取れます。ただし、約5.32TBの基盤モデルを実際に動かし、対話できる形に仕上げるには、設備と事後学習の両方が必要です。</p>
+<p>つまり「オープンだからすぐ使える」でも「閉じているから劣る」でもなく、検証できる範囲と、利用開始までの手間が正反対に振れた2件として並べて読むと、2027年のモデル選びの軸が見えてきます。APIで借りるか、重みを持って自前で運用するかは、データの扱い・費用・保守体制で決まる話で、発表の勢いだけで決めるものではありません（<a href="/wordbook/kaisetsu/ethics-03.html#c-ethics-066">入力データの学習利用</a>）。</p>
+</section>
+
+<section>
+<h2>読みどころ2：2027年1月に確認したい材料</h2>
+<ul>
+<li><strong>開発者にとって</strong>：事後学習済みの派生モデル（指示追従版）が公式・第三者から出るか、推論フレームワークの対応が進むかが実用化の分かれ目です。現時点では自前で事後学習する前提の素材です。</li>
+<li><strong>性能を比べる人にとって</strong>：第三者機関による再現評価と、日本語を含む多言語評価が出るかどうかが確認材料です。自己評価の比較表だけでは採否は決められません。</li>
+<li><strong>商用利用を考える人にとって</strong>：ライセンス原文の命名条件と許容利用方針の範囲、そして派生モデルの公開形態が条件に触れるかの確認が先です。年末の新モデル全体像は<a href="/guide/" data-recirc="next">生成AI活用ガイド</a>の今日の話題から追えます。</li>
+</ul>
+</section>
+
+<section class="affiliate-box affiliate-compact" data-aff-format="20261231"><p class="aff-head"><span class="pr-badge">PR（広告）</span> <strong>生成AIの本で、使い方を体系的に</strong></p><div class="aff-pick" data-aff-kind="pick" data-aff-product="genai" onclick="window.gtag&&gtag('event','affiliate_click',{aff_kind:'pick',aff_product:'genai'})"><table cellpadding="0" cellspacing="0" border="0" style=" border-style: none; width:300px;"><tbody><tr style="border-style:none;"><td style="vertical-align:top; border-style:none; padding:10px; width:44px;"><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa23062386440_3TB21G_FD3Y96_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17550641%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20998566%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow"><img style="max-width: initial;" border="0" alt="" src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2367/9784866802367_1_2.jpg?_ex=64x64"></a></td><td style="font-size:12px; vertical-align:middle; border-style:none; padding:10px;"><p style="padding:0; margin:0;"><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q0724.2bo11c45.g00q0724.2bo12179%2Fa23062386440_3TB21G_FD3Y96_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fbook%252F17550641%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fbook%252Fi%252F20998566%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow">ChatGPT最強の仕事術 [ 池田 朋弘 ]</a></p><p style="color:#666; margin-top:5px; line-height:1.5;"></p></td></tr></tbody></table>
+  <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3TB21G+FD3Y96+2HOM+BWGDT" alt=""></div><p class="aff-more">その他の関連する商品はこちら：</p><ul><li><a href="https://rpx.a8.net/svt/ejp?a8mat=3TB21G+FD3Y96+2HOM+BW8O1&amp;rakuten=y&amp;a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa23062386440_3TB21G_FD3Y96_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E7%252594%25259F%2525E6%252588%252590AI%252520%2525E6%25259C%2525AC%252F" rel="nofollow sponsored noopener" target="_blank">楽天市場で「生成AI 本」を探す</a></li></ul></section>
+<section>
+<h2>よくある質問</h2>
+<h3>Q. River-1-Baseとは何ですか？</h3>
+<p>River AIが2026年12月31日に重みを公開したオープンウェイトの基盤モデルです。総2.66兆パラメータ、活性52.8Bパラメータ／トークン、文脈長100万トークンと公表されています。</p>
+<h3>Q. River-1-Baseはそのままチャットに使えますか？</h3>
+<p>使えません。事後学習前の基盤モデル（Base）で、対話や指示追従には追加の学習が必要です。重みも約5.32TBあり、自前運用には相応の設備が前提になります。</p>
+<h3>Q. River-1-BaseのライセンスはApache 2.0ですか？</h3>
+<p>Apache 2.0を土台にした独自ライセンスと報じられています。商用利用・再配布・蒸留は認められると説明されていますが、派生モデルを外部公開する場合は名前に「River」を含める条件などが追加されています。利用前に原文の確認が必要です。</p>
+<h3>Q. River-1-Baseの性能はどれくらいですか？</h3>
+<p>開発元の自己評価ではSWE-bench Verified Func 59.91％、MATH 82.18％などと公表されています。ただし評価は自社手順によるもので、第三者による再現は本ページ確認時点で見当たりません。</p>
+</section>
+
+<section>
+<h2>関連する単語カード・ドリル・解説</h2>
+<p>このガイドで出てきた用語は、単語カードで覚えて一問一答ドリルで確かめると定着します。</p>
+<ul class="set-list"><li><strong>生成AI・LLM</strong><br><a href="/wordbook/?set=genai">📚 生成AI・LLMの単語カード</a>／<a href="/drill/genai.html" data-recirc="next">⭕ 生成AI・LLMの一問一答ドリル</a>／<a href="/wordbook/kaisetsu/genai-01.html" data-recirc="next">生成AI・LLMの用語解説（1）</a><details class="more-list"><summary>用語解説をもっと見る</summary><a href="/wordbook/kaisetsu/genai-02.html" data-recirc="next">生成AI・LLMの用語解説（2）</a>／<a href="/wordbook/kaisetsu/genai-03.html" data-recirc="next">生成AI・LLMの用語解説（3）</a>／<a href="/wordbook/kaisetsu/genai-04.html" data-recirc="next">生成AI・LLMの用語解説（4）</a></details></li></ul>
+<p>用語解説へ直接：<a href="/wordbook/kaisetsu/genai-01.html#c-genai-002">大規模言語モデル（LLM）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-001">生成AI</a>／<a href="/wordbook/kaisetsu/genai-04.html#c-genai-083">ベンチマーク（AI）</a>／<a href="/wordbook/kaisetsu/genai-01.html#c-genai-021">ファインチューニング（LLM）</a>／<a href="/wordbook/kaisetsu/dl-03.html#c-dl-057">量子化（モデルの）</a></p>
+<p><a href="/guide/">活用ガイドの一覧へ戻る</a>／<a href="/terms/">用語個別解説</a>／<a href="/ai/">生成AI・AI用語ページ</a>／<a href="/roadmap/">学習ロードマップ</a></p>
+<!-- pv-batch4-recirc --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/terms/" data-recirc="next">用語個別解説</a></li><li><a href="/wordbook/" data-recirc="next">単語カード</a></li>
+<!-- pug-adsense-slot-related-infeed -->
+<li class="pug-ad-related-infeed" style="list-style:none;margin:18px 0;padding:0;box-sizing:border-box;text-align:center;clear:both">
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="3599168226" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+</li>
+<!-- /pug-adsense-slot-related-infeed -->
+<li><a href="/drill/" data-recirc="next">一問一答ドリル</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/ai/" data-recirc="next">生成AI・AI用語ページ</a></li><li><a href="/roadmap/" data-recirc="next">学習ロードマップ</a></li></ul></details></section>
+</section>
+<p class="sources">最終更新：2026年12月13日</p>
+
+<p class="sources">公開日：2027年1月1日</p>
+
+
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>AIぱぐお｜生成AI・AI用語とプログラミングを一問一答で覚える無料単語帳</p>
+<p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+<nav class="footer-nav" aria-label="フッターメニュー"><a href="/">トップ</a><a href="/wordbook/">自作単語帳</a><a href="/drill/">一問一答ドリル</a><a href="/guide/">活用ガイド</a><a href="/ai/">生成AI・AI用語</a><a href="/programming/">プログラミング入門</a><a href="/roadmap/">学習ロードマップ</a><a href="/gkentei/">G検定</a><a href="/game/">AIぱぐお育成</a><a href="/about/">AIぱぐおについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおと資格</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと大学受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a>／<a href="https://toeic.pug-o.jp/">ぱぐおとTOEIC</a>／<a href="https://wedding.pug-o.jp/">Paguo's wedding</a></nav>
+</div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
